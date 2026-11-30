@@ -1,28 +1,8 @@
 import com.android.build.api.variant.ResValue
 import java.util.Properties
-import java.util.jar.Manifest
 
 plugins {
     alias(libs.plugins.android.application)
-}
-
-var midletArchivesBaseName: String? = null
-
-val gitVersionCode = providers.exec {
-    commandLine("git", "rev-list", "HEAD", "--count")
-}.standardOutput.asText.get().trim().toInt()
-
-fun getMidletManifestProperties(): java.util.jar.Attributes {
-    val manifestFile = layout.projectDirectory.file(
-        "src/midlet/resources/MIDLET-META-INF/MANIFEST.MF"
-    ).asFile
-    val manifest = Manifest()
-
-    if (manifestFile.exists()) {
-        manifestFile.inputStream().use { manifest.read(it) }
-    }
-
-    return manifest.mainAttributes
 }
 
 android {
@@ -40,6 +20,7 @@ android {
         targetSdk = 37
         versionCode = 103
         versionName = "1.9.1"
+        buildConfigField("boolean", "FULL_EMULATOR", "true")
 
         resValue("string", "app_name", rootProject.name)
         vectorDrawables.useSupportLibrary = true
@@ -73,6 +54,10 @@ android {
         getByName("release") {
             isMinifyEnabled = true
             isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
             signingConfig = signingConfigs.getByName("release")
         }
 
@@ -84,76 +69,6 @@ android {
 
     lint {
         disable += setOf("MissingTranslation", "ExtraTranslation")
-    }
-
-    flavorDimensions += "default"
-
-    productFlavors {
-        create("play") {
-            dimension = "default"
-            buildConfigField("boolean", "FULL_EMULATOR", "true")
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-                "proguard-common.pro"
-            )
-            versionNameSuffix = "-play"
-        }
-
-        create("open") {
-            dimension = "default"
-            buildConfigField("boolean", "FULL_EMULATOR", "true")
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-                "proguard-common.pro"
-            )
-            versionNameSuffix = "-open"
-        }
-
-        create("fdroid") {
-            dimension = "default"
-            buildConfigField("boolean", "FULL_EMULATOR", "true")
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-                "proguard-common.pro"
-            )
-        }
-
-        create("dev") {
-            dimension = "default"
-            buildConfigField("boolean", "FULL_EMULATOR", "true")
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-                "proguard-common.pro"
-            )
-            versionNameSuffix = "-dev-$gitVersionCode"
-        }
-
-        // Variant dimension for creating an Android port from J2ME app source.
-        create("midlet") {
-            dimension = "default"
-            buildConfigField("boolean", "FULL_EMULATOR", "false")
-
-            val props = getMidletManifestProperties()
-            val midletName = props.getValue("MIDlet-Name").trim()
-            val apkName = midletName
-                .replace(Regex("""[/\\:*?"<>|]"""), "")
-                .replace(' ', '_')
-
-            applicationId = "com.example.androidlet.${apkName.lowercase()}"
-            versionName = props.getValue("MIDlet-Version")
-            resValue("string", "app_name", midletName)
-            midletArchivesBaseName = apkName
-
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-midlet.pro",
-                "proguard-common.pro"
-            )
-        }
     }
 
     externalNativeBuild {
@@ -177,18 +92,14 @@ android {
 
 androidComponents {
     onVariants(selector().all()) { variant ->
-        if (variant.buildType == "debug" && variant.flavorName != "midlet") {
+        if (variant.buildType == "debug") {
             variant.resValues.put(
                 variant.makeResValueKey("string", "app_name"),
                 ResValue("JL-Debug", null)
             )
         }
 
-        val baseName = if (variant.flavorName == "midlet") {
-            "${midletArchivesBaseName ?: rootProject.name}-"
-        } else {
-            "${rootProject.name}-"
-        }
+        val baseName = "${rootProject.name}-"
 
         variant.outputs.forEach { output ->
             output.outputFileName.set(

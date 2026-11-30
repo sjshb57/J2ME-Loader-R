@@ -33,7 +33,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle', '**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: ${{ runner.os }}-gradle-
 
       - name: Decode Android keystore
@@ -51,12 +51,12 @@ jobs:
       - name: Build release APKs
         run: |
           chmod +x gradlew
-          ./gradlew assembleDevRelease
+          ./gradlew assembleRelease
 
       - name: Collect APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/dev/release/*.apk dist/
+          cp app/build/outputs/apk/release/*.apk dist/
 
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
