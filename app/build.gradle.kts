@@ -79,8 +79,6 @@ android {
         getByName("debug") {
             applicationIdSuffix = ".debug"
             isJniDebuggable = true
-            multiDexEnabled = true
-            multiDexKeepProguard = file("multidex-config.pro")
         }
     }
 

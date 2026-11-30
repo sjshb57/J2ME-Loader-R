@@ -53,6 +53,7 @@
         <item>@string/pref_graphics_software</item>
         <item>@string/pref_graphics_hw_gles</item>
         <item>@string/pref_graphics_hw_view</item>
+        <item>@string/pref_graphics_hw_surface</item>
     </string-array>
     <string-array name="pref_scale_type_entries" >
         <item>@string/pref_screen_scale_type_none</item>

@@ -1,3 +1,6 @@
+# Disable obfuscation while retaining code shrinking and optimization.
+-dontobfuscate
+
 # javax.annotation
 -dontwarn javax.annotation.processing.AbstractProcessor
 -dontwarn javax.annotation.processing.SupportedOptions
