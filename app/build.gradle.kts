@@ -12,7 +12,7 @@ android {
             minorApiLevel = 2
         }
     }
-    ndkVersion = libs.versions.ndk.get()
+    ndkVersion = "30.0.16248370"
 
     defaultConfig {
         applicationId = "ru.playsoftware.j2meloader"
