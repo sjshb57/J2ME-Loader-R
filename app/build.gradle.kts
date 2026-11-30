@@ -20,7 +20,6 @@ android {
         targetSdk = 37
         versionCode = 103
         versionName = "1.9.1"
-        buildConfigField("boolean", "FULL_EMULATOR", "true")
 
         resValue("string", "app_name", rootProject.name)
         vectorDrawables.useSupportLibrary = true

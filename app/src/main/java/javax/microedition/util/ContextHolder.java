@@ -21,7 +21,6 @@ package javax.microedition.util;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.os.Vibrator;
 import android.view.Display;
 import android.view.WindowManager;
 
@@ -45,7 +44,6 @@ import javax.microedition.lcdui.keyboard.VirtualKeyboard;
 import javax.microedition.shell.AppClassLoader;
 import javax.microedition.shell.MicroActivity;
 
-import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.EmulatorApplication;
 import ru.playsoftware.j2meloader.config.Config;
 
@@ -132,11 +130,9 @@ public class ContextHolder {
 	}
 
 	public static File getCacheDir() {
-		if (BuildConfig.FULL_EMULATOR) {
-			File dir = new File(Config.getEmulatorDir() + "/cache");
-			if (dir.isDirectory() || dir.mkdirs())
-				return dir;
-		}
+		File dir = new File(Config.getEmulatorDir() + "/cache");
+		if (dir.isDirectory() || dir.mkdirs())
+			return dir;
 		return getAppContext().getCacheDir();
 	}
 

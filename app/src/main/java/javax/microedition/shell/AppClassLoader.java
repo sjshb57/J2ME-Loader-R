@@ -29,10 +29,8 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import dalvik.system.DexClassLoader;
-import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.util.FileUtils;
-import ru.playsoftware.j2meloader.util.IOUtils;
 import ru.woesss.util.zip.ZipFile;
 
 public class AppClassLoader extends DexClassLoader {
@@ -113,19 +111,6 @@ public class AppClassLoader extends DexClassLoader {
 		if (name.equals("")) {
 			Log.w(TAG, "Can't load res on empty path");
 			return null;
-		}
-		if (!BuildConfig.FULL_EMULATOR) {
-			try {
-				InputStream stream = AppClassLoader.class.getClassLoader().getResourceAsStream(name);
-				if (stream != null) {
-					return IOUtils.toByteArray(stream);
-				}
-				Log.e(TAG, "getResourceBytes: resource not found " + name);
-				return null;
-			} catch (Exception e) {
-				Log.e(TAG, "getResourceBytes: " + name, e);
-				return null;
-			}
 		}
 		if (zipFile == null) {
 			final File file = new File(oldResDir, name);

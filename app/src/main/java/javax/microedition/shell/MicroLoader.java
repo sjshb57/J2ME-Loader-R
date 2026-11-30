@@ -37,7 +37,6 @@ import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigInteger;
@@ -66,14 +65,12 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.schedulers.Schedulers;
 import kotlin.io.ConstantsKt;
 import kotlin.io.FilesKt;
-import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.config.ProfileModel;
 import ru.playsoftware.j2meloader.config.ProfilesManager;
 import ru.playsoftware.j2meloader.config.ShaderInfo;
 import ru.playsoftware.j2meloader.util.Constants;
 import ru.playsoftware.j2meloader.util.FileUtils;
-import ru.playsoftware.j2meloader.util.IOUtils;
 import ru.woesss.j2me.jar.Descriptor;
 
 public class MicroLoader {
@@ -135,24 +132,12 @@ public class MicroLoader {
 	LinkedHashMap<String, String> loadMIDletList() throws IOException {
 		LinkedHashMap<String, String> midlets = new LinkedHashMap<>();
 		String jarHash = null;
-		Descriptor descriptor;
-		if (BuildConfig.FULL_EMULATOR) {
-			descriptor = new Descriptor(new File(appDir, Config.MIDLET_MANIFEST_FILE), false);
-			try {
-				byte[] bytes = FileUtils.getBytes(new File(appDir, Config.MIDLET_RES_FILE));
-				byte[] sum = MessageDigest.getInstance("md5").digest(bytes);
-				jarHash = String.format("%032x", new BigInteger(1, sum));
-			} catch (Throwable ignored) {
-			}
-		} else {
-			try (InputStream stream = getClass().getResourceAsStream("/MIDLET-META-INF/MANIFEST.MF")) {
-				if (stream == null) {
-					throw new RuntimeException("App manifest not found! It MUST be on project path:" +
-							" 'app/midlet/resources/MIDLET-META-INF/MANIFEST.MF'");
-				}
-				String text = new String(IOUtils.toByteArray(stream));
-				descriptor = new Descriptor(text, false);
-			}
+		Descriptor descriptor = new Descriptor(new File(appDir, Config.MIDLET_MANIFEST_FILE), false);
+		try {
+			byte[] bytes = FileUtils.getBytes(new File(appDir, Config.MIDLET_RES_FILE));
+			byte[] sum = MessageDigest.getInstance("md5").digest(bytes);
+			jarHash = String.format("%032x", new BigInteger(1, sum));
+		} catch (Throwable ignored) {
 		}
 		Map<String, String> attr = descriptor.getAttrs();
 		ErrorReporter errorReporter = ACRA.getErrorReporter();
@@ -183,37 +168,28 @@ public class MicroLoader {
 
 	MIDlet loadMIDlet(String mainClass) throws ClassNotFoundException, InstantiationException,
 			IllegalAccessException, NoSuchMethodException, InvocationTargetException, IOException {
-		if (BuildConfig.FULL_EMULATOR) {
-			File dexSource = new File(appDir, Config.MIDLET_DEX_FILE);
-			File codeCacheDir = ContextCompat.getCodeCacheDir(context);
-			File dexOptDir = new File(codeCacheDir, Config.DEX_OPT_CACHE_DIR);
-			if (dexOptDir.exists()) {
-				FileUtils.clearDirectory(dexOptDir);
-			} else if (!dexOptDir.mkdir()) {
-				throw new IOException("Can't create directory: [" + dexOptDir + ']');
-			}
-			File dexCache = new File(dexOptDir, appDirName);
-			FilesKt.copyTo(dexSource, dexCache, true, ConstantsKt.DEFAULT_BUFFER_SIZE);
-			if (!dexCache.setReadOnly()) {
-				throw new IOException("Can't set readOnly flag for dex cache file");
-			}
-			dexSource = dexCache;
-			ClassLoader loader = new AppClassLoader(dexSource.getAbsolutePath(),
-					dexOptDir.getAbsolutePath(), context.getClassLoader(), appDir);
-			Log.i(TAG, "loadMIDletList main: " + mainClass + " from dex:" + dexSource.getPath());
-			//noinspection unchecked
-			Class<MIDlet> clazz = (Class<MIDlet>) loader.loadClass(mainClass);
-			Constructor<MIDlet> init = clazz.getDeclaredConstructor();
-			init.setAccessible(true);
-			return init.newInstance();
-		} else {
-			AppClassLoader.setDataDir(appDir);
-			//noinspection unchecked
-			Class<MIDlet> clazz = (Class<MIDlet>) Class.forName(mainClass);
-			Constructor<MIDlet> init = clazz.getDeclaredConstructor();
-			init.setAccessible(true);
-			return init.newInstance();
+		File dexSource = new File(appDir, Config.MIDLET_DEX_FILE);
+		File codeCacheDir = ContextCompat.getCodeCacheDir(context);
+		File dexOptDir = new File(codeCacheDir, Config.DEX_OPT_CACHE_DIR);
+		if (dexOptDir.exists()) {
+			FileUtils.clearDirectory(dexOptDir);
+		} else if (!dexOptDir.mkdir()) {
+			throw new IOException("Can't create directory: [" + dexOptDir + ']');
 		}
+		File dexCache = new File(dexOptDir, appDirName);
+		FilesKt.copyTo(dexSource, dexCache, true, ConstantsKt.DEFAULT_BUFFER_SIZE);
+		if (!dexCache.setReadOnly()) {
+			throw new IOException("Can't set readOnly flag for dex cache file");
+		}
+		dexSource = dexCache;
+		ClassLoader loader = new AppClassLoader(dexSource.getAbsolutePath(),
+				dexOptDir.getAbsolutePath(), context.getClassLoader(), appDir);
+		Log.i(TAG, "loadMIDletList main: " + mainClass + " from dex:" + dexSource.getPath());
+		//noinspection unchecked
+		Class<MIDlet> clazz = (Class<MIDlet>) loader.loadClass(mainClass);
+		Constructor<MIDlet> init = clazz.getDeclaredConstructor();
+		init.setAccessible(true);
+		return init.newInstance();
 	}
 
 	private void setProperties() {

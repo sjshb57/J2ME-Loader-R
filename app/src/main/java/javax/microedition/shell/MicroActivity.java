@@ -72,7 +72,6 @@ import androidx.preference.PreferenceManager;
 import org.acra.ACRA;
 import org.acra.ErrorReporter;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -90,7 +89,6 @@ import javax.microedition.util.ContextHolder;
 
 import io.reactivex.SingleObserver;
 import io.reactivex.disposables.Disposable;
-import ru.playsoftware.j2meloader.BuildConfig;
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.databinding.ActivityMicroBinding;
@@ -148,22 +146,13 @@ public class MicroActivity extends AppCompatActivity {
 		ContextHolder.setVibration(sp.getBoolean(PREF_VIBRATION, true));
 		Canvas.setScreenshotRawMode(sp.getBoolean(PREF_SCREENSHOT_SWITCH, false));
 		Intent intent = getIntent();
-		if (BuildConfig.FULL_EMULATOR) {
-			appName = intent.getStringExtra(KEY_MIDLET_NAME);
-			Uri data = intent.getData();
-			if (data == null) {
-				showErrorDialog("Invalid intent: app path is null");
-				return;
-			}
-			appPath = data.toString();
-		} else {
-			appName = getTitle().toString();
-			appPath = getApplicationInfo().dataDir + "/files/converted/midlet";
-			File dir = new File(appPath);
-			if (!dir.exists() && !dir.mkdirs()) {
-				throw new RuntimeException("Can't access file system");
-			}
+		appName = intent.getStringExtra(KEY_MIDLET_NAME);
+		Uri data = intent.getData();
+		if (data == null) {
+			showErrorDialog("Invalid intent: app path is null");
+			return;
 		}
+		appPath = data.toString();
 		String arguments = intent.getStringExtra(KEY_START_ARGUMENTS);
 		if (arguments != null) {
 			MidletSystem.setProperty("com.nokia.mid.cmdline", arguments);
