@@ -115,12 +115,11 @@ public class Image2D extends Object3D {
 		if (image == null) {
 			throw new NullPointerException();
 		}
-		if (!(image instanceof Image)) {
+		if (!(image instanceof Image cgfxImage)) {
 			throw new IllegalArgumentException();
 		}
-		Image cgfxImage = (Image) image;
 
-		final int finalFormat = format;
+        final int finalFormat = format;
 		tempHandle = 0;
 
 		final int width = cgfxImage.getWidth();

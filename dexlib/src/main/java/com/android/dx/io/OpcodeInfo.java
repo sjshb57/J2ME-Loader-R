@@ -1221,7 +1221,7 @@ public final class OpcodeInfo {
      * Gets the name of the given opcode.
      */
     public static String getName(int opcode) {
-        return get(opcode).getName();
+        return get(opcode).name();
     }
 
     /**
@@ -1229,14 +1229,14 @@ public final class OpcodeInfo {
      * value.
      */
     public static InstructionCodec getFormat(int opcode) {
-        return get(opcode).getFormat();
+        return get(opcode).format();
     }
 
     /**
      * Gets the {@link IndexType} for the given opcode value.
      */
     public static IndexType getIndexType(int opcode) {
-        return get(opcode).getIndexType();
+        return get(opcode).indexType();
     }
 
     /**
@@ -1245,41 +1245,13 @@ public final class OpcodeInfo {
      * @param opcode non-null; the opcode
      */
     private static void set(Info opcode) {
-        int idx = opcode.getOpcode() - Opcodes.MIN_VALUE;
+        int idx = opcode.opcode() - Opcodes.MIN_VALUE;
         INFO[idx] = opcode;
     }
 
     /**
-     * Information about an opcode.
-     */
-    public static class Info {
-        private final int opcode;
-        private final String name;
-        private final InstructionCodec format;
-        private final IndexType indexType;
-
-        public Info(int opcode, String name, InstructionCodec format,
-                IndexType indexType) {
-            this.opcode = opcode;
-            this.name = name;
-            this.format = format;
-            this.indexType = indexType;
-        }
-
-        public int getOpcode() {
-            return opcode;
-        }
-
-        public String getName() {
-            return name;
-        }
-
-        public InstructionCodec getFormat() {
-            return format;
-        }
-
-        public IndexType getIndexType() {
-            return indexType;
-        }
+         * Information about an opcode.
+         */
+        public record Info(int opcode, String name, InstructionCodec format, IndexType indexType) {
     }
 }

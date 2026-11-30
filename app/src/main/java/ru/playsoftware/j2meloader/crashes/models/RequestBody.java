@@ -2,11 +2,6 @@ package ru.playsoftware.j2meloader.crashes.models;
 
 import java.util.List;
 
-public class RequestBody {
+public record RequestBody(List<AbstractLog> logs) {
 
-	public final List<AbstractLog> logs;
-
-	public RequestBody(List<AbstractLog> logs) {
-		this.logs = logs;
-	}
 }

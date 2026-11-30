@@ -38,8 +38,8 @@ public class DataElement {
 	public static final int DATSEQ = 0x30;
 	public static final int DATALT = 0x38;
 
-	private Object value;
-	private int valueType;
+	private final Object value;
+	private final int valueType;
 
 	public DataElement(int valueType) {
 		switch (valueType) {
@@ -94,7 +94,7 @@ public class DataElement {
 				throw new IllegalArgumentException();
 		}
 
-		this.value = new Long(value);
+		this.value = Long.valueOf(value);
 		this.valueType = valueType;
 	}
 

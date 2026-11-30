@@ -17,7 +17,7 @@
 package com.vodafone.v10.sound;
 
 public class SoundPlayer {
-	private SoundTrack[] tracks = new SoundTrack[16];
+	private final SoundTrack[] tracks = new SoundTrack[16];
 
 	public static SoundPlayer getPlayer() {
 		return new SoundPlayer();

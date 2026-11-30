@@ -18,12 +18,9 @@ package com.android.dx.dex.code;
 
 import com.android.dx.rop.code.RegisterSpec;
 import com.android.dx.rop.code.RegisterSpecList;
-import com.android.dx.rop.cst.Constant;
-import com.android.dx.rop.cst.CstInteger;
 import com.android.dx.rop.cst.CstKnownNull;
 import com.android.dx.rop.cst.CstLiteral64;
 import com.android.dx.rop.cst.CstLiteralBits;
-import com.android.dx.rop.cst.CstString;
 import com.android.dx.util.AnnotatedOutput;
 import com.android.dx.util.Hex;
 import java.util.BitSet;
@@ -272,7 +269,7 @@ public abstract class InsnFormat {
         long bits;
 
         if (value instanceof CstLiteral64) {
-            bits = ((CstLiteral64) value).getLongBits();
+            bits = value.getLongBits();
         } else {
             bits = value.getIntBits();
         }
@@ -419,7 +416,7 @@ public abstract class InsnFormat {
             throw new IllegalArgumentException("arg out of range 0..255");
         }
 
-        int opcode = insn.getOpcode().getOpcode();
+        int opcode = insn.getOpcode().opcode();
 
         if ((opcode & 0xff) != opcode) {
             throw new IllegalArgumentException("opcode out of range 0..255");

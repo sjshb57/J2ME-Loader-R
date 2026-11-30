@@ -26,7 +26,7 @@ import javax.microedition.lcdui.Image;
 public class ImageEncoder {
 	public static int FORMAT_PNG = 0;
 	public static int FORMAT_JPEG = 1;
-	private int format;
+	private final int format;
 
 	public ImageEncoder(int format) {
 		this.format = format;

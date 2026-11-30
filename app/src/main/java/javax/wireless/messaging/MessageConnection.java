@@ -40,9 +40,9 @@ public interface MessageConnection extends Connection {
 
 	int numberOfSegments(Message message);
 
-	Message receive() throws IOException, InterruptedIOException;
+	Message receive() throws IOException;
 
-	void send(Message message) throws IOException, InterruptedIOException;
+	void send(Message message) throws IOException;
 
 	void setMessageListener(MessageListener listener) throws IOException;
 }

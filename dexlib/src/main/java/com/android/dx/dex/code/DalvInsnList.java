@@ -196,17 +196,15 @@ public final class DalvInsnList extends FixedSizeList {
 
             if (insn instanceof CstInsn) {
                 Constant cst = ((CstInsn) insn).getConstant();
-                if (cst instanceof CstBaseMethodRef) {
-                    CstBaseMethodRef methodRef = (CstBaseMethodRef) cst;
+                if (cst instanceof CstBaseMethodRef methodRef) {
                     boolean isStatic =
-                        (insn.getOpcode().getFamily() == Opcodes.INVOKE_STATIC);
+                        (insn.getOpcode().family() == Opcodes.INVOKE_STATIC);
                     count = methodRef.getParameterWordCount(isStatic);
                 }
-            } else if (insn instanceof MultiCstInsn) {
-                if (insn.getOpcode().getFamily() != Opcodes.INVOKE_POLYMORPHIC) {
+            } else if (insn instanceof MultiCstInsn mci) {
+                if (insn.getOpcode().family() != Opcodes.INVOKE_POLYMORPHIC) {
                     throw new RuntimeException("Expecting invoke-polymorphic");
                 }
-                MultiCstInsn mci = (MultiCstInsn) insn;
                 // Invoke-polymorphic has two constants: [0] method-ref and
                 // [1] call site prototype. The number of arguments is based
                 // on the call site prototype since these are the arguments

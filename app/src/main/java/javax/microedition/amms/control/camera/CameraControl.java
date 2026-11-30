@@ -20,32 +20,32 @@ import javax.microedition.media.Control;
 import javax.microedition.media.MediaException;
 
 public interface CameraControl extends Control {
-	public final static int ROTATE_LEFT = 2;
-	public final static int ROTATE_RIGHT = 3;
-	public final static int ROTATE_NONE = 1;
-	public final static int UNKNOWN = -1004;
+	int ROTATE_LEFT = 2;
+	int ROTATE_RIGHT = 3;
+	int ROTATE_NONE = 1;
+	int UNKNOWN = -1004;
 
-	public int getCameraRotation();
+	int getCameraRotation();
 
-	public void enableShutterFeedback(boolean enable) throws MediaException;
+	void enableShutterFeedback(boolean enable) throws MediaException;
 
-	public boolean isShutterFeedbackEnabled();
+	boolean isShutterFeedbackEnabled();
 
-	public String[] getSupportedExposureModes();
+	String[] getSupportedExposureModes();
 
-	public void setExposureMode(String mode);
+	void setExposureMode(String mode);
 
-	public String getExposureMode();
+	String getExposureMode();
 
-	public int[] getSupportedVideoResolutions();
+	int[] getSupportedVideoResolutions();
 
-	public int[] getSupportedStillResolutions();
+	int[] getSupportedStillResolutions();
 
-	public void setVideoResolution(int index);
+	void setVideoResolution(int index);
 
-	public void setStillResolution(int index);
+	void setStillResolution(int index);
 
-	public int getVideoResolution();
+	int getVideoResolution();
 
-	public int getStillResolution();
+	int getStillResolution();
 }

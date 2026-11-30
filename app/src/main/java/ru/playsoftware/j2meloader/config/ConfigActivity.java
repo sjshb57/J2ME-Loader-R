@@ -1183,47 +1183,45 @@ public class ConfigActivity extends BaseActivity implements View.OnClickListener
 		}
 	}
 
-	private static class ResolutionAutoFill implements TextWatcher, View.OnFocusChangeListener {
-		private final EditText src;
-		private final EditText dst;
-		private final float aspect;
+	private record ResolutionAutoFill(EditText src, EditText dst,
+									  float aspect) implements TextWatcher, View.OnFocusChangeListener {
+			private ResolutionAutoFill(EditText src, EditText dst, float aspect) {
+				this.src = src;
+				this.dst = dst;
+				this.aspect = aspect;
+				if (src.hasFocus())
+					src.addTextChangedListener(this);
+			}
 
-		public ResolutionAutoFill(EditText src, EditText dst, float aspect) {
-			this.src = src;
-			this.dst = dst;
-			this.aspect = aspect;
-			if (src.hasFocus())
-				src.addTextChangedListener(this);
-		}
+			@Override
+			public void beforeTextChanged(CharSequence s, int start, int count, int after) {
 
-		@Override
-		public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+			}
 
-		}
+			@Override
+			public void onTextChanged(CharSequence s, int start, int before, int count) {
 
-		@Override
-		public void onTextChanged(CharSequence s, int start, int before, int count) {
+			}
 
-		}
+			@Override
+			public void afterTextChanged(Editable s) {
+				try {
+					int size = Integer.parseInt(src.getText().toString());
+					if (size <= 0) return;
+					int value = Math.round(size * aspect);
+					dst.setText(String.valueOf(value));
+				} catch (NumberFormatException ignored) {
+				}
+			}
 
-		@Override
-		public void afterTextChanged(Editable s) {
-			try {
-				int size = Integer.parseInt(src.getText().toString());
-				if (size <= 0) return;
-				int value = Math.round(size * aspect);
-				dst.setText(String.valueOf(value));
-			} catch (NumberFormatException ignored) { }
-		}
-
-		public void onFocusChange(View v, boolean hasFocus) {
-			if (hasFocus) {
-				src.addTextChangedListener(this);
-			} else {
-				src.removeTextChangedListener(this);
+			public void onFocusChange(View v, boolean hasFocus) {
+				if (hasFocus) {
+					src.addTextChangedListener(this);
+				} else {
+					src.removeTextChangedListener(this);
+				}
 			}
 		}
-	}
 
 	@Override
 	protected void onDestroy() {

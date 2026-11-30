@@ -200,11 +200,9 @@ public final class Rop {
             return true;
         }
 
-        if (!(other instanceof Rop)) {
+        if (!(other instanceof Rop rop)) {
             return false;
         }
-
-        Rop rop = (Rop) other;
 
         return (opcode == rop.opcode) &&
             (branchingness == rop.branchingness) &&
@@ -372,7 +370,7 @@ public final class Rop {
      *
      * @return {@code true} iff this operation can possibly throw
      */
-    public final boolean canThrow() {
+    public boolean canThrow() {
         return (exceptions.size() != 0);
     }
 }

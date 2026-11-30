@@ -201,13 +201,6 @@ public class RecordEnumerationImpl implements RecordEnumeration {
 	public void destroy() {
 	}
 
-	static class EnumerationRecord {
-		final int recordId;
-		final byte[] value;
-
-		EnumerationRecord(int recordId, byte[] value) {
-			this.recordId = recordId;
-			this.value = value;
-		}
+	record EnumerationRecord(int recordId, byte[] value) {
 	}
 }

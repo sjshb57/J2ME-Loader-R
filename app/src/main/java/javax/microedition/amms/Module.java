@@ -21,11 +21,11 @@ import javax.microedition.media.MediaException;
 import javax.microedition.media.Player;
 
 public interface Module extends Controllable {
-	public void addMIDIChannel(Player player, int channel) throws MediaException;
+	void addMIDIChannel(Player player, int channel) throws MediaException;
 
-	public void removeMIDIChannel(Player player, int channel);
+	void removeMIDIChannel(Player player, int channel);
 
-	public void addPlayer(Player player) throws MediaException;
+	void addPlayer(Player player) throws MediaException;
 
-	public void removePlayer(Player player);
+	void removePlayer(Player player);
 }

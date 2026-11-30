@@ -42,7 +42,7 @@ public final class EncodedValueReader {
     /** placeholder type if the type is not yet known */
     private static final int MUST_READ = -1;
 
-    protected final ByteInput in;
+    private final ByteInput in;
     private int type = MUST_READ;
     private int annotationType;
     private int arg;

@@ -28,7 +28,7 @@ import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 
 public class Sprite extends GraphicObject {
-	private Image[] pixels;
+	private final Image[] pixels;
 	private int x;
 	private int y;
 	private int frame;

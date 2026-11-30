@@ -19,7 +19,7 @@ import java.util.Enumeration;
 import java.util.NoSuchElementException;
 
 class HelperEnumeration implements Enumeration {
-	private Object[] elements;
+	private final Object[] elements;
 	private int count;
 
 	HelperEnumeration(Object[] elements) {

@@ -51,12 +51,12 @@ public class Graphics3D {
 	private int cur_width, cur_height;
 
 	private Camera camera = null;
-	private Vector lights = new Vector();
+	private final Vector lights = new Vector();
 
 	private java.lang.Object currentTarget = null;
 	private int offsetX, offsetY, hints = 0;
 	private boolean depthEnabled = true;
-	private Destroyer destroyer;
+	private final Destroyer destroyer;
 	private Interface iInterface;
 
 	// this flag is for identification of image target types
@@ -155,9 +155,8 @@ public class Graphics3D {
 		final int finalFlags = flags;
 		final boolean finalDepth = depth;
 
-		if (target instanceof Graphics) {
-			final Graphics finalG = (Graphics) target;
-			final int clipX = finalG.getClipX() + finalG.getTranslateX();
+		if (target instanceof Graphics finalG) {
+            final int clipX = finalG.getClipX() + finalG.getTranslateX();
 			final int clipY = finalG.getClipY() + finalG.getTranslateY();
 			final int clipW = finalG.getClipWidth();
 			final int clipH = finalG.getClipHeight();
@@ -184,10 +183,9 @@ public class Graphics3D {
 			currentTarget = finalG;
 			cur_width = width;
 			cur_height = height;
-		} else if (target instanceof Image2D) {
-			Image2D img = (Image2D) target;
+		} else if (target instanceof Image2D img) {
 
-			offsetX = offsetY = 0;
+            offsetX = offsetY = 0;
 			final long imageHandle = img.handle;
 
 			Platform.executeInUIThread(
@@ -401,24 +399,23 @@ public class Graphics3D {
 	public static final Hashtable getProperties() {
 		Hashtable props = new Hashtable();
 
-		props.put("supportAntialiasing", new java.lang.Boolean(
-				_isAASupported(Interface.getHandle())));
-		props.put("supportTrueColor", new java.lang.Boolean(Defs.supportTrueColor));
-		props.put("supportDithering", new java.lang.Boolean(Defs.supportDithering));
-		props.put("supportMipmapping", new java.lang.Boolean(Defs.supportMipmapping));
-		props.put("supportPerspectiveCorrection", new java.lang.Boolean(Defs.supportPerspectiveCorrection));
-		props.put("supportLocalCameraLighting", new java.lang.Boolean(Defs.supportLocalCameraLighting));
-		props.put("maxLights", new java.lang.Integer(Defs.MAX_LIGHTS));
-		props.put("maxViewportWidth", new java.lang.Integer(Defs.MAX_VIEWPORT_WIDTH));
-		props.put("maxViewportHeight", new java.lang.Integer(Defs.MAX_VIEWPORT_HEIGHT));
-		props.put("maxViewportDimension", new java.lang.Integer(Defs.MAX_VIEWPORT_DIMENSION));
-		props.put("maxTextureDimension", new java.lang.Integer(Defs.MAX_TEXTURE_DIMENSION));
-		props.put("maxSpriteCropDimension", new java.lang.Integer(Defs.MAX_TEXTURE_DIMENSION));
-		props.put("numTextureUnits", new java.lang.Integer(Defs.NUM_TEXTURE_UNITS));
-		props.put("maxTransformsPerVertex", new java.lang.Integer(Defs.MAX_TRANSFORMS_PER_VERTEX));
+		props.put("supportAntialiasing", Boolean.valueOf(_isAASupported(Interface.getHandle())));
+		props.put("supportTrueColor", Boolean.valueOf(Defs.supportTrueColor));
+		props.put("supportDithering", Boolean.valueOf(Defs.supportDithering));
+		props.put("supportMipmapping", Boolean.valueOf(Defs.supportMipmapping));
+		props.put("supportPerspectiveCorrection", Boolean.valueOf(Defs.supportPerspectiveCorrection));
+		props.put("supportLocalCameraLighting", Boolean.valueOf(Defs.supportLocalCameraLighting));
+		props.put("maxLights", Integer.valueOf(Defs.MAX_LIGHTS));
+		props.put("maxViewportWidth", Integer.valueOf(Defs.MAX_VIEWPORT_WIDTH));
+		props.put("maxViewportHeight", Integer.valueOf(Defs.MAX_VIEWPORT_HEIGHT));
+		props.put("maxViewportDimension", Integer.valueOf(Defs.MAX_VIEWPORT_DIMENSION));
+		props.put("maxTextureDimension", Integer.valueOf(Defs.MAX_TEXTURE_DIMENSION));
+		props.put("maxSpriteCropDimension", Integer.valueOf(Defs.MAX_TEXTURE_DIMENSION));
+		props.put("numTextureUnits", Integer.valueOf(Defs.NUM_TEXTURE_UNITS));
+		props.put("maxTransformsPerVertex", Integer.valueOf(Defs.MAX_TRANSFORMS_PER_VERTEX));
 
 		// Extra properties
-		props.put("m3gRelease", new java.lang.String("04_wk49"));
+		props.put("m3gRelease", "04_wk49");
 
 		return props;
 	}

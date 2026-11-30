@@ -17,9 +17,9 @@
 package javax.microedition.amms.control.audio3d;
 
 public interface OrientationControl extends javax.microedition.media.Control {
-	public void setOrientation(int heading, int pitch, int roll);
+	void setOrientation(int heading, int pitch, int roll);
 
-	public void setOrientation(int[] frontVector, int[] aboveVector) throws IllegalArgumentException;
+	void setOrientation(int[] frontVector, int[] aboveVector) throws IllegalArgumentException;
 
-	public int[] getOrientationVectors();
+	int[] getOrientationVectors();
 }

@@ -5,7 +5,7 @@ package com.nokia.mid.payment;
  * This class contains valid data if the status returned in the userAndDeviceDataReceived() callback has value OK.
  * This provides get methods to retrieve each of the  User and Device data related information.
  */
-public class IAPClientUserAndDeviceData extends Object {
+public class IAPClientUserAndDeviceData {
 
 	/**
 	 * Returns the Nokia User Account information in hashed form.

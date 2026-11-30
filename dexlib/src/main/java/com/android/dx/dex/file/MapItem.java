@@ -180,16 +180,15 @@ public final class MapItem extends OffsettedItem {
     /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer(100);
 
-        sb.append(getClass().getName());
-        sb.append('{');
-        sb.append(section.toString());
-        sb.append(' ');
-        sb.append(type.toHuman());
-        sb.append('}');
+        String sb = getClass().getName() +
+                '{' +
+                section.toString() +
+                ' ' +
+                type.toHuman() +
+                '}';
 
-        return sb.toString();
+        return sb;
     }
 
     /** {@inheritDoc} */
@@ -200,7 +199,7 @@ public final class MapItem extends OffsettedItem {
 
     /** {@inheritDoc} */
     @Override
-    public final String toHuman() {
+    public String toHuman() {
         return toString();
     }
 
@@ -220,7 +219,7 @@ public final class MapItem extends OffsettedItem {
             out.annotate(0, offsetString() + ' ' + type.getTypeName() +
                     " map");
             out.annotate(2, "  type:   " + Hex.u2(value) + " // " +
-                    type.toString());
+                    type);
             out.annotate(2, "  unused: 0");
             out.annotate(4, "  size:   " + Hex.u4(itemCount));
             out.annotate(4, "  offset: " + Hex.u4(offset));

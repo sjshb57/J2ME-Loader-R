@@ -27,7 +27,7 @@ public interface FieldList
      *
      * @return the size
      */
-    public int size();
+    int size();
 
     /**
      * Get the {@code n}th field.
@@ -35,5 +35,5 @@ public interface FieldList
      * @param n {@code n >= 0, n < size();} which field
      * @return {@code non-null;} the field in question
      */
-    public Field get(int n);
+    Field get(int n);
 }

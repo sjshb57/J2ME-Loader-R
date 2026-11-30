@@ -73,11 +73,10 @@ public final class Form35c extends InsnFormat {
     /** {@inheritDoc} */
     @Override
     public boolean isCompatible(DalvInsn insn) {
-        if (!(insn instanceof CstInsn)) {
+        if (!(insn instanceof CstInsn ci)) {
             return false;
         }
 
-        CstInsn ci = (CstInsn) insn;
         int cpi = ci.getIndex();
 
         if (! unsignedFitsInShort(cpi)) {

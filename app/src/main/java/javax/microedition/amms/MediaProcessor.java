@@ -23,31 +23,31 @@ import javax.microedition.media.Controllable;
 import javax.microedition.media.MediaException;
 
 public interface MediaProcessor extends Controllable {
-	public final int UNKNOWN = -1;
-	public final int UNREALIZED = 100;
-	public final int REALIZED = 200;
-	public final int STARTED = 400;
-	public final int STOPPED = 300;
+	int UNKNOWN = -1;
+	int UNREALIZED = 100;
+	int REALIZED = 200;
+	int STARTED = 400;
+	int STOPPED = 300;
 
-	public void setInput(InputStream input, int length) throws javax.microedition.media.MediaException;
+	void setInput(InputStream input, int length) throws javax.microedition.media.MediaException;
 
-	public void setInput(Object image) throws javax.microedition.media.MediaException;
+	void setInput(Object image) throws javax.microedition.media.MediaException;
 
-	public void setOutput(OutputStream output);
+	void setOutput(OutputStream output);
 
-	public void start() throws MediaException;
+	void start() throws MediaException;
 
-	public void stop() throws MediaException;
+	void stop() throws MediaException;
 
-	public void complete() throws MediaException;
+	void complete() throws MediaException;
 
-	public void abort();
+	void abort();
 
-	public void addMediaProcessorListener(MediaProcessorListener mediaProcessorListener);
+	void addMediaProcessorListener(MediaProcessorListener mediaProcessorListener);
 
-	public void removeMediaProcessorListener(MediaProcessorListener mediaProcessorListener);
+	void removeMediaProcessorListener(MediaProcessorListener mediaProcessorListener);
 
-	public int getProgress();
+	int getProgress();
 
-	public int getState();
+	int getState();
 }

@@ -19,27 +19,27 @@ package javax.microedition.amms.control.camera;
 import javax.microedition.media.Control;
 
 public interface SnapshotControl extends Control {
-	public String SHOOTING_STOPPED = "SHOOTING_STOPPED";
-	public String STORAGE_ERROR = "STORAGE_ERROR";
-	public String WAITING_UNFREEZE = "WAITING_UNFREEZE";
-	public final static int FREEZE = -2;
-	public final static int FREEZE_AND_CONFIRM = -1;
+	String SHOOTING_STOPPED = "SHOOTING_STOPPED";
+	String STORAGE_ERROR = "STORAGE_ERROR";
+	String WAITING_UNFREEZE = "WAITING_UNFREEZE";
+	int FREEZE = -2;
+	int FREEZE_AND_CONFIRM = -1;
 
-	public void setDirectory(String directory);
+	void setDirectory(String directory);
 
-	public String getDirectory();
+	String getDirectory();
 
-	public void setFilePrefix(String prefix);
+	void setFilePrefix(String prefix);
 
-	public String getFilePrefix();
+	String getFilePrefix();
 
-	public void setFileSuffix(String suffix);
+	void setFileSuffix(String suffix);
 
-	public String getFileSuffix();
+	String getFileSuffix();
 
-	public void start(int maxShots) throws SecurityException;
+	void start(int maxShots) throws SecurityException;
 
-	public void stop();
+	void stop();
 
-	public void unfreeze(boolean save);
+	void unfreeze(boolean save);
 }

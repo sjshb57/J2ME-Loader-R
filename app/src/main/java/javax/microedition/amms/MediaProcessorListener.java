@@ -17,12 +17,12 @@
 package javax.microedition.amms;
 
 public interface MediaProcessorListener {
-	public static final String PROCESSOR_REALIZED = "processRealized";
-	public static final String PROCESSING_STARTED = "processingStarted";
-	public static final String PROCESSING_STOPPED = "processingStopped";
-	public static final String PROCESSING_ABORTED = "processingAborted";
-	public static final String PROCESSING_COMPLETED = "processingCompleted";
-	public static final String PROCESSING_ERROR = "processingError";
+	String PROCESSOR_REALIZED = "processRealized";
+	String PROCESSING_STARTED = "processingStarted";
+	String PROCESSING_STOPPED = "processingStopped";
+	String PROCESSING_ABORTED = "processingAborted";
+	String PROCESSING_COMPLETED = "processingCompleted";
+	String PROCESSING_ERROR = "processingError";
 
-	public void mediaProcessorUpdate(MediaProcessor processor, String event, Object eventData);
+	void mediaProcessorUpdate(MediaProcessor processor, String event, Object eventData);
 }

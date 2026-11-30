@@ -63,14 +63,13 @@ public final class Form21t extends InsnFormat {
     public boolean isCompatible(DalvInsn insn) {
         RegisterSpecList regs = insn.getRegisters();
 
-        if (!((insn instanceof TargetInsn) &&
+        if (!((insn instanceof TargetInsn ti) &&
               (regs.size() == 1) &&
               unsignedFitsInByte(regs.get(0).getReg()))) {
             return false;
         }
 
-        TargetInsn ti = (TargetInsn) insn;
-        return ti.hasTargetOffset() ? branchFits(ti) : true;
+        return !ti.hasTargetOffset() || branchFits(ti);
     }
 
     /** {@inheritDoc} */

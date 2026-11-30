@@ -72,7 +72,7 @@ public class BluetoothConnectionException extends IOException {
 	public final static int UNACCEPTABLE_PARAMS = 0x0006;
 
 
-	private int errorCode;
+	private final int errorCode;
 
 	/**
 	 * Creates a new {@code BluetoothConnectionException} with the error

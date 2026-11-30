@@ -1228,7 +1228,7 @@ public final class Dops {
      * the last in its chain
      */
     public static Dop getNextOrNull(Dop opcode, DexOptions options) {
-      int nextOpcode = opcode.getNextOpcode();
+      int nextOpcode = opcode.nextOpcode();
 
       if (nextOpcode == Opcodes.NO_NEXT) {
         return null;
@@ -1245,7 +1245,7 @@ public final class Dops {
      * @param opcode {@code non-null;} the opcode
      */
     private static void set(Dop opcode) {
-        int idx = opcode.getOpcode() - Opcodes.MIN_VALUE;
+        int idx = opcode.opcode() - Opcodes.MIN_VALUE;
         DOPS[idx] = opcode;
     }
 }

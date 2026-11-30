@@ -23,7 +23,7 @@ public class DeviceClass {
 	private static final int MAJOR_MASK = 0x001f00;
 	private static final int MINOR_MASK = 0x0000fc;
 
-	private int record;
+	private final int record;
 
 	public DeviceClass(int record) {
 		if ((record & 0xff000000) != 0)

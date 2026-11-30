@@ -78,9 +78,7 @@ public class PNGUtils {
 			ImageLineInt lineInt = lineSet.getImageLine(i);
 			ImageLineHelper.scaleUp(lineInt);
 			int[] r = lineToARGB32(lineInt, plte, trns, buf);
-			for (int j = 0; j < width; j++) {
-				pix[i * width + j] = r[j];
-			}
+            System.arraycopy(r, 0, pix, i * width + 0, width);
 		}
 		reader.end();
 		return Bitmap.createBitmap(pix, width, height, Bitmap.Config.ARGB_8888);

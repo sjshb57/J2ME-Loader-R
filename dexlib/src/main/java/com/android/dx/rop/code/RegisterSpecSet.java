@@ -49,11 +49,10 @@ public final class RegisterSpecSet extends MutabilityControl {
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof RegisterSpecSet)) {
+        if (!(other instanceof RegisterSpecSet otherSet)) {
             return false;
         }
 
-        RegisterSpecSet otherSet = (RegisterSpecSet) other;
         RegisterSpec[] otherSpecs = otherSet.specs;
         int len = specs.length;
 

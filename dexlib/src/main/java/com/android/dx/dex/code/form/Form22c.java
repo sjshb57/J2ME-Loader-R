@@ -70,14 +70,13 @@ public final class Form22c extends InsnFormat {
     @Override
     public boolean isCompatible(DalvInsn insn) {
         RegisterSpecList regs = insn.getRegisters();
-        if (!((insn instanceof CstInsn) &&
+        if (!((insn instanceof CstInsn ci) &&
               (regs.size() == 2) &&
               unsignedFitsInNibble(regs.get(0).getReg()) &&
               unsignedFitsInNibble(regs.get(1).getReg()))) {
             return false;
         }
 
-        CstInsn ci = (CstInsn) insn;
         int cpi = ci.getIndex();
 
         if (! unsignedFitsInShort(cpi)) {

@@ -56,7 +56,7 @@ public final class Dominators {
     private final ArrayList<SsaBasicBlock> vertex;
 
     /** {@code non-null;} the raw dominator info */
-    private final DomFront.DomInfo domInfos[];
+    private final DomFront.DomInfo[] domInfos;
 
     /**
      * Constructs an instance.

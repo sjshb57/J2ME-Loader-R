@@ -20,37 +20,37 @@ import javax.microedition.media.Control;
 import javax.microedition.media.MediaException;
 
 public interface ExposureControl extends Control {
-	public int[] getSupportedFStops();
+	int[] getSupportedFStops();
 
-	public int getFStop();
+	int getFStop();
 
-	public void setFStop(int aperture) throws MediaException;
+	void setFStop(int aperture) throws MediaException;
 
-	public int getMinExposureTime();
+	int getMinExposureTime();
 
-	public int getMaxExposureTime();
+	int getMaxExposureTime();
 
-	public int getExposureTime();
+	int getExposureTime();
 
-	public int setExposureTime(int time) throws MediaException;
+	int setExposureTime(int time) throws MediaException;
 
-	public int[] getSupportedISOs();
+	int[] getSupportedISOs();
 
-	public int getISO();
+	int getISO();
 
-	public void setISO(int iso) throws MediaException;
+	void setISO(int iso) throws MediaException;
 
-	public int[] getSupportedExposureCompensations();
+	int[] getSupportedExposureCompensations();
 
-	public int getExposureCompensation();
+	int getExposureCompensation();
 
-	public void setExposureCompensation(int ec) throws MediaException;
+	void setExposureCompensation(int ec) throws MediaException;
 
-	public int getExposureValue();
+	int getExposureValue();
 
-	public String[] getSupportedLightMeterings();
+	String[] getSupportedLightMeterings();
 
-	public void setLightMetering(String metering);
+	void setLightMetering(String metering);
 
-	public String getLightMetering();
+	String getLightMetering();
 }

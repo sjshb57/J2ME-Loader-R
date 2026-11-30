@@ -55,47 +55,34 @@ public final class StdCatchBuilder implements CatchBuilder {
      * Captured data for a single block that can throw. Addresses are resolved
      * when the table is built, after the Dalv instruction list has been laid
      * out.
+     *
+     * @param start    {@code non-null;} address of the last (throwing) instruction
+     * @param end      {@code non-null;} address just past the end of the block
+     * @param types    {@code null-ok;} handler types, or {@code null} if none
+     * @param handlers {@code null-ok;} handler target addresses, or {@code null} if none
      */
-    private static final class ThrowingBlock {
-        /** {@code non-null;} address of the last (throwing) instruction */
-        final CodeAddress start;
-
-        /** {@code non-null;} address just past the end of the block */
-        final CodeAddress end;
-
-        /** {@code null-ok;} handler types, or {@code null} if none */
-        final CstType[] types;
-
-        /** {@code null-ok;} handler target addresses, or {@code null} if none */
-        final CodeAddress[] handlers;
-
-        private ThrowingBlock(CodeAddress start, CodeAddress end,
-                CstType[] types, CodeAddress[] handlers) {
-            this.start = start;
-            this.end = end;
-            this.types = types;
-            this.handlers = handlers;
-        }
+        private record ThrowingBlock(CodeAddress start, CodeAddress end, CstType[] types,
+                                     CodeAddress[] handlers) {
 
         /**
-         * Makes the {@link CatchHandlerList} for this block. Addresses are
-         * resolved here, after the Dalv instruction list has been laid out.
-         *
-         * @return {@code non-null;} the handler list
-         */
-        private CatchHandlerList makeHandlers() {
-            if (types == null) {
-                return CatchHandlerList.EMPTY;
-            }
+             * Makes the {@link CatchHandlerList} for this block. Addresses are
+             * resolved here, after the Dalv instruction list has been laid out.
+             *
+             * @return {@code non-null;} the handler list
+             */
+            private CatchHandlerList makeHandlers() {
+                if (types == null) {
+                    return CatchHandlerList.EMPTY;
+                }
 
-            CatchHandlerList result = new CatchHandlerList(types.length);
-            for (int i = 0; i < types.length; i++) {
-                result.set(i, types[i], handlers[i].getAddress());
+                CatchHandlerList result = new CatchHandlerList(types.length);
+                for (int i = 0; i < types.length; i++) {
+                    result.set(i, types[i], handlers[i].getAddress());
+                }
+                result.setImmutable();
+                return result;
             }
-            result.setImmutable();
-            return result;
         }
-    }
 
     /**
      * Constructs an instance. It captures the data needed to build the catch
@@ -151,12 +138,12 @@ public final class StdCatchBuilder implements CatchBuilder {
                 continue;
             }
 
-            IntList successors = block.getSuccessors();
+            IntList successors = block.successors();
             CstType[] cstTypes = null;
             CodeAddress[] handlerAddrs = null;
 
             if (catchSize != 0) {
-                int primary = block.getPrimarySuccessor();
+                int primary = block.primarySuccessor();
 
                 if (((primary == -1) && (successors.size() != catchSize))
                         || ((primary != -1) &&

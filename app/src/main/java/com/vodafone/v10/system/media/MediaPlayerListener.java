@@ -17,11 +17,11 @@
 package com.vodafone.v10.system.media;
 
 public interface MediaPlayerListener {
-	public static final int PLAYED = 0;
+	int PLAYED = 0;
 
-	public static final int STOPPED = 1;
+	int STOPPED = 1;
 
-	public static final int PAUSED = 2;
+	int PAUSED = 2;
 
 	void mediaStateChanged(int state);
 }

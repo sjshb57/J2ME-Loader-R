@@ -16,8 +16,6 @@
 
 package com.android.dx.rop.code;
 
-import com.android.dx.rop.type.StdTypeList;
-import com.android.dx.rop.type.TypeList;
 import com.android.dx.util.Hex;
 import com.android.dx.util.IntList;
 import com.android.dx.util.LabeledList;
@@ -111,7 +109,7 @@ public final class BasicBlockList extends LabeledList {
         for (int i = 0; i < sz; i++) {
             BasicBlock one = (BasicBlock) getOrNull0(i);
             if (one != null) {
-                result += one.getInsns().size();
+                result += one.insns().size();
             }
         }
 
@@ -131,7 +129,7 @@ public final class BasicBlockList extends LabeledList {
         for (int i = 0; i < sz; i++) {
             BasicBlock one = (BasicBlock) getOrNull0(i);
             if (one != null) {
-                InsnList insns = one.getInsns();
+                InsnList insns = one.insns();
                 int insnsSz = insns.size();
 
                 for (int j = 0; j < insnsSz; j++) {
@@ -175,7 +173,7 @@ public final class BasicBlockList extends LabeledList {
 
         for (int i = 0; i < sz; i++) {
             BasicBlock one = get(i);
-            InsnList insns = one.getInsns();
+            InsnList insns = one.insns();
             insns.forEach(visitor);
         }
     }
@@ -200,8 +198,8 @@ public final class BasicBlockList extends LabeledList {
      * @return {@code null-ok;} the preferred successor, if any
      */
     public BasicBlock preferredSuccessorOf(BasicBlock block) {
-        int primarySuccessor = block.getPrimarySuccessor();
-        IntList successors = block.getSuccessors();
+        int primarySuccessor = block.primarySuccessor();
+        IntList successors = block.successors();
         int succSize = successors.size();
 
         switch (succSize) {

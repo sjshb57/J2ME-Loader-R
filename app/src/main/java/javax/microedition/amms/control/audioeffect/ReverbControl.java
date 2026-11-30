@@ -19,12 +19,12 @@ package javax.microedition.amms.control.audioeffect;
 import javax.microedition.amms.control.EffectControl;
 
 public interface ReverbControl extends EffectControl {
-	public int setReverbLevel(int level) throws IllegalArgumentException;
+	int setReverbLevel(int level) throws IllegalArgumentException;
 
-	public int getReverbLevel();
+	int getReverbLevel();
 
-	public void setReverbTime(int time) throws IllegalArgumentException,
+	void setReverbTime(int time) throws IllegalArgumentException,
 			javax.microedition.media.MediaException;
 
-	public int getReverbTime() throws javax.microedition.media.MediaException;
+	int getReverbTime() throws javax.microedition.media.MediaException;
 }

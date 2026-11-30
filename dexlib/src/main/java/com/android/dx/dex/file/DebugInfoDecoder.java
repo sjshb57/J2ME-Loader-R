@@ -473,8 +473,8 @@ public class DebugInfoDecoder {
             for (int i = pl.size() - 1; i >= 0; i--) {
                 PositionList.Entry ple = pl.get(i);
 
-                if (entry.line == ple.getPosition().getLine()
-                        && entry.address == ple.getAddress()) {
+                if (entry.line == ple.position().getLine()
+                        && entry.address == ple.address()) {
                     found = true;
                     break;
                 }

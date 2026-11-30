@@ -17,5 +17,5 @@
 package javax.microedition.amms.control;
 
 public interface ImageFormatControl extends FormatControl {
-	public int getEstimatedImageSize();
+	int getEstimatedImageSize();
 }

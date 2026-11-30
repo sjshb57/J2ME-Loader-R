@@ -19,18 +19,18 @@ package javax.microedition.amms.control.camera;
 import javax.microedition.media.Control;
 
 public interface FlashControl extends Control {
-	public final static int OFF = 1;
-	public final static int AUTO = 2;
-	public final static int AUTO_WITH_REDEYEREDUCE = 3;
-	public final static int FORCE = 4;
-	public final static int FORCE_WITH_REDEYEREDUCE = 5;
-	public final static int FILLIN = 6;
+	int OFF = 1;
+	int AUTO = 2;
+	int AUTO_WITH_REDEYEREDUCE = 3;
+	int FORCE = 4;
+	int FORCE_WITH_REDEYEREDUCE = 5;
+	int FILLIN = 6;
 
-	public int[] getSupportedModes();
+	int[] getSupportedModes();
 
-	public void setMode(int mode);
+	void setMode(int mode);
 
-	public int getMode();
+	int getMode();
 
-	public boolean isFlashReady();
+	boolean isFlashReady();
 }

@@ -56,7 +56,7 @@ public class Timer {
     private static final class TimerImpl extends Thread {
 
         private static final class TimerHeap {
-            private int DEFAULT_HEAP_SIZE = 256;
+            private final int DEFAULT_HEAP_SIZE = 256;
 
             private TimerTask[] timers = new TimerTask[DEFAULT_HEAP_SIZE];
 
@@ -180,7 +180,7 @@ public class Timer {
          * Contains scheduled events, sorted according to
          * {@code when} field of TaskScheduled object.
          */
-        private TimerHeap tasks = new TimerHeap();
+        private final TimerHeap tasks = new TimerHeap();
 
         /**
          * Starts a new timer.
@@ -327,24 +327,20 @@ public class Timer {
 
     }
 
-    private static final class FinalizerHelper {
-        private final TimerImpl impl;
+    private record FinalizerHelper(TimerImpl impl) {
 
-        FinalizerHelper(TimerImpl impl) {
-            this.impl = impl;
-        }
-
-        @Override protected void finalize() throws Throwable {
-            try {
-                synchronized (impl) {
-                    impl.finished = true;
-                    impl.notify();
+        @Override
+        protected void finalize() throws Throwable {
+                try {
+                    synchronized (impl) {
+                        impl.finished = true;
+                        impl.notify();
+                    }
+                } finally {
+                    super.finalize();
                 }
-            } finally {
-                super.finalize();
             }
         }
-    }
 
     private static long timerId;
 

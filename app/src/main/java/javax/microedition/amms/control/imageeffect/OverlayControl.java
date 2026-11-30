@@ -19,15 +19,15 @@ package javax.microedition.amms.control.imageeffect;
 import javax.microedition.amms.control.EffectControl;
 
 public interface OverlayControl extends EffectControl {
-	public int insertImage(Object image, int x, int y, int order) throws IllegalArgumentException;
+	int insertImage(Object image, int x, int y, int order) throws IllegalArgumentException;
 
-	public int insertImage(Object image, int x, int y, int order, int transparentColor) throws IllegalArgumentException;
+	int insertImage(Object image, int x, int y, int order, int transparentColor) throws IllegalArgumentException;
 
-	public void removeImage(Object image);
+	void removeImage(Object image);
 
-	public Object getImage(int order);
+	Object getImage(int order);
 
-	public int numberOfImages();
+	int numberOfImages();
 
-	public void clear();
+	void clear();
 }

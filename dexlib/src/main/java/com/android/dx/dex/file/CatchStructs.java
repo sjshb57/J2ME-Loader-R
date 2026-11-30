@@ -126,7 +126,7 @@ public final class CatchStructs {
          * will ensure they are sorted when we reiterate later.
          */
         for (int i = 0; i < size; i++) {
-            handlerOffsets.put(table.get(i).getHandlers(), null);
+            handlerOffsets.put(table.get(i).handlers(), null);
         }
 
         if (handlerOffsets.size() > 65535) {
@@ -161,12 +161,12 @@ public final class CatchStructs {
             for (int i = 0; i < listSize; i++) {
                 CatchHandlerList.Entry entry = list.get(i);
                 out.writeUleb128(
-                        typeIds.indexOf(entry.getExceptionType()));
-                out.writeUleb128(entry.getHandler());
+                        typeIds.indexOf(entry.exceptionType()));
+                out.writeUleb128(entry.handler());
             }
 
             if (catchesAll) {
-                out.writeUleb128(list.get(listSize).getHandler());
+                out.writeUleb128(list.get(listSize).handler());
             }
         }
 
@@ -199,8 +199,8 @@ public final class CatchStructs {
         int tableSize = table.size();
         for (int i = 0; i < tableSize; i++) {
             CatchTable.Entry one = table.get(i);
-            int start = one.getStart();
-            int end = one.getEnd();
+            int start = one.start();
+            int end = one.end();
             int insnCount = end - start;
 
             if (insnCount >= 65536) {
@@ -211,7 +211,7 @@ public final class CatchStructs {
 
             out.writeInt(start);
             out.writeShort(insnCount);
-            out.writeShort(handlerOffsets.get(one.getHandlers()));
+            out.writeShort(handlerOffsets.get(one.handlers()));
         }
 
         out.write(encodedHandlers);
@@ -244,9 +244,9 @@ public final class CatchStructs {
 
         for (int i = 0; i < size; i++) {
             CatchTable.Entry entry = table.get(i);
-            CatchHandlerList handlers = entry.getHandlers();
-            String s1 = subPrefix + "try " + Hex.u2or4(entry.getStart())
-                + ".." + Hex.u2or4(entry.getEnd());
+            CatchHandlerList handlers = entry.handlers();
+            String s1 = subPrefix + "try " + Hex.u2or4(entry.start())
+                + ".." + Hex.u2or4(entry.end());
             String s2 = handlers.toHuman(subPrefix, "");
 
             if (consume) {

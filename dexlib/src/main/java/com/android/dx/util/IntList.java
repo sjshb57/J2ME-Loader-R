@@ -113,11 +113,9 @@ public final class IntList extends MutabilityControl {
             return true;
         }
 
-        if (! (other instanceof IntList)) {
+        if (! (other instanceof IntList otherList)) {
             return false;
         }
-
-        IntList otherList = (IntList) other;
 
         if (sorted != otherList.sorted) {
             return false;

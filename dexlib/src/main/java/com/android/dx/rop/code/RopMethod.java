@@ -120,8 +120,8 @@ public final class RopMethod {
          */
         for (int i = 0; i < sz; i++) {
             BasicBlock one = blocks.get(i);
-            int label = one.getLabel();
-            IntList successors = one.getSuccessors();
+            int label = one.label();
+            IntList successors = one.successors();
             int ssz = successors.size();
             if (ssz == 0) {
                 // This block exits.

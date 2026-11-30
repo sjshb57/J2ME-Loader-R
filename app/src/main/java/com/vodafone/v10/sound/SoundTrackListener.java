@@ -17,5 +17,5 @@
 package com.vodafone.v10.sound;
 
 public interface SoundTrackListener {
-	public void eventOccurred(int event);
+	void eventOccurred(int event);
 }

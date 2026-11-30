@@ -171,7 +171,7 @@ public final class ConstantPoolParser {
                 }
                 String human = wasUtf8.get(i)
                         ? Hex.u2(i) + ": utf8{\"" + cst.toHuman() + "\"}"
-                        : Hex.u2(i) + ": " + cst.toString();
+                        : Hex.u2(i) + ": " + cst;
                 observer.parsed(bytes, offset, nextOffset - offset, human);
             }
 

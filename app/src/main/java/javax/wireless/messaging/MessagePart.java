@@ -36,7 +36,7 @@ public class MessagePart {
 					   String contentId,
 					   String contentLocation,
 					   String enc)
-			throws IOException, SizeExceededException {
+			throws IOException {
 		this.contents = IOUtils.toByteArray(is);
 		this.mimeType = mimeType;
 		this.contentId = contentId;

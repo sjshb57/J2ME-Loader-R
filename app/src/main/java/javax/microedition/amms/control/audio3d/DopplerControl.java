@@ -17,13 +17,13 @@
 package javax.microedition.amms.control.audio3d;
 
 public interface DopplerControl extends javax.microedition.media.Control {
-	public void setEnabled(boolean dopplerEnabled);
+	void setEnabled(boolean dopplerEnabled);
 
-	public boolean isEnabled();
+	boolean isEnabled();
 
-	public void setVelocityCartesian(int x, int y, int z);
+	void setVelocityCartesian(int x, int y, int z);
 
-	public int[] getVelocityCartesian();
+	int[] getVelocityCartesian();
 
-	public void setVelocitySpherical(int azimuth, int elevation, int radius);
+	void setVelocitySpherical(int azimuth, int elevation, int radius);
 }

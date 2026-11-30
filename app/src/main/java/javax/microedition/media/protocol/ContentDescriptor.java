@@ -18,7 +18,7 @@ package javax.microedition.media.protocol;
 
 public class ContentDescriptor {
 
-	private String contentType;
+	private final String contentType;
 
 	public ContentDescriptor(String contentType) {
 		this.contentType = contentType;

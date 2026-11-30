@@ -95,11 +95,9 @@ public final class Annotations extends MutabilityControl
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (! (other instanceof Annotations)) {
+        if (! (other instanceof Annotations otherAnnotations)) {
             return false;
         }
-
-        Annotations otherAnnotations = (Annotations) other;
 
         return annotations.equals(otherAnnotations.annotations);
     }

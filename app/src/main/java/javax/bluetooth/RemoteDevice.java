@@ -73,10 +73,8 @@ public class RemoteDevice {
 				|| conn instanceof org.microemu.cldc.btl2cap.L2CAPConnectionImpl))
 			throw new java.lang.IllegalArgumentException("not a RFCOMM connection");
 
-		if (conn instanceof org.microemu.cldc.btspp.SPPConnectionImpl) {
-			org.microemu.cldc.btspp.SPPConnectionImpl connection =
-					(org.microemu.cldc.btspp.SPPConnectionImpl) conn;
-			if (connection.socket == null)
+		if (conn instanceof org.microemu.cldc.btspp.SPPConnectionImpl connection) {
+            if (connection.socket == null)
 				throw new IOException("socket is null");
 			return new RemoteDevice(connection.socket.getRemoteDevice());
 		} else {

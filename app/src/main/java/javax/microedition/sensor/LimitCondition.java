@@ -17,11 +17,11 @@
 package javax.microedition.sensor;
 
 public final class LimitCondition implements Condition {
-	public final double getLimit() {
+	public double getLimit() {
 		return 0;
 	}
 
-	public final String getOperator() {
+	public String getOperator() {
 		return "";
 	}
 

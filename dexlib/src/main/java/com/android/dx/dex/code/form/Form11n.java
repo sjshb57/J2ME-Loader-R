@@ -68,20 +68,17 @@ public final class Form11n extends InsnFormat {
     public boolean isCompatible(DalvInsn insn) {
         RegisterSpecList regs = insn.getRegisters();
 
-        if (!((insn instanceof CstInsn) &&
+        if (!((insn instanceof CstInsn ci) &&
               (regs.size() == 1) &&
               unsignedFitsInNibble(regs.get(0).getReg()))) {
             return false;
         }
 
-        CstInsn ci = (CstInsn) insn;
         Constant cst = ci.getConstant();
 
-        if (!(cst instanceof CstLiteralBits)) {
+        if (!(cst instanceof CstLiteralBits cb)) {
             return false;
         }
-
-        CstLiteralBits cb = (CstLiteralBits) cst;
 
         return cb.fitsInInt() && signedFitsInNibble(cb.getIntBits());
     }

@@ -22,6 +22,7 @@ package javax.microedition.shell;
 import static ru.playsoftware.j2meloader.util.Constants.*;
 
 import android.annotation.SuppressLint;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
@@ -633,14 +634,14 @@ public class MicroActivity extends AppCompatActivity {
 			int paddingT = getResources().getDimensionPixelOffset(androidx.appcompat.R.dimen.abc_dialog_padding_top_material);
 			dialog.setView(cb, paddingH, paddingT, paddingH, 0);
 
-			dialog.setButton(dialog.BUTTON_POSITIVE, getText(android.R.string.yes), (d, w) -> {
+			dialog.setButton(DialogInterface.BUTTON_POSITIVE, getText(android.R.string.yes), (d, w) -> {
 				if (cb.isChecked()) {
 					vk.saveScreenParams();
 				}
 				vk.onLayoutChanged(VirtualKeyboard.TYPE_CUSTOM);
 			});
 		} else {
-			dialog.setButton(dialog.BUTTON_POSITIVE, getText(android.R.string.yes), (d, w) ->
+			dialog.setButton(DialogInterface.BUTTON_POSITIVE, getText(android.R.string.yes), (d, w) ->
 					ContextHolder.getVk().onLayoutChanged(VirtualKeyboard.TYPE_CUSTOM));
 		}
 		dialog.show();

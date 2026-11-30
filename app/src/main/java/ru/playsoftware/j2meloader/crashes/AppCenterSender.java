@@ -43,8 +43,8 @@ import ru.playsoftware.j2meloader.util.Constants;
 
 public class AppCenterSender implements ReportSender {
 	private static final String TAG = AppCenterSender.class.getName();
-	private static String BASE_URL = "https://in.appcenter.ms/logs?Api-Version=1.0.0";
-	private static String FORM_KEY = "a7a26221-df9a-4e50-87a0-f76856e6e71d";
+	private static final String BASE_URL = "https://in.appcenter.ms/logs?Api-Version=1.0.0";
+	private static final String FORM_KEY = "a7a26221-df9a-4e50-87a0-f76856e6e71d";
 
 	@Override
 	public void send(@NonNull Context context, @NonNull final CrashReportData report) {

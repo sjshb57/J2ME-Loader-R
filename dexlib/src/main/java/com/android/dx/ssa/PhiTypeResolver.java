@@ -24,6 +24,7 @@ import com.android.dx.rop.type.Type;
 import com.android.dx.rop.type.TypeBearer;
 import java.util.BitSet;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Resolves the result types of phi instructions. When phi instructions
@@ -113,7 +114,7 @@ public class PhiTypeResolver {
      * @return true if equal
      */
     private static boolean equalsHandlesNulls(LocalItem a, LocalItem b) {
-        return (a == b) || ((a != null) && a.equals(b));
+        return Objects.equals(a, b);
     }
 
     /**

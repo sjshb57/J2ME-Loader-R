@@ -33,7 +33,7 @@ import java.util.Enumeration;
 
 public class FileSystemRegistry {
 
-	private static FileSystemRegistryDelegate impl;
+	private static final FileSystemRegistryDelegate impl;
 
 	static {
 		impl = (FileSystemRegistryDelegate) ImplFactory.getImplementation(FileSystemRegistry.class, FileSystemRegistryDelegate.class);

@@ -68,8 +68,7 @@ public class LiteralOpUpgrader {
      */
     private static boolean isConstIntZeroOrKnownNull(RegisterSpec spec) {
         TypeBearer tb = spec.getTypeBearer();
-        if (tb instanceof CstLiteralBits) {
-            CstLiteralBits clb = (CstLiteralBits) tb;
+        if (tb instanceof CstLiteralBits clb) {
             return (clb.getLongBits() == 0);
         }
         return false;

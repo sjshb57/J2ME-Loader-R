@@ -151,8 +151,7 @@ public class DeadCodeRemover {
                 RegisterSpec result = insn.getResult();
                 if (result == null) continue;
                 for (SsaInsn use : useList[result.getReg()]) {
-                    if (use instanceof PhiInsn) {
-                        PhiInsn phiUse = (PhiInsn) use;
+                    if (use instanceof PhiInsn phiUse) {
                         phiUse.removePhiRegister(result);
                     }
                 }

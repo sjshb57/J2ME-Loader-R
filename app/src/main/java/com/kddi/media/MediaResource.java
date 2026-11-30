@@ -31,7 +31,7 @@ import ru.playsoftware.j2meloader.util.IOUtils;
 public class MediaResource {
 
 	private Player player;
-	private String type;
+	private final String type;
 
 	public Player _getPlayer() {
 		// workaround

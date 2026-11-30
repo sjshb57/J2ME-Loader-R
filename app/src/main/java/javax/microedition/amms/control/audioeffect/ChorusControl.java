@@ -19,27 +19,27 @@ package javax.microedition.amms.control.audioeffect;
 import javax.microedition.amms.control.EffectControl;
 
 public interface ChorusControl extends EffectControl {
-	public int setWetLevel(int level);
+	int setWetLevel(int level);
 
-	public int getWetLevel();
+	int getWetLevel();
 
-	public void setModulationRate(int rate);
+	void setModulationRate(int rate);
 
-	public int getModulationRate();
+	int getModulationRate();
 
-	public int getMinModulationRate();
+	int getMinModulationRate();
 
-	public int getMaxModulationRate();
+	int getMaxModulationRate();
 
-	public void setModulationDepth(int percentage);
+	void setModulationDepth(int percentage);
 
-	public int getModulationDepth();
+	int getModulationDepth();
 
-	public int getMaxModulationDepth();
+	int getMaxModulationDepth();
 
-	public void setAverageDelay(int delay);
+	void setAverageDelay(int delay);
 
-	public int getAverageDelay();
+	int getAverageDelay();
 
-	public int getMaxAverageDelay();
+	int getMaxAverageDelay();
 }

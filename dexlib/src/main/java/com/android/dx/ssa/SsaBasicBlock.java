@@ -33,7 +33,6 @@ import com.android.dx.util.IntSet;
 import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -42,7 +41,7 @@ import java.util.List;
 public final class SsaBasicBlock {
 
 	/** {@code non-null;} insn list associated with this instance */
-    private ArrayList<SsaInsn> insns;
+    private final ArrayList<SsaInsn> insns;
 
     /** {@code non-null;} predecessor set (by block list index) */
     private BitSet predecessors;
@@ -63,13 +62,13 @@ public final class SsaBasicBlock {
     private int primarySuccessor = -1;
 
     /** label of block in rop form */
-    private int ropLabel;
+    private final int ropLabel;
 
     /** {@code non-null;} method we belong to */
-    private SsaMethod parent;
+    private final SsaMethod parent;
 
     /** our index into parent.getBlock() */
-    private int index;
+    private final int index;
 
     /** list of dom children */
     private final ArrayList<SsaBasicBlock> domChildren;
@@ -139,8 +138,8 @@ public final class SsaBasicBlock {
         BasicBlockList ropBlocks = rmeth.getBlocks();
         BasicBlock bb = ropBlocks.get(basicBlockIndex);
         SsaBasicBlock result =
-            new SsaBasicBlock(basicBlockIndex, bb.getLabel(), parent);
-        InsnList ropInsns = bb.getInsns();
+            new SsaBasicBlock(basicBlockIndex, bb.label(), parent);
+        InsnList ropInsns = bb.insns();
 
         result.insns.ensureCapacity(ropInsns.size());
 
@@ -150,17 +149,17 @@ public final class SsaBasicBlock {
 
         result.predecessors = SsaMethod.bitSetFromLabelList(
                 ropBlocks,
-                rmeth.labelToPredecessors(bb.getLabel()));
+                rmeth.labelToPredecessors(bb.label()));
 
         result.successors
-                = SsaMethod.bitSetFromLabelList(ropBlocks, bb.getSuccessors());
+                = SsaMethod.bitSetFromLabelList(ropBlocks, bb.successors());
 
         result.successorList
                 = SsaMethod.indexListFromLabelList(ropBlocks,
-                    bb.getSuccessors());
+                    bb.successors());
 
         if (result.successorList.size() != 0) {
-            int primarySuccessor = bb.getPrimarySuccessor();
+            int primarySuccessor = bb.primarySuccessor();
 
             result.primarySuccessor = (primarySuccessor < 0)
                     ? -1 : ropBlocks.indexOfLabel(primarySuccessor);
@@ -665,7 +664,7 @@ public final class SsaBasicBlock {
         int category = rs.getCategory();
 
         return regsUsed.get(reg)
-                || (category == 2 ? regsUsed.get(reg + 1) : false);
+                || (category == 2 && regsUsed.get(reg + 1));
     }
 
     /**

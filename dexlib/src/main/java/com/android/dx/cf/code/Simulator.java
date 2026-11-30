@@ -85,12 +85,12 @@ public class Simulator {
      * @param frame {@code non-null;} frame to operate on
      */
     public void simulate(ByteBlock bb, Frame frame) {
-        int end = bb.getEnd();
+        int end = bb.end();
 
         visitor.setFrame(frame);
 
         try {
-            for (int off = bb.getStart(); off < end; /*off*/) {
+            for (int off = bb.start(); off < end; /*off*/) {
                 int length = code.parseInstruction(off, visitor);
                 visitor.setPreviousOffset(off);
                 off += length;
@@ -661,8 +661,7 @@ public class Simulator {
                     /*
                      * Check whether invoke-polymorphic is required and supported.
                     */
-                    if (cst instanceof CstMethodRef) {
-                        CstMethodRef methodRef = (CstMethodRef) cst;
+                    if (cst instanceof CstMethodRef methodRef) {
                         if (methodRef.isSignaturePolymorphic()) {
                             if (!dexOptions.canUseInvokePolymorphic()) {
                                 throw new SimException(

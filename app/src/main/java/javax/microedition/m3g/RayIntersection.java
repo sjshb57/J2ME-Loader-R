@@ -21,10 +21,10 @@ public class RayIntersection {
 	private Node intersected = null;
 	private float distance = 0.f;
 	private int submeshIndex = 0;
-	private float[] textureS = new float[Defs.NUM_TEXTURE_UNITS];
-	private float[] textureT = new float[Defs.NUM_TEXTURE_UNITS];
-	private float[] normal = new float[3];
-	private float[] ray = new float[6];
+	private final float[] textureS = new float[Defs.NUM_TEXTURE_UNITS];
+	private final float[] textureT = new float[Defs.NUM_TEXTURE_UNITS];
+	private final float[] normal = new float[3];
+	private final float[] ray = new float[6];
 
 	public RayIntersection() {
 		normal[0] = 0.f;

@@ -17,7 +17,7 @@
 package javax.microedition.amms.control.audio3d;
 
 public interface DirectivityControl extends OrientationControl {
-	public void setParameters(int minAngle, int maxAngle, int rearLevel);
+	void setParameters(int minAngle, int maxAngle, int rearLevel);
 
-	public int[] getParameters();
+	int[] getParameters();
 }

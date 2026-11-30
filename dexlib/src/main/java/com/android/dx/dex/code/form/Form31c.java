@@ -70,7 +70,7 @@ public final class Form31c extends InsnFormat {
     /** {@inheritDoc} */
     @Override
     public boolean isCompatible(DalvInsn insn) {
-        if (!(insn instanceof CstInsn)) {
+        if (!(insn instanceof CstInsn ci)) {
             return false;
         }
 
@@ -102,7 +102,6 @@ public final class Form31c extends InsnFormat {
             return false;
         }
 
-        CstInsn ci = (CstInsn) insn;
         Constant cst = ci.getConstant();
 
         return (cst instanceof CstType) ||

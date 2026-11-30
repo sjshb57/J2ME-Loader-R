@@ -25,8 +25,8 @@ public class InternalSourceStream extends InputStream {
 
 	private static final int BUFFER_SIZE = 1024;
 
-	private SourceStream sourceStream;
-	private byte[] buffer;
+	private final SourceStream sourceStream;
+	private final byte[] buffer;
 
 	public InternalSourceStream(SourceStream sourceStream) {
 		this.sourceStream = sourceStream;

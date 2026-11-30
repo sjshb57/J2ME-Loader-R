@@ -178,8 +178,8 @@ public final class AnnotationItem extends OffsettedItem {
         out.annotate(0, prefix + "type: " + annotation.getType().toHuman());
 
         for (NameValuePair pair : annotation.getNameValuePairs()) {
-            CstString name = pair.getName();
-            Constant value = pair.getValue();
+            CstString name = pair.name();
+            Constant value = pair.value();
 
             out.annotate(0, prefix + name.toHuman() + ": " +
                     ValueEncoder.constantToHuman(value));

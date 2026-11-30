@@ -20,27 +20,27 @@ import javax.microedition.media.Control;
 import javax.microedition.media.MediaException;
 
 public interface FocusControl extends Control {
-	public final static int AUTO = -1000;
-	public final static int AUTO_LOCK = -1005;
-	public final static int NEXT = -1001;
-	public final static int PREVIOUS = -1002;
-	public final static int UNKNOWN = -1004;
+	int AUTO = -1000;
+	int AUTO_LOCK = -1005;
+	int NEXT = -1001;
+	int PREVIOUS = -1002;
+	int UNKNOWN = -1004;
 
-	public int setFocus(int distance) throws MediaException;
+	int setFocus(int distance) throws MediaException;
 
-	public int getFocus();
+	int getFocus();
 
-	public int getMinFocus();
+	int getMinFocus();
 
-	public int getFocusSteps();
+	int getFocusSteps();
 
-	public boolean isManualFocusSupported();
+	boolean isManualFocusSupported();
 
-	public boolean isAutoFocusSupported();
+	boolean isAutoFocusSupported();
 
-	public boolean isMacroSupported();
+	boolean isMacroSupported();
 
-	public void setMacro(boolean enable) throws MediaException;
+	void setMacro(boolean enable) throws MediaException;
 
-	public boolean getMacro();
+	boolean getMacro();
 }

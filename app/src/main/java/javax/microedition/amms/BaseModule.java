@@ -23,7 +23,7 @@ import javax.microedition.media.MediaException;
 import javax.microedition.media.Player;
 
 public class BaseModule implements Module {
-	private ArrayList<Player> players;
+	private final ArrayList<Player> players;
 
 	public BaseModule() {
 		players = new ArrayList<>();

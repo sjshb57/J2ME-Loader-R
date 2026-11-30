@@ -38,7 +38,7 @@ import java.nio.charset.UnsupportedCharsetException;
  * specific XML files being written with it.
  */
 public class FastXmlSerializer implements XmlSerializer {
-	private static final String ESCAPE_TABLE[] = new String[]{
+	private static final String[] ESCAPE_TABLE = new String[]{
 			"&#0;", "&#1;", "&#2;", "&#3;", "&#4;", "&#5;", "&#6;", "&#7;",  // 0-7
 			"&#8;", "&#9;", "&#10;", "&#11;", "&#12;", "&#13;", "&#14;", "&#15;", // 8-15
 			"&#16;", "&#17;", "&#18;", "&#19;", "&#20;", "&#21;", "&#22;", "&#23;", // 16-23
@@ -51,7 +51,7 @@ public class FastXmlSerializer implements XmlSerializer {
 
 	private static final int DEFAULT_BUFFER_LEN = 32 * 1024;
 
-	private static String sSpace = "                                                              ";
+	private static final String sSpace = "                                                              ";
 
 	private final int mBufferLen;
 	private final char[] mText;
@@ -61,7 +61,7 @@ public class FastXmlSerializer implements XmlSerializer {
 
 	private OutputStream mOutputStream;
 	private CharsetEncoder mCharset;
-	private ByteBuffer mBytes;
+	private final ByteBuffer mBytes;
 
 	private boolean mIndent = false;
 	private boolean mInTag;

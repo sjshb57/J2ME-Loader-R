@@ -59,11 +59,10 @@ public final class CstNat extends Constant {
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof CstNat)) {
+        if (!(other instanceof CstNat otherNat)) {
             return false;
         }
 
-        CstNat otherNat = (CstNat) other;
         return name.equals(otherNat.name) &&
             descriptor.equals(otherNat.descriptor);
     }
@@ -153,7 +152,7 @@ public final class CstNat extends Constant {
      * @return {@code true} iff this is a reference to an
      * instance initialization method
      */
-    public final boolean isInstanceInit() {
+    public boolean isInstanceInit() {
         return name.getString().equals("<init>");
     }
 
@@ -165,7 +164,7 @@ public final class CstNat extends Constant {
      * @return {@code true} iff this is a reference to an
      * instance initialization method
      */
-    public final boolean isClassInit() {
+    public boolean isClassInit() {
         return name.getString().equals("<clinit>");
     }
 
@@ -176,7 +175,7 @@ public final class CstNat extends Constant {
      * @return {@code true} iff the name suggest it could be
      * signature polymorphic method.
      */
-    public final boolean isSignaturePolymorphic() {
+    public boolean isSignaturePolymorphic() {
         final String INVOKE = "invoke";
         final String INVOKE_EXACT = "invokeExact";
 

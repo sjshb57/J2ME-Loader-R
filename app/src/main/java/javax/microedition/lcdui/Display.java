@@ -108,13 +108,11 @@ public class Display {
 		if (disp == current) {
 			return;
 		}
-		if (current instanceof Canvas) {
-			Canvas c = (Canvas) current;
-			c.setInvisible();
+		if (current instanceof Canvas c) {
+            c.setInvisible();
 		}
-		if (disp instanceof Alert) {
-			Alert alert = (Alert) disp;
-			alert.setReturnScreen(current);
+		if (disp instanceof Alert alert) {
+            alert.setReturnScreen(current);
 			showAlert(alert);
 		}
 		current = disp;

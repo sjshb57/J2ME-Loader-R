@@ -88,9 +88,8 @@ public class RenderProxy {
 
 	static Texture getTexture(Object3D obj) {
 		Texture texture = obj.texture;
-		if (texture instanceof MultiTexture) {
-			MultiTexture mt = (MultiTexture) texture;
-			return mt.getCurrentTexture();
+		if (texture instanceof MultiTexture mt) {
+            return mt.getCurrentTexture();
 		}
 		return texture;
 	}
@@ -202,9 +201,8 @@ public class RenderProxy {
 			pattern = figure.pattern;
 
 			Texture texture = figure.texture;
-			if (texture instanceof MultiTexture) {
-				MultiTexture mt = (MultiTexture) texture;
-				int size = mt.size;
+			if (texture instanceof MultiTexture mt) {
+                int size = mt.size;
 				if (size > 0) {
 					texArray = new TextureImpl[size];
 					for (int i = 0; i < size; i++) {
@@ -262,10 +260,9 @@ public class RenderProxy {
 
 		PrimitiveNode(Primitive primitive, int x, int y) {
 			super(primitive, x, y);
-			if (primitive instanceof Point) {
-				Point point = (Point) primitive;
+			if (primitive instanceof Point point) {
 
-				command = Graphics3D.PRIMITVE_POINTS | Graphics3D.PDATA_NORMAL_NONE | 1 << 16;
+                command = Graphics3D.PRIMITVE_POINTS | Graphics3D.PDATA_NORMAL_NONE | 1 << 16;
 				command |= Graphics3D.PDATA_COLOR_PER_COMMAND | Graphics3D.PDATA_TEXURE_COORD_NONE;
 				command |= point.blendingType - Primitive.BLENDING_NONE << 5;
 				command |= Graphics3D.PATTR_LIGHTING | Graphics3D.PATTR_SPHERE_MAP;
@@ -273,10 +270,9 @@ public class RenderProxy {
 				Vector3D v = point.vertices[0];
 				data = new int[]{v.x, v.y, v.z, point.color};
 				colorOffset = 3;
-			} else if (primitive instanceof Line) {
-				Line line = (Line) primitive;
+			} else if (primitive instanceof Line line) {
 
-				command = Graphics3D.PRIMITVE_LINES | Graphics3D.PDATA_NORMAL_NONE | 1 << 16;
+                command = Graphics3D.PRIMITVE_LINES | Graphics3D.PDATA_NORMAL_NONE | 1 << 16;
 				command |= Graphics3D.PDATA_COLOR_PER_COMMAND | Graphics3D.PDATA_TEXURE_COORD_NONE;
 				command |= line.blendingType - Primitive.BLENDING_NONE << 5;
 				command |= Graphics3D.PATTR_LIGHTING | Graphics3D.PATTR_SPHERE_MAP;
@@ -285,10 +281,9 @@ public class RenderProxy {
 				Vector3D v2 = line.vertices[1];
 				data = new int[]{v1.x, v1.y, v1.z, v2.x, v2.y, v2.z, line.color};
 				colorOffset = 6;
-			} else if (primitive instanceof Triangle) {
-				Triangle triangle = (Triangle) primitive;
+			} else if (primitive instanceof Triangle triangle) {
 
-				int dataSize = 3 * 3;
+                int dataSize = 3 * 3;
 				command = Graphics3D.PRIMITVE_TRIANGLES | 1 << 16;
 				command |= Graphics3D.PATTR_SPHERE_MAP;
 				Vector3D[] normals = triangle.normals;
@@ -328,10 +323,9 @@ public class RenderProxy {
 					System.arraycopy(triangle.textureCoords, 0, data, texOffset, 6);
 					colorOffset += 6;
 				}
-			} else if (primitive instanceof Quadrangle) {
-				Quadrangle quadrangle = (Quadrangle) primitive;
+			} else if (primitive instanceof Quadrangle quadrangle) {
 
-				int dataSize = 4 * 3;
+                int dataSize = 4 * 3;
 				command = Graphics3D.PRIMITVE_QUADS | 1 << 16;
 				command |= Graphics3D.PATTR_SPHERE_MAP;
 				Vector3D[] normals = quadrangle.normals;
@@ -371,9 +365,8 @@ public class RenderProxy {
 					System.arraycopy(quadrangle.textureCoords, 0, data, texOffset, 8);
 					colorOffset += 8;
 				}
-			} else if (primitive instanceof PointSprite) {
-				PointSprite sprite = (PointSprite) primitive;
-				Texture texture = RenderProxy.getTexture(sprite);
+			} else if (primitive instanceof PointSprite sprite) {
+                Texture texture = RenderProxy.getTexture(sprite);
 				if (texture == null) {
 					return;
 				}

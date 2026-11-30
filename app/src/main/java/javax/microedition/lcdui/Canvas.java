@@ -161,7 +161,7 @@ public abstract class Canvas extends Displayable {
 	private boolean skipLeftSoft;
 	private boolean skipRightSoft;
 	private int gamepadAxisMask;
-	private int[][] lastPointerPos = new int[20][2];
+	private final int[][] lastPointerPos = new int[20][2];
 
 	protected Canvas() {
 		this(forceFullscreen);

@@ -91,7 +91,7 @@ public final class LocalVariableExtractor {
     private void processBlock(int label) {
         RegisterSpecSet primaryState = resultInfo.mutableCopyOfStarts(label);
         BasicBlock block = blocks.labelToBlock(label);
-        InsnList insns = block.getInsns();
+        InsnList insns = block.insns();
         int insnSz = insns.size();
 
         /*
@@ -174,9 +174,9 @@ public final class LocalVariableExtractor {
          * where the start state for a block changes).
          */
 
-        IntList successors = block.getSuccessors();
+        IntList successors = block.successors();
         int succSz = successors.size();
-        int primarySuccessor = block.getPrimarySuccessor();
+        int primarySuccessor = block.primarySuccessor();
 
         for (int i = 0; i < succSz; i++) {
             int succ = successors.get(i);

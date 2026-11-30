@@ -360,12 +360,12 @@ public final class BasicBlocker implements BytecodeArray.Visitor {
 
             for (int i = 0; i < catchSz; i++) {
                 ByteCatchList.Item item = catches.get(i);
-                int start = item.getStartPc();
-                int end = item.getEndPc();
+                int start = item.startPc();
+                int end = item.endPc();
                 if (Bits.anyInRange(liveSet, start, end)) {
                     Bits.set(blockSet, start);
                     Bits.set(blockSet, end);
-                    addWorkIfNecessary(item.getHandlerPc(), true);
+                    addWorkIfNecessary(item.handlerPc(), true);
                 }
             }
         }

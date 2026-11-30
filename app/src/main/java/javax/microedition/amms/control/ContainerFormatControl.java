@@ -17,5 +17,5 @@
 package javax.microedition.amms.control;
 
 public interface ContainerFormatControl extends FormatControl {
-	public void setFormat(String format);
+	void setFormat(String format);
 }

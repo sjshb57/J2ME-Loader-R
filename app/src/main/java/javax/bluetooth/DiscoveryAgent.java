@@ -212,8 +212,8 @@ public class DiscoveryAgent {
 
 	}
 
-	private LinkedList<Transaction> transList = new LinkedList<>();
-	private HashSet<BluetoothDevice> discoveredList = new HashSet<>();
+	private final LinkedList<Transaction> transList = new LinkedList<>();
+	private final HashSet<BluetoothDevice> discoveredList = new HashSet<>();
 
 	DiscoveryAgent() throws BluetoothStateException {
 		adapter = BluetoothAdapter.getDefaultAdapter();

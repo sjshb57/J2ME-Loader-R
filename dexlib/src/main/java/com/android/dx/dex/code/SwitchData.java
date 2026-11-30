@@ -101,7 +101,7 @@ public final class SwitchData extends VariableSizeInsn {
     @Override
     public void writeTo(AnnotatedOutput out) {
         int baseAddress = user.getAddress();
-        int defaultTarget = Dops.PACKED_SWITCH.getFormat().codeSize();
+        int defaultTarget = Dops.PACKED_SWITCH.format().codeSize();
         int sz = targets.length;
 
         if (packed) {

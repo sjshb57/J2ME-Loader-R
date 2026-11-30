@@ -21,44 +21,32 @@ import com.android.dx.io.Opcodes;
 
 /**
  * Representation of an opcode.
+ *
+ * @param opcode     {@code Opcodes.isValid();} the opcode value itself
+ * @param family     {@code Opcodes.isValid();} the opcode family
+ * @param nextOpcode {@code Opcodes.isValid();} what opcode (by number) to try next
+ *                   when attempting to match an opcode to particular arguments;
+ *                   {@code Opcodes.NO_NEXT} to indicate that this is the last
+ *                   opcode to try in a particular chain
+ * @param format     {@code non-null;} the instruction format
+ * @param hasResult  whether this opcode uses a result register
  */
-public final class Dop {
-    /** {@code Opcodes.isValid();} the opcode value itself */
-    private final int opcode;
-
-    /** {@code Opcodes.isValid();} the opcode family */
-    private final int family;
-
-    /**
-     * {@code Opcodes.isValid();} what opcode (by number) to try next
-     * when attempting to match an opcode to particular arguments;
-     * {@code Opcodes.NO_NEXT} to indicate that this is the last
-     * opcode to try in a particular chain
-     */
-    private final int nextOpcode;
-
-    /** {@code non-null;} the instruction format */
-    private final InsnFormat format;
-
-    /** whether this opcode uses a result register */
-    private final boolean hasResult;
-
+public record Dop(int opcode, int family, int nextOpcode, InsnFormat format, boolean hasResult) {
     /**
      * Constructs an instance.
      *
-     * @param opcode {@code Opcodes.isValid();} the opcode value
-     * itself
-     * @param family {@code Opcodes.isValid();} the opcode family
+     * @param opcode     {@code Opcodes.isValid();} the opcode value
+     *                   itself
+     * @param family     {@code Opcodes.isValid();} the opcode family
      * @param nextOpcode {@code Opcodes.isValid();} what opcode (by
-     * number) to try next when attempting to match an opcode to
-     * particular arguments; {@code Opcodes.NO_NEXT} to indicate that
-     * this is the last opcode to try in a particular chain
-     * @param format {@code non-null;} the instruction format
-     * @param hasResult whether the opcode has a result register; if so it
-     * is always the first register
+     *                   number) to try next when attempting to match an opcode to
+     *                   particular arguments; {@code Opcodes.NO_NEXT} to indicate that
+     *                   this is the last opcode to try in a particular chain
+     * @param format     {@code non-null;} the instruction format
+     * @param hasResult  whether the opcode has a result register; if so it
+     *                   is always the first register
      */
-    public Dop(int opcode, int family, int nextOpcode, InsnFormat format,
-            boolean hasResult) {
+    public Dop {
         if (!Opcodes.isValidShape(opcode)) {
             throw new IllegalArgumentException("bogus opcode");
         }
@@ -75,14 +63,11 @@ public final class Dop {
             throw new NullPointerException("format == null");
         }
 
-        this.opcode = opcode;
-        this.family = family;
-        this.nextOpcode = nextOpcode;
-        this.format = format;
-        this.hasResult = hasResult;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
         return getName();
@@ -93,7 +78,8 @@ public final class Dop {
      *
      * @return {@code Opcodes.MIN_VALUE..Opcodes.MAX_VALUE;} the opcode value
      */
-    public int getOpcode() {
+    @Override
+    public int opcode() {
         return opcode;
     }
 
@@ -103,7 +89,8 @@ public final class Dop {
      *
      * @return {@code Opcodes.MIN_VALUE..Opcodes.MAX_VALUE;} the opcode family
      */
-    public int getFamily() {
+    @Override
+    public int family() {
         return family;
     }
 
@@ -112,7 +99,8 @@ public final class Dop {
      *
      * @return {@code non-null;} the instruction format
      */
-    public InsnFormat getFormat() {
+    @Override
+    public InsnFormat format() {
         return format;
     }
 
@@ -121,6 +109,7 @@ public final class Dop {
      *
      * @return {@code true} iff this opcode uses a result register
      */
+    @Override
     public boolean hasResult() {
         return hasResult;
     }
@@ -142,7 +131,8 @@ public final class Dop {
      *
      * @return {@code Opcodes.MIN_VALUE..Opcodes.MAX_VALUE;} the opcode value
      */
-    public int getNextOpcode() {
+    @Override
+    public int nextOpcode() {
         return nextOpcode;
     }
 
@@ -154,18 +144,30 @@ public final class Dop {
      */
     public Dop getOppositeTest() {
         switch (opcode) {
-            case Opcodes.IF_EQ:  return Dops.IF_NE;
-            case Opcodes.IF_NE:  return Dops.IF_EQ;
-            case Opcodes.IF_LT:  return Dops.IF_GE;
-            case Opcodes.IF_GE:  return Dops.IF_LT;
-            case Opcodes.IF_GT:  return Dops.IF_LE;
-            case Opcodes.IF_LE:  return Dops.IF_GT;
-            case Opcodes.IF_EQZ: return Dops.IF_NEZ;
-            case Opcodes.IF_NEZ: return Dops.IF_EQZ;
-            case Opcodes.IF_LTZ: return Dops.IF_GEZ;
-            case Opcodes.IF_GEZ: return Dops.IF_LTZ;
-            case Opcodes.IF_GTZ: return Dops.IF_LEZ;
-            case Opcodes.IF_LEZ: return Dops.IF_GTZ;
+            case Opcodes.IF_EQ:
+                return Dops.IF_NE;
+            case Opcodes.IF_NE:
+                return Dops.IF_EQ;
+            case Opcodes.IF_LT:
+                return Dops.IF_GE;
+            case Opcodes.IF_GE:
+                return Dops.IF_LT;
+            case Opcodes.IF_GT:
+                return Dops.IF_LE;
+            case Opcodes.IF_LE:
+                return Dops.IF_GT;
+            case Opcodes.IF_EQZ:
+                return Dops.IF_NEZ;
+            case Opcodes.IF_NEZ:
+                return Dops.IF_EQZ;
+            case Opcodes.IF_LTZ:
+                return Dops.IF_GEZ;
+            case Opcodes.IF_GEZ:
+                return Dops.IF_LTZ;
+            case Opcodes.IF_GTZ:
+                return Dops.IF_LEZ;
+            case Opcodes.IF_LEZ:
+                return Dops.IF_GTZ;
         }
 
         throw new IllegalArgumentException("bogus opcode: " + this);

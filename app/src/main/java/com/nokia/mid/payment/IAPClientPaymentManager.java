@@ -128,7 +128,7 @@ import javax.microedition.util.ContextHolder;
  * </pre>
  * <p>
  */
-public final class IAPClientPaymentManager extends Object {
+public final class IAPClientPaymentManager {
 
 	/**
 	 * The operation is executed as a normal one. The user authentication is requested when necessary.

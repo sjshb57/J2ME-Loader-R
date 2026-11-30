@@ -67,11 +67,10 @@ public final class Form3rc extends InsnFormat {
     /** {@inheritDoc} */
     @Override
     public boolean isCompatible(DalvInsn insn) {
-        if (!(insn instanceof CstInsn)) {
+        if (!(insn instanceof CstInsn ci)) {
             return false;
         }
 
-        CstInsn ci = (CstInsn) insn;
         int cpi = ci.getIndex();
         Constant cst = ci.getConstant();
 

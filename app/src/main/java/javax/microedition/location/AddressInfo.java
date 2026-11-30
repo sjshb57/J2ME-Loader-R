@@ -41,9 +41,7 @@ public class AddressInfo {
 	}
 
 	AddressInfo(AddressInfo other) {
-		for (int i = 0; i < 17; i++) {
-			this.addressFields[i] = other.addressFields[i];
-		}
+        System.arraycopy(other.addressFields, 0, this.addressFields, 0, 17);
 	}
 
 	public String getField(int field) {

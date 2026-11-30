@@ -20,7 +20,7 @@ public final class ObjectCondition implements Condition {
 	public ObjectCondition(Object limit) {
 	}
 
-	public final Object getLimit() {
+	public Object getLimit() {
 		return null;
 	}
 

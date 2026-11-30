@@ -17,12 +17,12 @@
 package javax.microedition.sensor;
 
 public class ChannelInfoImpl implements ChannelInfo {
-	private float accuracy;
-	private int dataType;
-	private MeasurementRange[] measurementRanges;
-	private String name;
-	private int scale;
-	private Unit unit;
+	private final float accuracy;
+	private final int dataType;
+	private final MeasurementRange[] measurementRanges;
+	private final String name;
+	private final int scale;
+	private final Unit unit;
 
 	public ChannelInfoImpl(float accuracy, int dataType, MeasurementRange[] measurementRanges,
 						   String name, int scale, Unit unit) {

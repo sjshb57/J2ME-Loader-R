@@ -64,15 +64,14 @@ public final class Form22t extends InsnFormat {
     public boolean isCompatible(DalvInsn insn) {
         RegisterSpecList regs = insn.getRegisters();
 
-        if (!((insn instanceof TargetInsn) &&
+        if (!((insn instanceof TargetInsn ti) &&
               (regs.size() == 2) &&
               unsignedFitsInNibble(regs.get(0).getReg()) &&
               unsignedFitsInNibble(regs.get(1).getReg()))) {
             return false;
         }
 
-        TargetInsn ti = (TargetInsn) insn;
-        return ti.hasTargetOffset() ? branchFits(ti) : true;
+        return !ti.hasTargetOffset() || branchFits(ti);
     }
 
     /** {@inheritDoc} */

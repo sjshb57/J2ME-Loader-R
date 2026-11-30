@@ -33,17 +33,17 @@ public class AboutDialogFragment extends DialogFragment {
 	@NonNull
 	@Override
 	public Dialog onCreateDialog(Bundle savedInstanceState) {
-		StringBuilder message = new StringBuilder().append(getText(R.string.version))
-				.append(BuildConfig.VERSION_NAME)
-				.append(getText(R.string.about_discord))
-				.append(getText(R.string.about_github))
-				.append(getText(R.string.about_4pda))
-				.append(getText(R.string.about_xda))
-				.append(getText(R.string.about_emugen_wiki))
-				.append(getText(R.string.about_crowdin))
-				.append(getText(R.string.about_copyright));
+        String message = String.valueOf(getText(R.string.version)) +
+                BuildConfig.VERSION_NAME +
+                getText(R.string.about_discord) +
+                getText(R.string.about_github) +
+                getText(R.string.about_4pda) +
+                getText(R.string.about_xda) +
+                getText(R.string.about_emugen_wiki) +
+                getText(R.string.about_crowdin) +
+                getText(R.string.about_copyright);
 		TextView tv = new TextView(getActivity());
-		tv.setText(Html.fromHtml(message.toString()));
+		tv.setText(Html.fromHtml(message));
 		tv.setTextSize(16);
 		tv.setMovementMethod(new ScrollingMovementMethod());
 		Linkify.addLinks(tv, Linkify.ALL);

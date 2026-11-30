@@ -31,7 +31,7 @@ import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 
 public class ExtendedImage extends com.siemens.mp.misc.NativeMem {
-	private Image image;
+	private final Image image;
 
 	public ExtendedImage(Image image) {
 		if (image == null || image.getWidth() % 8 != 0) {

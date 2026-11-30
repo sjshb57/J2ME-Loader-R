@@ -144,7 +144,7 @@ public final class ProtoIdItem extends IndexedItem {
             }
 
             sb.append(")");
-            out.annotate(0, indexString() + ' ' + sb.toString());
+            out.annotate(0, indexString() + ' ' + sb);
             out.annotate(4, "  shorty_idx:      " + Hex.u4(shortyIdx) +
                     " // " + shortForm.toQuoted());
             out.annotate(4, "  return_type_idx: " + Hex.u4(returnIdx) +

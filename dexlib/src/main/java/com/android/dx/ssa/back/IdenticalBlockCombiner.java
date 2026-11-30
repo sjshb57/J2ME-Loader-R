@@ -61,12 +61,12 @@ public class IdenticalBlockCombiner {
         for (int bindex = 0; bindex < szBlocks; bindex++) {
             BasicBlock b = blocks.get(bindex);
 
-            if (toDelete.get(b.getLabel())) {
+            if (toDelete.get(b.label())) {
                 // doomed block
                 continue;
             }
 
-            IntList preds = ropMethod.labelToPredecessors(b.getLabel());
+            IntList preds = ropMethod.labelToPredecessors(b.label());
 
             // ...look at all of it's predecessors that have only one succ...
             int szPreds = preds.size();
@@ -76,7 +76,7 @@ public class IdenticalBlockCombiner {
                 BasicBlock iBlock = blocks.labelToBlock(iLabel);
 
                 if (toDelete.get(iLabel)
-                        || iBlock.getSuccessors().size() > 1
+                        || iBlock.successors().size() > 1
                         || iBlock.getFirstInsn().getOpcode().getOpcode() ==
                             RegOps.MOVE_RESULT) {
                     continue;
@@ -89,7 +89,7 @@ public class IdenticalBlockCombiner {
                     int jLabel = preds.get(j);
                     BasicBlock jBlock = blocks.labelToBlock(jLabel);
 
-                    if (jBlock.getSuccessors().size() == 1
+                    if (jBlock.successors().size() == 1
                             && compareInsns(iBlock, jBlock)) {
 
                         toCombine.add(jLabel);
@@ -102,7 +102,7 @@ public class IdenticalBlockCombiner {
         }
 
         for (int i = szBlocks - 1; i >= 0; i--) {
-            if (toDelete.get(newBlocks.get(i).getLabel())) {
+            if (toDelete.get(newBlocks.get(i).label())) {
                 newBlocks.set(i, null);
             }
         }
@@ -121,7 +121,7 @@ public class IdenticalBlockCombiner {
      * @return {@code true} iff the two blocks' instructions are the same
      */
     private static boolean compareInsns(BasicBlock a, BasicBlock b) {
-        return a.getInsns().contentEquals(b.getInsns());
+        return a.insns().contentEquals(b.insns());
     }
 
     /**
@@ -138,7 +138,7 @@ public class IdenticalBlockCombiner {
         for (int i = 0; i < szBetas; i++) {
             int betaLabel = betaLabels.get(i);
             BasicBlock bb = blocks.labelToBlock(betaLabel);
-            IntList preds = ropMethod.labelToPredecessors(bb.getLabel());
+            IntList preds = ropMethod.labelToPredecessors(bb.label());
             int szPreds = preds.size();
 
             for (int j = 0; j < szPreds; j++) {
@@ -157,11 +157,11 @@ public class IdenticalBlockCombiner {
      * @param newLabel label of new successor
      */
     private void replaceSucc(BasicBlock block, int oldLabel, int newLabel) {
-        IntList newSuccessors = block.getSuccessors().mutableCopy();
+        IntList newSuccessors = block.successors().mutableCopy();
         int newPrimarySuccessor;
 
         newSuccessors.set(newSuccessors.indexOf(oldLabel), newLabel);
-        newPrimarySuccessor = block.getPrimarySuccessor();
+        newPrimarySuccessor = block.primarySuccessor();
 
         if (newPrimarySuccessor == oldLabel) {
             newPrimarySuccessor = newLabel;
@@ -169,9 +169,9 @@ public class IdenticalBlockCombiner {
 
         newSuccessors.setImmutable();
 
-        BasicBlock newBB = new BasicBlock(block.getLabel(),
-                block.getInsns(), newSuccessors, newPrimarySuccessor);
+        BasicBlock newBB = new BasicBlock(block.label(),
+                block.insns(), newSuccessors, newPrimarySuccessor);
 
-        newBlocks.set(newBlocks.indexOfLabel(block.getLabel()), newBB);
+        newBlocks.set(newBlocks.indexOfLabel(block.label()), newBB);
     }
 }

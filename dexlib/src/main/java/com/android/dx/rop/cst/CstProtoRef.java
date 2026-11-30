@@ -32,10 +32,9 @@ public class CstProtoRef extends Constant {
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof CstProtoRef)) {
+        if (!(other instanceof CstProtoRef otherCstProtoRef)) {
             return false;
         }
-        CstProtoRef otherCstProtoRef = (CstProtoRef) other;
         return getPrototype().equals(otherCstProtoRef.getPrototype());
     }
 

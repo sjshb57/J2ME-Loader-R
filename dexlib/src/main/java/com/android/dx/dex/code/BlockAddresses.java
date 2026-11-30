@@ -64,7 +64,7 @@ public final class BlockAddresses {
      * @return {@code non-null;} the appropriate instance
      */
     public CodeAddress getStart(BasicBlock block) {
-        return starts[block.getLabel()];
+        return starts[block.label()];
     }
 
     /**
@@ -84,7 +84,7 @@ public final class BlockAddresses {
      * @return {@code non-null;} the appropriate instance
      */
     public CodeAddress getLast(BasicBlock block) {
-        return lasts[block.getLabel()];
+        return lasts[block.label()];
     }
 
     /**
@@ -95,7 +95,7 @@ public final class BlockAddresses {
      * @return {@code non-null;} the appropriate instance
      */
     public CodeAddress getEnd(BasicBlock block) {
-        return ends[block.getLabel()];
+        return ends[block.label()];
     }
 
     /**
@@ -107,8 +107,8 @@ public final class BlockAddresses {
 
         for (int i = 0; i < sz; i++) {
             BasicBlock one = blocks.get(i);
-            int label = one.getLabel();
-            Insn insn = one.getInsns().get(0);
+            int label = one.label();
+            Insn insn = one.insns().get(0);
 
             starts[label] = new CodeAddress(insn.getPosition());
 

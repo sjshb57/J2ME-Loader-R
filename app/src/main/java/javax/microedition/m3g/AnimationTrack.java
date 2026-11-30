@@ -49,7 +49,7 @@ public class AnimationTrack extends Object3D {
 	//------------------------------------------------------------------
 
 	private AnimationController controller;
-	private KeyframeSequence sequence;
+	private final KeyframeSequence sequence;
 
 	//------------------------------------------------------------------
 	// Constructors

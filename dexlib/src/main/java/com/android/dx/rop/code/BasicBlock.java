@@ -16,48 +16,36 @@
 
 package com.android.dx.rop.code;
 
-import com.android.dx.rop.type.TypeList;
 import com.android.dx.util.Hex;
 import com.android.dx.util.IntList;
 import com.android.dx.util.LabeledItem;
 
 /**
  * Basic block of register-based instructions.
+ *
+ * @param label            {@code >= 0;} target label for this block
+ * @param insns            {@code non-null;} list of instructions in this block
+ * @param successors       {@code non-null;} full list of successors that this block may
+ *                         branch to
+ * @param primarySuccessor {@code >= -1;} the primary / standard-flow / "default" successor, or
+ *                         {@code -1} if this block has no successors (that is, it
+ *                         exits the function/method)
  */
-public final class BasicBlock implements LabeledItem {
-    /** {@code >= 0;} target label for this block */
-    private final int label;
-
-    /** {@code non-null;} list of instructions in this block */
-    private final InsnList insns;
-
-    /**
-     * {@code non-null;} full list of successors that this block may
-     * branch to
-     */
-    private final IntList successors;
-
-    /**
-     * {@code >= -1;} the primary / standard-flow / "default" successor, or
-     * {@code -1} if this block has no successors (that is, it
-     * exits the function/method)
-     */
-    private final int primarySuccessor;
-
+public record BasicBlock(int label, InsnList insns, IntList successors,
+                         int primarySuccessor) implements LabeledItem {
     /**
      * Constructs an instance. The predecessor set is set to {@code null}.
      *
-     * @param label {@code >= 0;} target label for this block
-     * @param insns {@code non-null;} list of instructions in this block
-     * @param successors {@code non-null;} full list of successors that this
-     * block may branch to
+     * @param label            {@code >= 0;} target label for this block
+     * @param insns            {@code non-null;} list of instructions in this block
+     * @param successors       {@code non-null;} full list of successors that this
+     *                         block may branch to
      * @param primarySuccessor {@code >= -1;} the primary / standard-flow /
-     * "default" successor, or {@code -1} if this block has no
-     * successors (that is, it exits the function/method or is an
-     * unconditional throw)
+     *                         "default" successor, or {@code -1} if this block has no
+     *                         successors (that is, it exits the function/method or is an
+     *                         unconditional throw)
      */
-    public BasicBlock(int label, InsnList insns, IntList successors,
-                      int primarySuccessor) {
+    public BasicBlock {
         if (label < 0) {
             throw new IllegalArgumentException("label < 0");
         }
@@ -79,15 +67,15 @@ public final class BasicBlock implements LabeledItem {
             Rop one = insns.get(i).getOpcode();
             if (one.getBranchingness() != Rop.BRANCH_NONE) {
                 throw new IllegalArgumentException("insns[" + i + "] is a " +
-                                                   "branch or can throw");
+                        "branch or can throw");
             }
         }
 
         Insn lastInsn = insns.get(sz - 1);
         if (lastInsn.getOpcode().getBranchingness() == Rop.BRANCH_NONE) {
             throw new IllegalArgumentException("insns does not end with " +
-                                               "a branch or throwing " +
-                                               "instruction");
+                    "a branch or throwing " +
+                    "instruction");
         }
 
         try {
@@ -106,15 +94,11 @@ public final class BasicBlock implements LabeledItem {
                     "primarySuccessor " + primarySuccessor + " not in successors " + successors);
         }
 
-        this.label = label;
-        this.insns = insns;
-        this.successors = successors;
-        this.primarySuccessor = primarySuccessor;
     }
 
     /**
      * {@inheritDoc}
-     *
+     * <p>
      * Instances of this class compare by identity. That is,
      * {@code x.equals(y)} is only true if {@code x == y}.
      */
@@ -125,7 +109,7 @@ public final class BasicBlock implements LabeledItem {
 
     /**
      * {@inheritDoc}
-     *
+     * <p>
      * Return the identity hashcode of this instance. This is proper,
      * since instances of this class compare by identity (see {@link #equals}).
      */
@@ -140,7 +124,7 @@ public final class BasicBlock implements LabeledItem {
      * @return {@code >= 0;} the label
      */
     @Override
-	public int getLabel() {
+    public int label() {
         return label;
     }
 
@@ -149,7 +133,8 @@ public final class BasicBlock implements LabeledItem {
      *
      * @return {@code non-null;} the instruction list
      */
-    public InsnList getInsns() {
+    @Override
+    public InsnList insns() {
         return insns;
     }
 
@@ -158,7 +143,8 @@ public final class BasicBlock implements LabeledItem {
      *
      * @return {@code non-null;} the successors list
      */
-    public IntList getSuccessors() {
+    @Override
+    public IntList successors() {
         return successors;
     }
 
@@ -168,7 +154,8 @@ public final class BasicBlock implements LabeledItem {
      * @return {@code >= -1;} the primary successor, or {@code -1} if this
      * block has no successors at all
      */
-    public int getPrimarySuccessor() {
+    @Override
+    public int primarySuccessor() {
         return primarySuccessor;
     }
 
@@ -247,7 +234,7 @@ public final class BasicBlock implements LabeledItem {
      */
     public BasicBlock withRegisterOffset(int delta) {
         return new BasicBlock(label, insns.withRegisterOffset(delta),
-                              successors, primarySuccessor);
+                successors, primarySuccessor);
     }
 
     public String toString() {
@@ -260,8 +247,9 @@ public final class BasicBlock implements LabeledItem {
     public interface Visitor {
         /**
          * Visits a basic block
+         *
          * @param b block visited
          */
-        public void visitBlock (BasicBlock b);
+        void visitBlock(BasicBlock b);
     }
 }

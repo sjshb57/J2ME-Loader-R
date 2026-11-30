@@ -21,21 +21,18 @@ import com.android.dx.rop.cst.CstString;
 
 /**
  * A (name, value) pair. These are used as the contents of an annotation.
+ *
+ * @param name  {@code non-null;} the name
+ * @param value {@code non-null;} the value
  */
-public final class NameValuePair implements Comparable<NameValuePair> {
-    /** {@code non-null;} the name */
-    private final CstString name;
-
-    /** {@code non-null;} the value */
-    private final Constant value;
-
+public record NameValuePair(CstString name, Constant value) implements Comparable<NameValuePair> {
     /**
      * Construct an instance.
      *
-     * @param name {@code non-null;} the name
+     * @param name  {@code non-null;} the name
      * @param value {@code non-null;} the value
      */
-    public NameValuePair(CstString name, Constant value) {
+    public NameValuePair {
         if (name == null) {
             throw new NullPointerException("name == null");
         }
@@ -44,30 +41,25 @@ public final class NameValuePair implements Comparable<NameValuePair> {
             throw new NullPointerException("value == null");
         }
 
-        this.name = name;
-        this.value = value;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     public String toString() {
         return name.toHuman() + ":" + value;
     }
 
-    /** {@inheritDoc} */
-    public int hashCode() {
-        return name.hashCode() * 31 + value.hashCode();
-    }
-
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     public boolean equals(Object other) {
-        if (! (other instanceof NameValuePair)) {
+        if (!(other instanceof NameValuePair otherPair)) {
             return false;
         }
 
-        NameValuePair otherPair = (NameValuePair) other;
-
         return name.equals(otherPair.name)
-            && value.equals(otherPair.value);
+                && value.equals(otherPair.value);
     }
 
     /**
@@ -77,7 +69,7 @@ public final class NameValuePair implements Comparable<NameValuePair> {
      * order.</p>
      */
     @Override
-	public int compareTo(NameValuePair other) {
+    public int compareTo(NameValuePair other) {
         int result = name.compareTo(other.name);
 
         if (result != 0) {
@@ -92,7 +84,8 @@ public final class NameValuePair implements Comparable<NameValuePair> {
      *
      * @return {@code non-null;} the name
      */
-    public CstString getName() {
+    @Override
+    public CstString name() {
         return name;
     }
 
@@ -101,7 +94,8 @@ public final class NameValuePair implements Comparable<NameValuePair> {
      *
      * @return {@code non-null;} the value
      */
-    public Constant getValue() {
+    @Override
+    public Constant value() {
         return value;
     }
 }

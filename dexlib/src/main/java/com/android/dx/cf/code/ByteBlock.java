@@ -22,38 +22,29 @@ import com.android.dx.util.LabeledItem;
 
 /**
  * Representation of a basic block in a bytecode array.
+ *
+ * @param label      {@code >= 0;} label for this block
+ * @param start      {@code >= 0;} bytecode offset (inclusive) of the start of the block
+ * @param end        {@code > start;} bytecode offset (exclusive) of the end of the block
+ * @param successors {@code non-null;} list of successors that this block may branch to
+ * @param catches    {@code non-null;} list of exceptions caught and their handler targets
  */
-public final class ByteBlock implements LabeledItem {
-    /** {@code >= 0;} label for this block */
-    private final int label;
-
-    /** {@code >= 0;} bytecode offset (inclusive) of the start of the block */
-    private final int start;
-
-    /** {@code > start;} bytecode offset (exclusive) of the end of the block */
-    private final int end;
-
-    /** {@code non-null;} list of successors that this block may branch to */
-    private final IntList successors;
-
-    /** {@code non-null;} list of exceptions caught and their handler targets */
-    private final ByteCatchList catches;
-
+public record ByteBlock(int label, int start, int end, IntList successors,
+                        ByteCatchList catches) implements LabeledItem {
     /**
      * Constructs an instance.
      *
-     * @param label {@code >= 0;} target label for this block
-     * @param start {@code >= 0;} bytecode offset (inclusive) of the start
-     * of the block
-     * @param end {@code > start;} bytecode offset (exclusive) of the end
-     * of the block
+     * @param label      {@code >= 0;} target label for this block
+     * @param start      {@code >= 0;} bytecode offset (inclusive) of the start
+     *                   of the block
+     * @param end        {@code > start;} bytecode offset (exclusive) of the end
+     *                   of the block
      * @param successors {@code non-null;} list of successors that this block may
-     * branch to
-     * @param catches {@code non-null;} list of exceptions caught and their
-     * handler targets
+     *                   branch to
+     * @param catches    {@code non-null;} list of exceptions caught and their
+     *                   handler targets
      */
-    public ByteBlock(int label, int start, int end, IntList successors,
-                     ByteCatchList catches) {
+    public ByteBlock {
         if (label < 0) {
             throw new IllegalArgumentException("label < 0");
         }
@@ -74,8 +65,8 @@ public final class ByteBlock implements LabeledItem {
         for (int i = 0; i < sz; i++) {
             if (successors.get(i) < 0) {
                 throw new IllegalArgumentException("successors[" + i +
-                                                   "] == " +
-                                                   successors.get(i));
+                        "] == " +
+                        successors.get(i));
             }
         }
 
@@ -83,18 +74,15 @@ public final class ByteBlock implements LabeledItem {
             throw new NullPointerException("catches == null");
         }
 
-        this.label = label;
-        this.start = start;
-        this.end = end;
-        this.successors = successors;
-        this.catches = catches;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
         return '{' + Hex.u2(label) + ": " + Hex.u2(start) + ".." +
-            Hex.u2(end) + '}';
+                Hex.u2(end) + '}';
     }
 
     /**
@@ -103,7 +91,7 @@ public final class ByteBlock implements LabeledItem {
      * @return {@code >= 0;} the label
      */
     @Override
-	public int getLabel() {
+    public int label() {
         return label;
     }
 
@@ -112,7 +100,8 @@ public final class ByteBlock implements LabeledItem {
      *
      * @return {@code >= 0;} the start offset
      */
-    public int getStart() {
+    @Override
+    public int start() {
         return start;
     }
 
@@ -121,7 +110,8 @@ public final class ByteBlock implements LabeledItem {
      *
      * @return {@code > getStart();} the end offset
      */
-    public int getEnd() {
+    @Override
+    public int end() {
         return end;
     }
 
@@ -131,7 +121,8 @@ public final class ByteBlock implements LabeledItem {
      *
      * @return {@code non-null;} the successor list
      */
-    public IntList getSuccessors() {
+    @Override
+    public IntList successors() {
         return successors;
     }
 
@@ -140,7 +131,8 @@ public final class ByteBlock implements LabeledItem {
      *
      * @return {@code non-null;} the catch list
      */
-    public ByteCatchList getCatches() {
+    @Override
+    public ByteCatchList catches() {
         return catches;
     }
 }

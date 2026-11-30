@@ -184,31 +184,26 @@ public class SsaToRop {
     }
 
     /**
-     * Helper for {@link #removePhiFunctions}: PhiSuccessorUpdater for
-     * adding move instructions to predecessors based on phi insns.
-     */
-    private static class PhiVisitor implements PhiInsn.Visitor {
-        private final ArrayList<SsaBasicBlock> blocks;
-
-        public PhiVisitor(ArrayList<SsaBasicBlock> blocks) {
-            this.blocks = blocks;
-        }
+         * Helper for {@link #removePhiFunctions}: PhiSuccessorUpdater for
+         * adding move instructions to predecessors based on phi insns.
+         */
+        private record PhiVisitor(ArrayList<SsaBasicBlock> blocks) implements PhiInsn.Visitor {
 
         @Override
-		public void visitPhiInsn(PhiInsn insn) {
-            RegisterSpecList sources = insn.getSources();
-            RegisterSpec result = insn.getResult();
-            int sz = sources.size();
+        public void visitPhiInsn(PhiInsn insn) {
+                RegisterSpecList sources = insn.getSources();
+                RegisterSpec result = insn.getResult();
+                int sz = sources.size();
 
-            for (int i = 0; i < sz; i++) {
-                RegisterSpec source = sources.get(i);
-                SsaBasicBlock predBlock = blocks.get(
-                        insn.predBlockIndexForSourcesIndex(i));
+                for (int i = 0; i < sz; i++) {
+                    RegisterSpec source = sources.get(i);
+                    SsaBasicBlock predBlock = blocks.get(
+                            insn.predBlockIndexForSourcesIndex(i));
 
-                predBlock.addMoveToEnd(result, source);
+                    predBlock.addMoveToEnd(result, source);
+                }
             }
         }
-    }
 
     /**
      * Moves the parameter registers, which allocateRegisters() places

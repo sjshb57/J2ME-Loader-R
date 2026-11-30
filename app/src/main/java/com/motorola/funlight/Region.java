@@ -17,17 +17,17 @@
 package com.motorola.funlight;
 
 public interface Region {
-	public int getColor();
+	int getColor();
 
-	public int getControl();
+	int getControl();
 
-	public int getID();
+	int getID();
 
-	public void releaseControl();
+	void releaseControl();
 
-	public int setColor(byte red, byte green, byte blue);
+	int setColor(byte red, byte green, byte blue);
 
-	public int setColor(int color);
+	int setColor(int color);
 
-	public String toString();
+	String toString();
 }

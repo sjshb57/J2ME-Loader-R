@@ -19,12 +19,12 @@ package javax.bluetooth;
 import java.util.HashMap;
 
 class J2MEServiceRecord implements ServiceRecord {
-	private RemoteDevice dev;
-	private UUID uuid;
-	private boolean skipAfterWrite;
-	private boolean btl2cap;
+	private final RemoteDevice dev;
+	private final UUID uuid;
+	private final boolean skipAfterWrite;
+	private final boolean btl2cap;
 	private Object notifier;
-	private HashMap<Integer, DataElement> dataElements = new HashMap<>();
+	private final HashMap<Integer, DataElement> dataElements = new HashMap<>();
 
 	private static final int PROTOCOL_DESCRIPTOR_LIST = 0x0004;
 	private static final int SERVICE_CLASS_ID_LIST = 0x0001;

@@ -32,11 +32,11 @@ import org.microemu.microedition.io.ServiceRecordHolder;
 
 public class LocalDevice implements ActivityResultListener {
 	private static LocalDevice dev;
-	private DiscoveryAgent agent;
-	private static Hashtable<String, String> properties;
+	private final DiscoveryAgent agent;
+	private static final Hashtable<String, String> properties;
 	private volatile boolean lock = false;
 	private boolean cancelled = false;
-	private Object monitor = new Object();
+	private final Object monitor = new Object();
 
 	static {
 		properties = new Hashtable<>();
@@ -171,9 +171,8 @@ public class LocalDevice implements ActivityResultListener {
 			throw new java.lang.IllegalArgumentException("not a RFCOMM connection");
 
 		J2MEServiceRecord record;
-		if (notifier instanceof org.microemu.cldc.btspp.Connection) {
-			org.microemu.cldc.btspp.Connection conn = (org.microemu.cldc.btspp.Connection) notifier;
-			if (conn.socket == null)
+		if (notifier instanceof org.microemu.cldc.btspp.Connection conn) {
+            if (conn.socket == null)
 				// probably calling this for local device, so socket isn't opened
 				record = new J2MEServiceRecord(null, conn.connUuid, false, false);
 			else

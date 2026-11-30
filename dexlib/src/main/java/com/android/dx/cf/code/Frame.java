@@ -272,12 +272,10 @@ public final class Frame {
      */
     private static LocalsArray adjustLocalsForSubroutines(
             LocalsArray locals, IntList subroutines) {
-        if (! (locals instanceof LocalsArraySet)) {
+        if (! (locals instanceof LocalsArraySet laSet)) {
             // nothing to see here
             return locals;
         }
-
-        LocalsArraySet laSet = (LocalsArraySet)locals;
 
         if (subroutines.size() == 0) {
             /*

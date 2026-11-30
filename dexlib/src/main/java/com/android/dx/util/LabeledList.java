@@ -16,8 +16,6 @@
 
 package com.android.dx.util;
 
-import java.util.Arrays;
-
 /**
  * A list of labeled items, allowing easy lookup by label.
  */
@@ -135,7 +133,7 @@ public class LabeledList extends FixedSizeList {
             LabeledItem li = (LabeledItem) get0(i);
 
             if (li != null) {
-                labelToIndex.set(li.getLabel(), i);
+                labelToIndex.set(li.label(), i);
             }
         }
     }
@@ -152,11 +150,11 @@ public class LabeledList extends FixedSizeList {
         set0(n, item);
 
         if (old != null) {
-            removeLabel(old.getLabel());
+            removeLabel(old.label());
         }
 
         if (item != null) {
-            addLabelIndex(item.getLabel(), n);
+            addLabelIndex(item.label(), n);
         }
     }
 }

@@ -28,10 +28,10 @@ import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 
 public class TiledBackground extends GraphicObject {
-	private Image[] pixels;
-	private byte[] map;
-	private int widthInTiles;
-	private int heightInTiles;
+	private final Image[] pixels;
+	private final byte[] map;
+	private final int widthInTiles;
+	private final int heightInTiles;
 	private int posx;
 	private int posy;
 

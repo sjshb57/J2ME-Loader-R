@@ -21,7 +21,7 @@ import android.os.Vibrator;
 import android.view.InputDevice;
 
 public class VibrationController {
-	private Vibrator systemVibrator;
+	private final Vibrator systemVibrator;
 
 	public VibrationController(Context context) {
 		this.systemVibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);

@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Objects;
 
 /**
  * Complete transformation to SSA form by renaming all registers accessed.<p>
@@ -268,7 +269,7 @@ public class SsaRenamer implements Runnable {
      * @return Returns true if a and b are equal or are both null
      */
     private static boolean equalsHandlesNulls(Object a, Object b) {
-        return a == b ||  (a != null && a.equals(b));
+        return Objects.equals(a, b);
     }
 
     /**

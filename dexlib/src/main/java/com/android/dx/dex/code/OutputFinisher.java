@@ -135,9 +135,7 @@ public final class OutputFinisher {
             }
         } else if (insn instanceof LocalStart) {
             RegisterSpec spec = ((LocalStart) insn).getLocal();
-            if (hasLocalInfo(spec)) {
-                return true;
-            }
+            return hasLocalInfo(spec);
         }
 
         return false;
@@ -184,8 +182,7 @@ public final class OutputFinisher {
         if (insn instanceof CstInsn) {
             Constant cst = ((CstInsn) insn).getConstant();
             result.add(cst);
-        } else if (insn instanceof MultiCstInsn) {
-            MultiCstInsn m = (MultiCstInsn) insn;
+        } else if (insn instanceof MultiCstInsn m) {
             for (int i = 0; i < m.getNumberOfConstants(); i++) {
                 result.add(m.getConstant(i));
             }
@@ -333,8 +330,7 @@ public final class OutputFinisher {
             insn.setIndex(index);
         }
 
-        if (cst instanceof CstMemberRef) {
-            CstMemberRef member = (CstMemberRef) cst;
+        if (cst instanceof CstMemberRef member) {
             CstType definer = member.getDefiningClass();
             index = callback.getIndex(definer);
             // TODO(oth): what scenarios is this guard valid under? Is it not just an error?
@@ -357,8 +353,7 @@ public final class OutputFinisher {
             int index = callback.getIndex(cst);
             insn.setIndex(i, index);
 
-            if (cst instanceof CstMemberRef) {
-                CstMemberRef member = (CstMemberRef) cst;
+            if (cst instanceof CstMemberRef member) {
                 CstType definer = member.getDefiningClass();
                 index = callback.getIndex(definer);
                 insn.setClassIndex(index);
@@ -511,7 +506,7 @@ public final class OutputFinisher {
                  * expanded opcode and reserve registers for it.
                  */
                 Dop expandedOp = findExpandedOpcodeForInsn(insn);
-                BitSet compatRegs = expandedOp.getFormat().compatibleRegs(insn);
+                BitSet compatRegs = expandedOp.format().compatibleRegs(insn);
                 int reserve = insn.getMinimumRegisterRequirement(compatRegs);
                 if (reserve > newReservedCount) {
                     newReservedCount = reserve;
@@ -549,13 +544,13 @@ public final class OutputFinisher {
          */
 
         while (guess != null) {
-            if (guess.getFormat().isCompatible(insn)) {
+            if (guess.format().isCompatible(insn)) {
                 /*
                  * Don't break out for const_string to generate jumbo version
                  * when option is enabled.
                  */
                 if (!dexOptions.forceJumbo ||
-                    guess.getOpcode() != Opcodes.CONST_STRING) {
+                    guess.opcode() != Opcodes.CONST_STRING) {
                     break;
                 }
             }
@@ -664,7 +659,7 @@ public final class OutputFinisher {
                 // Expansion is required.
                 currentOpcode = findExpandedOpcodeForInsn(insn);
                 BitSet compatRegs =
-                    currentOpcode.getFormat().compatibleRegs(insn);
+                    currentOpcode.format().compatibleRegs(insn);
                 prefix = insn.expandedPrefix(compatRegs);
                 suffix = insn.expandedSuffix(compatRegs);
 
@@ -754,19 +749,18 @@ public final class OutputFinisher {
 
         for (int i = 0; i < size; i++) {
             DalvInsn insn = insns.get(i);
-            if (!(insn instanceof TargetInsn)) {
+            if (!(insn instanceof TargetInsn target)) {
                 // This loop only needs to inspect TargetInsns.
                 continue;
             }
 
             Dop opcode = insn.getOpcode();
-            TargetInsn target = (TargetInsn) insn;
 
-            if (opcode.getFormat().branchFits(target)) {
+            if (opcode.format().branchFits(target)) {
                 continue;
             }
 
-            if (opcode.getFamily() == Opcodes.GOTO) {
+            if (opcode.family() == Opcodes.GOTO) {
                 // It is a goto; widen it if possible.
                 opcode = findOpcodeForInsn(insn, opcode);
                 if (opcode == null) {

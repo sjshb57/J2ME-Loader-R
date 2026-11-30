@@ -17,12 +17,12 @@
 package javax.microedition.sensor;
 
 public class SensorInfoImpl implements SensorInfo {
-	private ChannelInfo[] channelInfos;
-	private int connectionType;
-	private String contextType;
-	private String description;
-	private String model;
-	private String quantity;
+	private final ChannelInfo[] channelInfos;
+	private final int connectionType;
+	private final String contextType;
+	private final String description;
+	private final String model;
+	private final String quantity;
 
 	public SensorInfoImpl(ChannelInfo[] channelInfos, int connectionType, String contextType,
 						  String description, String model, String quantity) {

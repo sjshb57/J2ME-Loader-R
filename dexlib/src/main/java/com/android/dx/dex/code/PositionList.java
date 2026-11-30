@@ -81,7 +81,7 @@ public final class PositionList extends FixedSizeList {
             DalvInsn insn = insns.get(i);
 
             if (insn instanceof CodeAddress) {
-                lastWasTarget = true;;
+                lastWasTarget = true;
                 continue;
             }
 
@@ -144,21 +144,18 @@ public final class PositionList extends FixedSizeList {
 
     /**
      * Entry in a position list.
+     *
+     * @param address  {@code >= 0;} address of this entry
+     * @param position {@code non-null;} corresponding source position information
      */
-    public static class Entry {
-        /** {@code >= 0;} address of this entry */
-        private final int address;
-
-        /** {@code non-null;} corresponding source position information */
-        private final SourcePosition position;
-
+        public record Entry(int address, SourcePosition position) {
         /**
          * Constructs an instance.
          *
-         * @param address {@code >= 0;} address of this entry
+         * @param address  {@code >= 0;} address of this entry
          * @param position {@code non-null;} corresponding source position information
          */
-        public Entry (int address, SourcePosition position) {
+        public Entry {
             if (address < 0) {
                 throw new IllegalArgumentException("address < 0");
             }
@@ -167,26 +164,26 @@ public final class PositionList extends FixedSizeList {
                 throw new NullPointerException("position == null");
             }
 
-            this.address = address;
-            this.position = position;
         }
 
-        /**
-         * Gets the address.
-         *
-         * @return {@code >= 0;} the address
-         */
-        public int getAddress() {
-            return address;
-        }
+            /**
+             * Gets the address.
+             *
+             * @return {@code >= 0;} the address
+             */
+            @Override
+            public int address() {
+                return address;
+            }
 
-        /**
-         * Gets the source position information.
-         *
-         * @return {@code non-null;} the position information
-         */
-        public SourcePosition getPosition() {
-            return position;
+            /**
+             * Gets the source position information.
+             *
+             * @return {@code non-null;} the position information
+             */
+            @Override
+            public SourcePosition position() {
+                return position;
+            }
         }
-    }
 }

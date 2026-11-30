@@ -19,18 +19,18 @@ package javax.microedition.amms.control.imageeffect;
 import javax.microedition.amms.control.EffectControl;
 
 public interface WhiteBalanceControl extends EffectControl {
-	public final static int AUTO = -1000;
-	public final static int NEXT = -1001;
-	public final static int PREVIOUS = -1002;
-	public final static int UNKNOWN = -1004;
+	int AUTO = -1000;
+	int NEXT = -1001;
+	int PREVIOUS = -1002;
+	int UNKNOWN = -1004;
 
-	public int setColorTemp(int temp);
+	int setColorTemp(int temp);
 
-	public int getColorTemp();
+	int getColorTemp();
 
-	public int getMinColorTemp();
+	int getMinColorTemp();
 
-	public int getMaxColorTemp();
+	int getMaxColorTemp();
 
-	public int getNumberOfSteps();
+	int getNumberOfSteps();
 }

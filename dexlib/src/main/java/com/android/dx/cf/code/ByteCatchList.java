@@ -136,10 +136,10 @@ public final class ByteCatchList extends FixedSizeList {
      * @return {@code true} iff the exception type is <i>not</i> found
      */
     private static boolean typeNotFound(Item item, Item[] arr, int count) {
-        CstType type = item.getExceptionClass();
+        CstType type = item.exceptionClass();
 
         for (int i = 0; i < count; i++) {
-            CstType one = arr[i].getExceptionClass();
+            CstType one = arr[i].exceptionClass();
             if ((one == type) || (one == CstType.OBJECT)) {
                 return false;
             }
@@ -185,7 +185,7 @@ public final class ByteCatchList extends FixedSizeList {
         IntList result = new IntList(sz + (hasDefault ? 1 : 0));
 
         for (int i = 0; i < sz; i++) {
-            result.add(get(i).getHandlerPc());
+            result.add(get(i).handlerPc());
         }
 
         if (hasDefault) {
@@ -210,7 +210,7 @@ public final class ByteCatchList extends FixedSizeList {
         StdTypeList result = new StdTypeList(sz);
 
         for (int i = 0; i < sz; i++) {
-            result.set(i, get(i).getExceptionClass().getClassType());
+            result.set(i, get(i).exceptionClass().getClassType());
         }
 
         result.setImmutable();
@@ -219,34 +219,26 @@ public final class ByteCatchList extends FixedSizeList {
 
     /**
      * Item in an exception handler list.
+     *
+     * @param startPc        {@code >= 0;} the start pc (inclusive) of the handler's range
+     * @param endPc          {@code >= startPc;} the end pc (exclusive) of the handler's range
+     * @param handlerPc      {@code >= 0;} the pc of the exception handler
+     * @param exceptionClass {@code null-ok;} the exception class or {@code null} to catch all
+     *                       exceptions with this handler
      */
-    public static class Item {
-        /** {@code >= 0;} the start pc (inclusive) of the handler's range */
-        private final int startPc;
-
-        /** {@code >= startPc;} the end pc (exclusive) of the handler's range */
-        private final int endPc;
-
-        /** {@code >= 0;} the pc of the exception handler */
-        private final int handlerPc;
-
-        /** {@code null-ok;} the exception class or {@code null} to catch all
-         * exceptions with this handler */
-        private final CstType exceptionClass;
-
+        public record Item(int startPc, int endPc, int handlerPc, CstType exceptionClass) {
         /**
          * Constructs an instance.
          *
-         * @param startPc {@code >= 0;} the start pc (inclusive) of the
-         * handler's range
-         * @param endPc {@code >= startPc;} the end pc (exclusive) of the
-         * handler's range
-         * @param handlerPc {@code >= 0;} the pc of the exception handler
+         * @param startPc        {@code >= 0;} the start pc (inclusive) of the
+         *                       handler's range
+         * @param endPc          {@code >= startPc;} the end pc (exclusive) of the
+         *                       handler's range
+         * @param handlerPc      {@code >= 0;} the pc of the exception handler
          * @param exceptionClass {@code null-ok;} the exception class or
-         * {@code null} to catch all exceptions with this handler
+         *                       {@code null} to catch all exceptions with this handler
          */
-        public Item(int startPc, int endPc, int handlerPc,
-                CstType exceptionClass) {
+        public Item {
             if (startPc < 0) {
                 throw new IllegalArgumentException("startPc < 0");
             }
@@ -259,59 +251,59 @@ public final class ByteCatchList extends FixedSizeList {
                 throw new IllegalArgumentException("handlerPc < 0");
             }
 
-            this.startPc = startPc;
-            this.endPc = endPc;
-            this.handlerPc = handlerPc;
-            this.exceptionClass = exceptionClass;
         }
 
-        /**
-         * Gets the start pc (inclusive) of the handler's range.
-         *
-         * @return {@code >= 0;} the start pc (inclusive) of the handler's range.
-         */
-        public int getStartPc() {
-            return startPc;
-        }
+            /**
+             * Gets the start pc (inclusive) of the handler's range.
+             *
+             * @return {@code >= 0;} the start pc (inclusive) of the handler's range.
+             */
+            @Override
+            public int startPc() {
+                return startPc;
+            }
 
-        /**
-         * Gets the end pc (exclusive) of the handler's range.
-         *
-         * @return {@code >= startPc;} the end pc (exclusive) of the
-         * handler's range.
-         */
-        public int getEndPc() {
-            return endPc;
-        }
+            /**
+             * Gets the end pc (exclusive) of the handler's range.
+             *
+             * @return {@code >= startPc;} the end pc (exclusive) of the
+             * handler's range.
+             */
+            @Override
+            public int endPc() {
+                return endPc;
+            }
 
-        /**
-         * Gets the pc of the exception handler.
-         *
-         * @return {@code >= 0;} the pc of the exception handler
-         */
-        public int getHandlerPc() {
-            return handlerPc;
-        }
+            /**
+             * Gets the pc of the exception handler.
+             *
+             * @return {@code >= 0;} the pc of the exception handler
+             */
+            @Override
+            public int handlerPc() {
+                return handlerPc;
+            }
 
-        /**
-         * Gets the class of exception handled.
-         *
-         * @return {@code non-null;} the exception class; {@link CstType#OBJECT}
-         * if this entry handles all possible exceptions
-         */
-        public CstType getExceptionClass() {
-            return (exceptionClass != null) ?
-                exceptionClass : CstType.OBJECT;
-        }
+            /**
+             * Gets the class of exception handled.
+             *
+             * @return {@code non-null;} the exception class; {@link CstType#OBJECT}
+             * if this entry handles all possible exceptions
+             */
+            @Override
+            public CstType exceptionClass() {
+                return (exceptionClass != null) ?
+                        exceptionClass : CstType.OBJECT;
+            }
 
-        /**
-         * Returns whether the given address is in the range of this item.
-         *
-         * @param pc the address
-         * @return {@code true} iff this item covers {@code pc}
-         */
-        public boolean covers(int pc) {
-            return (pc >= startPc) && (pc < endPc);
+            /**
+             * Returns whether the given address is in the range of this item.
+             *
+             * @param pc the address
+             * @return {@code true} iff this item covers {@code pc}
+             */
+            public boolean covers(int pc) {
+                return (pc >= startPc) && (pc < endPc);
+            }
         }
-    }
 }

@@ -17,9 +17,9 @@
 package javax.microedition.sensor;
 
 public class MeasurementRange {
-	private double smallest;
-	private double largest;
-	private double resolution;
+	private final double smallest;
+	private final double largest;
+	private final double resolution;
 
 	public MeasurementRange(double smallest, double largest, double resolution) {
 		if (smallest > largest || resolution < 0) {

@@ -17,7 +17,7 @@
 package javax.microedition.sensor;
 
 public class ChannelImpl implements Channel {
-	private ChannelInfo info;
+	private final ChannelInfo info;
 
 	public ChannelImpl(ChannelInfo info) {
 		this.info = info;

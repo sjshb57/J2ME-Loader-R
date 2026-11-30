@@ -16,10 +16,10 @@
 package javax.microedition.location;
 
 public class Orientation {
-	private float azimuth;
-	private float pitch;
-	private float roll;
-	private boolean isMagnetic;
+	private final float azimuth;
+	private final float pitch;
+	private final float roll;
+	private final boolean isMagnetic;
 
 	public Orientation(float azimuth, boolean isMagnetic, float pitch, float roll) {
 		this.azimuth = azimuth;

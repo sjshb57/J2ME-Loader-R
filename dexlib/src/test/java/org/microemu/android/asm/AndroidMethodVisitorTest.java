@@ -49,7 +49,7 @@ public class AndroidMethodVisitorTest {
 		byte[] transformed = transform(createFixture());
 
 		assertEquals(
-				Arrays.asList(IRETURN),
+                List.of(IRETURN),
 				instructionOpcodes(transformed, "asInt", "()I"));
 	}
 

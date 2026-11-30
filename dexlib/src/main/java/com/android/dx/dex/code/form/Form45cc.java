@@ -73,11 +73,10 @@ public final class Form45cc extends InsnFormat {
     /** {@inheritDoc} */
     @Override
     public boolean isCompatible(DalvInsn insn) {
-        if (!(insn instanceof MultiCstInsn)) {
+        if (!(insn instanceof MultiCstInsn mci)) {
             return false;
         }
 
-        MultiCstInsn mci = (MultiCstInsn) insn;
         if (mci.getNumberOfConstants() != 2) {
             return false;
         }

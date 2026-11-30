@@ -54,18 +54,15 @@ public final class DexTranslationAdvice
         }
 
         // Return false if second source isn't a constant
-        if (! (sourceB.getTypeBearer() instanceof CstInteger)) {
+        if (! (sourceB.getTypeBearer() instanceof CstInteger cst)) {
             // Except for rsub-int (reverse sub) where first source is constant
-            if (sourceA.getTypeBearer() instanceof CstInteger &&
+            if (sourceA.getTypeBearer() instanceof CstInteger cst &&
                     opcode.getOpcode() == RegOps.SUB) {
-                CstInteger cst = (CstInteger) sourceA.getTypeBearer();
                 return cst.fitsIn16Bits();
             } else {
                 return false;
             }
         }
-
-        CstInteger cst = (CstInteger) sourceB.getTypeBearer();
 
         switch (opcode.getOpcode()) {
             // These have 8 and 16 bit cst representations

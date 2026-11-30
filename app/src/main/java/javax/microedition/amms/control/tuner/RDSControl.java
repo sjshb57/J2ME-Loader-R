@@ -21,41 +21,41 @@ import java.util.Date;
 import javax.microedition.media.MediaException;
 
 public interface RDSControl extends javax.microedition.media.Control {
-	public String RDS_NEW_DATA = "RDS_NEW_DATA";
-	public String RDS_NEW_ALARM = "RDS_ALARM";
-	public String RADIO_CHANGED = "radio_changed";
+	String RDS_NEW_DATA = "RDS_NEW_DATA";
+	String RDS_NEW_ALARM = "RDS_ALARM";
+	String RADIO_CHANGED = "radio_changed";
 
-	public boolean isRDSSignal();
+	boolean isRDSSignal();
 
-	public String getPS();
+	String getPS();
 
-	public String getRT();
+	String getRT();
 
-	public short getPTY();
+	short getPTY();
 
-	public String getPTYString(boolean longer);
+	String getPTYString(boolean longer);
 
-	public short getPI();
+	short getPI();
 
-	public int[] getFreqsByPTY(short PTY);
+	int[] getFreqsByPTY(short PTY);
 
-	public int[][] getFreqsByTA(boolean TA);
+	int[][] getFreqsByTA(boolean TA);
 
-	public String[] getPSByPTY(short PTY);
+	String[] getPSByPTY(short PTY);
 
-	public String[] getPSByTA(boolean TA);
+	String[] getPSByTA(boolean TA);
 
-	public Date getCT();
+	Date getCT();
 
-	public boolean getTA();
+	boolean getTA();
 
-	public boolean getTP();
+	boolean getTP();
 
 	void setAutomaticSwitching(boolean automatic) throws MediaException;
 
-	public boolean getAutomaticSwitching();
+	boolean getAutomaticSwitching();
 
-	public void setAutomaticTA(boolean automatic) throws MediaException;
+	void setAutomaticTA(boolean automatic) throws MediaException;
 
-	public boolean getAutomaticTA();
+	boolean getAutomaticTA();
 }

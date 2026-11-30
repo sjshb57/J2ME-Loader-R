@@ -44,16 +44,16 @@ public class ImplFactory {
 
 	private static final String IMPLEMENTATION_NAME_SUFIX = "Impl";
 
-	private Map implementations = new HashMap();
+	private final Map implementations = new HashMap();
 
-	private Map implementationsGCF = new HashMap();
+	private final Map implementationsGCF = new HashMap();
 
 	/**
 	 * Allow default initialization. In Secure environment instance() should be
 	 * called initialy from secure contex.
 	 */
 	private static class SingletonHolder {
-		private static ImplFactory instance = new ImplFactory();
+		private static final ImplFactory instance = new ImplFactory();
 	}
 
 	public static ImplFactory instance() {

@@ -142,7 +142,7 @@ public class Main {
     };
 
     /** number of errors during processing */
-    private AtomicInteger errors = new AtomicInteger(0);
+    private final AtomicInteger errors = new AtomicInteger(0);
 
     /** {@code non-null;} parsed command-line arguments */
     private Arguments args;
@@ -164,14 +164,14 @@ public class Main {
     private ExecutorService classDefItemConsumer;
 
     /** Futures for {@code classDefItemConsumer} tasks. */
-    private List<Future<Boolean>> addToDexFutures =
+    private final List<Future<Boolean>> addToDexFutures =
             new ArrayList<Future<Boolean>>();
 
     /** true if any files are successfully processed */
     private volatile boolean anyFilesProcessed;
 
     /** class files older than this must be defined in the target dex file. */
-    private long minimumFileAge = 0;
+    private final long minimumFileAge = 0;
 
     private OutputStreamWriter humanOutWriter = null;
 
@@ -1323,9 +1323,8 @@ public class Main {
                 context.err.println("\nEXCEPTION FROM SIMULATION:");
                 context.err.println(ex.getMessage() + "\n");
                 context.err.println(((SimException) ex).getContext());
-            } else if (ex instanceof ParseException) {
+            } else if (ex instanceof ParseException parseException) {
                 context.err.println("\nPARSE ERROR:");
-                ParseException parseException = (ParseException) ex;
                 if (args.debug) {
                     parseException.printStackTrace(context.err);
                 } else {

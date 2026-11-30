@@ -17,9 +17,9 @@
 package javax.microedition.amms.control.audio3d;
 
 public interface CommitControl extends javax.microedition.media.Control {
-	public void setDeferred(boolean deferred);
+	void setDeferred(boolean deferred);
 
-	public boolean isDeferred();
+	boolean isDeferred();
 
-	public void commit();
+	void commit();
 }

@@ -110,8 +110,7 @@ public abstract class RegisterAllocator {
     protected boolean isDefinitionMoveParam(int reg) {
         SsaInsn defInsn = ssaMeth.getDefinitionForRegister(reg);
 
-        if (defInsn instanceof NormalSsaInsn) {
-            NormalSsaInsn ndefInsn = (NormalSsaInsn) defInsn;
+        if (defInsn instanceof NormalSsaInsn ndefInsn) {
 
             return ndefInsn.getOpcode().getOpcode() == RegOps.MOVE_PARAM;
         }

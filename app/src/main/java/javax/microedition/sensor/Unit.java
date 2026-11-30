@@ -17,7 +17,7 @@
 package javax.microedition.sensor;
 
 public class Unit {
-	private String symbol;
+	private final String symbol;
 
 	public Unit(String symbol) {
 		this.symbol = symbol;

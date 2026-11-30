@@ -71,20 +71,17 @@ public final class Form21h extends InsnFormat {
     @Override
     public boolean isCompatible(DalvInsn insn) {
         RegisterSpecList regs = insn.getRegisters();
-        if (!((insn instanceof CstInsn) &&
+        if (!((insn instanceof CstInsn ci) &&
               (regs.size() == 1) &&
               unsignedFitsInByte(regs.get(0).getReg()))) {
             return false;
         }
 
-        CstInsn ci = (CstInsn) insn;
         Constant cst = ci.getConstant();
 
-        if (!(cst instanceof CstLiteralBits)) {
+        if (!(cst instanceof CstLiteralBits cb)) {
             return false;
         }
-
-        CstLiteralBits cb = (CstLiteralBits) cst;
 
         // Where the high bits are depends on the category of the target.
         if (regs.get(0).getCategory() == 1) {

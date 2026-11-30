@@ -26,68 +26,82 @@ import com.android.dx.util.Hex;
  * know about a return address is the <i>start address</i> of the subroutine
  * being returned from, not the address being returned <i>to</i>, so that's
  * what instances of this class hang onto.
+ *
+ * @param subroutineAddress {@code >= 0;} the start address of the subroutine being returned from
  */
-public final class ReturnAddress implements TypeBearer {
-    /** {@code >= 0;} the start address of the subroutine being returned from */
-    private final int subroutineAddress;
-
+public record ReturnAddress(int subroutineAddress) implements TypeBearer {
     /**
      * Constructs an instance.
      *
      * @param subroutineAddress {@code >= 0;} the start address of the
-     * subroutine being returned from
+     *                          subroutine being returned from
      */
-    public ReturnAddress(int subroutineAddress) {
+    public ReturnAddress {
         if (subroutineAddress < 0) {
             throw new IllegalArgumentException("subroutineAddress < 0");
         }
 
-        this.subroutineAddress = subroutineAddress;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public String toString() {
         return ("<addr:" + Hex.u2(subroutineAddress) + ">");
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
-	public String toHuman() {
+    public String toHuman() {
         return toString();
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
-	public Type getType() {
+    public Type getType() {
         return Type.RETURN_ADDRESS;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
-	public TypeBearer getFrameType() {
+    public TypeBearer getFrameType() {
         return this;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
-	public int getBasicType() {
+    public int getBasicType() {
         return Type.RETURN_ADDRESS.getBasicType();
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
-	public int getBasicFrameType() {
+    public int getBasicFrameType() {
         return Type.RETURN_ADDRESS.getBasicFrameType();
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
-	public boolean isConstant() {
+    public boolean isConstant() {
         return false;
     }
 
-    /** {@inheritDoc} */
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean equals(Object other) {
         if (!(other instanceof ReturnAddress)) {
@@ -97,18 +111,13 @@ public final class ReturnAddress implements TypeBearer {
         return subroutineAddress == ((ReturnAddress) other).subroutineAddress;
     }
 
-    /** {@inheritDoc} */
-    @Override
-    public int hashCode() {
-        return subroutineAddress;
-    }
-
     /**
      * Gets the subroutine address.
      *
      * @return {@code >= 0;} the subroutine address
      */
-    public int getSubroutineAddress() {
+    @Override
+    public int subroutineAddress() {
         return subroutineAddress;
     }
 }

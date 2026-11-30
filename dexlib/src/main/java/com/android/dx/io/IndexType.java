@@ -40,5 +40,5 @@ public enum IndexType {
     METHOD_AND_PROTO_REF,
 
     /** call site reference index */
-    CALL_SITE_REF;
+    CALL_SITE_REF
 }

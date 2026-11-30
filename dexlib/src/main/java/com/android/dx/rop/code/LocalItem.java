@@ -59,11 +59,9 @@ public class LocalItem implements Comparable<LocalItem> {
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof LocalItem)) {
+        if (!(other instanceof LocalItem local)) {
             return false;
         }
-
-        LocalItem local = (LocalItem) other;
 
         return 0 == compareTo(local);
     }

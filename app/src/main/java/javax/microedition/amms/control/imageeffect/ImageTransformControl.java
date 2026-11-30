@@ -19,11 +19,11 @@ package javax.microedition.amms.control.imageeffect;
 import javax.microedition.amms.control.EffectControl;
 
 public interface ImageTransformControl extends EffectControl {
-	public int getSourceWidth();
+	int getSourceWidth();
 
-	public int getSourceHeight();
+	int getSourceHeight();
 
-	public void setSourceRect(int x, int y, int width, int height);
+	void setSourceRect(int x, int y, int width, int height);
 
-	public void setTargetSize(int width, int height, int rotation);
+	void setTargetSize(int width, int height, int rotation);
 }

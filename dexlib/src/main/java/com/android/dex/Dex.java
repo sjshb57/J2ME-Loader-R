@@ -59,7 +59,7 @@ public final class Dex {
 
     private ByteBuffer data;
     private final TableOfContents tableOfContents = new TableOfContents();
-    private int nextSectionStart = 0;
+    private final int nextSectionStart = 0;
     private final StringTable strings = new StringTable();
     private final TypeIndexToDescriptorIndexTable typeIds = new TypeIndexToDescriptorIndexTable();
     private final TypeIndexToDescriptorTable typeNames = new TypeIndexToDescriptorTable();
@@ -429,7 +429,7 @@ public final class Dex {
         private int findCatchHandlerIndex(CatchHandler[] catchHandlers, int offset) {
             for (int i = 0; i < catchHandlers.length; i++) {
                 CatchHandler catchHandler = catchHandlers[i];
-                if (catchHandler.getOffset() == offset) {
+                if (catchHandler.offset() == offset) {
                     return i;
                 }
             }
@@ -644,7 +644,7 @@ public final class Dex {
         @Override
 		public Iterator<ClassDef> iterator() {
             return !tableOfContents.classDefs.exists()
-               ? Collections.<ClassDef>emptySet().iterator()
+               ? Collections.emptyIterator()
                : new ClassDefIterator();
         }
     }

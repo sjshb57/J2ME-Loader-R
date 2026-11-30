@@ -75,22 +75,22 @@ public class Registry {
 	}
 
 	public ContentHandler[] findHandler(Invocation invocation)
-			throws IOException, ContentHandlerException, SecurityException {
+			throws IOException, SecurityException {
 		return null;
 	}
 
 	public boolean invoke(Invocation invocation)
-			throws IllegalArgumentException, IOException, ContentHandlerException, SecurityException {
+			throws IllegalArgumentException, IOException, SecurityException {
 		return false;
 	}
 
 	public boolean invoke(Invocation invocation, Invocation previous)
-			throws IllegalArgumentException, IOException, ContentHandlerException, SecurityException {
+			throws IllegalArgumentException, IOException, SecurityException {
 		return false;
 	}
 
 	public boolean reinvoke(Invocation invocation)
-			throws IllegalArgumentException, IOException, ContentHandlerException, SecurityException {
+			throws IllegalArgumentException, IOException, SecurityException {
 		return false;
 	}
 

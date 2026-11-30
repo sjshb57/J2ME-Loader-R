@@ -39,12 +39,10 @@ public class Renderer {
 		if (y < -2048) y = -2048;
 		if (x > 2047) x = 2047;
 		if (y > 2047) y = 2047;
-		if (object3d instanceof Figure) {
-			Figure figure = (Figure) object3d;
-			stack.addLast(new RenderProxy.FigureNode(figure, x, y));
-		} else if (object3d instanceof Primitive) {
-			Primitive primitive = (Primitive) object3d;
-			stack.addLast(new RenderProxy.PrimitiveNode(primitive, x, y));
+		if (object3d instanceof Figure figure) {
+            stack.addLast(new RenderProxy.FigureNode(figure, x, y));
+		} else if (object3d instanceof Primitive primitive) {
+            stack.addLast(new RenderProxy.PrimitiveNode(primitive, x, y));
 		}
 	}
 

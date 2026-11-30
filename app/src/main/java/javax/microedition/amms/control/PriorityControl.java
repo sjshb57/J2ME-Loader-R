@@ -17,7 +17,7 @@
 package javax.microedition.amms.control;
 
 public interface PriorityControl extends javax.microedition.media.Control {
-	public int getPriority();
+	int getPriority();
 
-	public void setPriority(int level);
+	void setPriority(int level);
 }

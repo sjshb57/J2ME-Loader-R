@@ -58,13 +58,12 @@ public final class Form20t extends InsnFormat {
     /** {@inheritDoc} */
     @Override
     public boolean isCompatible(DalvInsn insn) {
-        if (!((insn instanceof TargetInsn) &&
+        if (!((insn instanceof TargetInsn ti) &&
               (insn.getRegisters().size() == 0))) {
             return false;
         }
 
-        TargetInsn ti = (TargetInsn) insn;
-        return ti.hasTargetOffset() ? branchFits(ti) : true;
+        return !ti.hasTargetOffset() || branchFits(ti);
     }
 
     /** {@inheritDoc} */

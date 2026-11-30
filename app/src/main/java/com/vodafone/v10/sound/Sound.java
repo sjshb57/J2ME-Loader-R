@@ -24,7 +24,7 @@ import javax.microedition.media.MediaException;
 import javax.microedition.media.Player;
 
 public class Sound {
-	private Player player;
+	private final Player player;
 
 	public Sound(byte[] data) throws IOException {
 		if (data == null) {

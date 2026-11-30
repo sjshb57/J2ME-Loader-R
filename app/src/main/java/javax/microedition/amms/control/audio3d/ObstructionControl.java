@@ -17,11 +17,11 @@
 package javax.microedition.amms.control.audio3d;
 
 public interface ObstructionControl extends javax.microedition.media.Control {
-	public void setLevel(int level);
+	void setLevel(int level);
 
-	public int getLevel();
+	int getLevel();
 
-	public void setHFLevel(int HFLevel);
+	void setHFLevel(int HFLevel);
 
-	public int getHFLevel();
+	int getHFLevel();
 }

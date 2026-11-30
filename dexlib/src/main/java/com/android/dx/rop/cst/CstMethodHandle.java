@@ -32,7 +32,7 @@ public final class CstMethodHandle extends Constant {
     public static final int KIND_INVOKEINTERFACE = 9;
 
     /** The kind of MethodHandle */
-    private int kind;
+    private final int kind;
     /** {@code non-null;} the referenced constant */
     private final Constant ref;
 

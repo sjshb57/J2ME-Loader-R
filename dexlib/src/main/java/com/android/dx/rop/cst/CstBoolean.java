@@ -76,7 +76,7 @@ public final class CstBoolean
     /** {@inheritDoc} */
     @Override
 	public String toHuman() {
-        return getValue() ? "true" : "false";
+        return Boolean.toString(getValue());
     }
 
     /**
@@ -85,6 +85,6 @@ public final class CstBoolean
      * @return the value
      */
     public boolean getValue() {
-        return (getIntBits() == 0) ? false : true;
+        return getIntBits() != 0;
     }
 }

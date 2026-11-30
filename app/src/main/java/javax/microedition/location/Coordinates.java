@@ -206,21 +206,17 @@ public class Coordinates {
 		if (!super.equals(other)) {
 			return false;
 		}
-		if (!(other instanceof Coordinates)) {
+		if (!(other instanceof Coordinates o)) {
 			return false;
 		}
-		Coordinates o = (Coordinates) other;
-		if (Double.doubleToLongBits(getLatitude()) != Double.doubleToLongBits(o.getLatitude())) {
+        if (Double.doubleToLongBits(getLatitude()) != Double.doubleToLongBits(o.getLatitude())) {
 			return false;
 		}
 		if (Double.doubleToLongBits(getLongitude()) != Double.doubleToLongBits(o.getLongitude())) {
 			return false;
 		}
-		if (Float.floatToIntBits(getAltitude()) != Float.floatToIntBits(o.getAltitude())) {
-			return false;
-		}
-		return true;
-	}
+        return Float.floatToIntBits(getAltitude()) == Float.floatToIntBits(o.getAltitude());
+    }
 
 	public int hashCode() {
 		int result = 17;

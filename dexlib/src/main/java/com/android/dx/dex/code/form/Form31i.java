@@ -67,13 +67,12 @@ public final class Form31i extends InsnFormat {
     @Override
     public boolean isCompatible(DalvInsn insn) {
         RegisterSpecList regs = insn.getRegisters();
-        if (!((insn instanceof CstInsn) &&
+        if (!((insn instanceof CstInsn ci) &&
               (regs.size() == 1) &&
               unsignedFitsInByte(regs.get(0).getReg()))) {
             return false;
         }
 
-        CstInsn ci = (CstInsn) insn;
         Constant cst = ci.getConstant();
 
         if (!(cst instanceof CstLiteralBits)) {

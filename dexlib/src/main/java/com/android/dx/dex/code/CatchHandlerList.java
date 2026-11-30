@@ -84,11 +84,11 @@ public final class CatchHandlerList extends FixedSizeList
             if ((i == (size - 1)) && catchesAll()) {
                 sb.append("<any>");
             } else {
-                sb.append(entry.getExceptionType().toHuman());
+                sb.append(entry.exceptionType().toHuman());
             }
 
             sb.append(" -> ");
-            sb.append(Hex.u2or4(entry.getHandler()));
+            sb.append(Hex.u2or4(entry.handler()));
         }
 
         return sb.toString();
@@ -109,7 +109,7 @@ public final class CatchHandlerList extends FixedSizeList
         }
 
         Entry last = get(size - 1);
-        return last.getExceptionType().equals(CstType.OBJECT);
+        return last.exceptionType().equals(CstType.OBJECT);
     }
 
     /**
@@ -155,21 +155,18 @@ public final class CatchHandlerList extends FixedSizeList
 
     /**
      * Entry in the list.
+     *
+     * @param exceptionType {@code non-null;} type of exception handled
+     * @param handler       {@code >= 0;} exception handler address
      */
-    public static class Entry implements Comparable<Entry> {
-        /** {@code non-null;} type of exception handled */
-        private final CstType exceptionType;
-
-        /** {@code >= 0;} exception handler address */
-        private final int handler;
-
+        public record Entry(CstType exceptionType, int handler) implements Comparable<Entry> {
         /**
          * Constructs an instance.
          *
          * @param exceptionType {@code non-null;} type of exception handled
-         * @param handler {@code >= 0;} exception handler address
+         * @param handler       {@code >= 0;} exception handler address
          */
-        public Entry(CstType exceptionType, int handler) {
+        public Entry {
             if (handler < 0) {
                 throw new IllegalArgumentException("handler < 0");
             }
@@ -178,54 +175,52 @@ public final class CatchHandlerList extends FixedSizeList
                 throw new NullPointerException("exceptionType == null");
             }
 
-            this.handler = handler;
-            this.exceptionType = exceptionType;
-        }
-
-        /** {@inheritDoc} */
-        @Override
-        public int hashCode() {
-            return (handler * 31) + exceptionType.hashCode();
-        }
-
-        /** {@inheritDoc} */
-        @Override
-        public boolean equals(Object other) {
-            if (other instanceof Entry) {
-                return (compareTo((Entry) other) == 0);
-            }
-
-            return false;
-        }
-
-        /** {@inheritDoc} */
-        @Override
-		public int compareTo(Entry other) {
-            if (handler < other.handler) {
-                return -1;
-            } else if (handler > other.handler) {
-                return 1;
-            }
-
-            return exceptionType.compareTo(other.exceptionType);
         }
 
         /**
-         * Gets the exception type handled.
-         *
-         * @return {@code non-null;} the exception type
+         * {@inheritDoc}
          */
-        public CstType getExceptionType() {
-            return exceptionType;
-        }
+            @Override
+            public boolean equals(Object other) {
+                if (other instanceof Entry) {
+                    return (compareTo((Entry) other) == 0);
+                }
 
-        /**
-         * Gets the handler address.
-         *
-         * @return {@code >= 0;} the handler address
-         */
-        public int getHandler() {
-            return handler;
+                return false;
+            }
+
+            /**
+             * {@inheritDoc}
+             */
+            @Override
+            public int compareTo(Entry other) {
+                if (handler < other.handler) {
+                    return -1;
+                } else if (handler > other.handler) {
+                    return 1;
+                }
+
+                return exceptionType.compareTo(other.exceptionType);
+            }
+
+            /**
+             * Gets the exception type handled.
+             *
+             * @return {@code non-null;} the exception type
+             */
+            @Override
+            public CstType exceptionType() {
+                return exceptionType;
+            }
+
+            /**
+             * Gets the handler address.
+             *
+             * @return {@code >= 0;} the handler address
+             */
+            @Override
+            public int handler() {
+                return handler;
+            }
         }
-    }
 }

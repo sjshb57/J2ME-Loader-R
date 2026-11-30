@@ -305,10 +305,10 @@ import java.util.ArrayList;
 
         for (int i = 0; i < size; i++) {
             InnerClassList.Item item = list.get(i);
-            CstType innerClass = item.getInnerClass();
+            CstType innerClass = item.innerClass();
             if (innerClass.equals(thisClass)) {
                 foundThisClass = item;
-            } else if (thisClass.equals(item.getOuterClass())) {
+            } else if (thisClass.equals(item.outerClass())) {
                 membersList.add(innerClass.getClassType());
             }
         }
@@ -323,10 +323,10 @@ import java.util.ArrayList;
 
         if (foundThisClass != null) {
             result.add(AnnotationUtils.makeInnerClass(
-                               foundThisClass.getInnerName(),
-                               foundThisClass.getAccessFlags()));
+                               foundThisClass.innerName(),
+                               foundThisClass.accessFlags()));
             if (needEnclosingClass) {
-                CstType outer = foundThisClass.getOuterClass();
+                CstType outer = foundThisClass.outerClass();
                 if (outer == null) {
                     throw new Warning(
                             "Ignoring InnerClasses attribute for an " +
@@ -346,7 +346,7 @@ import java.util.ArrayList;
                             "indicate that it is *not* an inner class.");
                 }
                 result.add(AnnotationUtils.makeEnclosingClass(
-                                   foundThisClass.getOuterClass()));
+                                   foundThisClass.outerClass()));
             }
         }
 

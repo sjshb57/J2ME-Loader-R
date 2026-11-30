@@ -19,25 +19,25 @@ package javax.microedition.amms.control.imageeffect;
 import javax.microedition.amms.control.EffectControl;
 
 public interface ImageTonalityControl extends EffectControl {
-	public final static int AUTO = -1000;
-	public final static int NEXT = -1001;
-	public final static int PREVIOUS = -1002;
+	int AUTO = -1000;
+	int NEXT = -1001;
+	int PREVIOUS = -1002;
 
-	public int setBrightness(int level);
+	int setBrightness(int level);
 
-	public int getBrightness();
+	int getBrightness();
 
-	public int getBrightnessLevels();
+	int getBrightnessLevels();
 
-	public int setContrast(int level);
+	int setContrast(int level);
 
-	public int getContrast();
+	int getContrast();
 
-	public int getContrastLevels();
+	int getContrastLevels();
 
-	public int setGamma(int level);
+	int setGamma(int level);
 
-	public int getGamma();
+	int getGamma();
 
-	public int getGammaLevels();
+	int getGammaLevels();
 }

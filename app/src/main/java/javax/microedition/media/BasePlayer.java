@@ -70,7 +70,7 @@ public class BasePlayer implements Player, VolumeControl, PanControl {
 		if (state == CLOSED) {
 			return;
 		}
-		postEvent(PlayerListener.END_OF_MEDIA, new Long(getMediaTime()));
+		postEvent(PlayerListener.END_OF_MEDIA, Long.valueOf(getMediaTime()));
 
 		if (loopCount == 1) {
 			state = PREFETCHED;
@@ -81,7 +81,7 @@ public class BasePlayer implements Player, VolumeControl, PanControl {
 
 		if (state == STARTED && loopCount != -1) {
 			doStart();
-			postEvent(PlayerListener.STARTED, new Long(getMediaTime()));
+			postEvent(PlayerListener.STARTED, Long.valueOf(getMediaTime()));
 		}
 	}
 
@@ -162,7 +162,7 @@ public class BasePlayer implements Player, VolumeControl, PanControl {
 			doStart();
 
 			state = STARTED;
-			postEvent(PlayerListener.STARTED, new Long(getMediaTime()));
+			postEvent(PlayerListener.STARTED, Long.valueOf(getMediaTime()));
 		}
 	}
 
@@ -173,7 +173,7 @@ public class BasePlayer implements Player, VolumeControl, PanControl {
 			doStop();
 
 			state = PREFETCHED;
-			postEvent(PlayerListener.STOPPED, new Long(getMediaTime()));
+			postEvent(PlayerListener.STOPPED, Long.valueOf(getMediaTime()));
 		}
 	}
 

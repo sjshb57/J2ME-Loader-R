@@ -152,7 +152,7 @@ public final class LocalVariableInfo
      * @return {@code non-null;} the associated register set
      */
     public RegisterSpecSet getStarts(BasicBlock block) {
-        return getStarts(block.getLabel());
+        return getStarts(block.label());
     }
 
     /**

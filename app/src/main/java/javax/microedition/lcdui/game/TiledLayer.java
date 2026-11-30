@@ -24,7 +24,7 @@ public class TiledLayer extends Layer {
 	private int cellWidth;
 	private int rows;
 	private int columns;
-	private int[][] cellMatrix;
+	private final int[][] cellMatrix;
 
 	Image sourceImage;
 	private int numberOfTiles;
@@ -62,7 +62,7 @@ public class TiledLayer extends Layer {
 			numOfAnimTiles = 1;
 		} else if (numOfAnimTiles == anim_to_static.length) {
 			// grow anim_to_static table if needed
-			int new_anim_tbl[] = new int[anim_to_static.length * 2];
+			int[] new_anim_tbl = new int[anim_to_static.length * 2];
 			System.arraycopy(anim_to_static, 0,
 					new_anim_tbl, 0, anim_to_static.length);
 			anim_to_static = new_anim_tbl;
@@ -190,13 +190,8 @@ public class TiledLayer extends Layer {
 		// the zero th index is left empty for transparent tile
 		// so it is passed in  createStaticSet as noOfFrames + 1
 
-		if (noOfFrames >= (numberOfTiles - 1)) {
-			// maintain static indices
-			createStaticSet(image, noOfFrames + 1, tileWidth, tileHeight, true);
-		} else {
-			createStaticSet(image, noOfFrames + 1, tileWidth,
-					tileHeight, false);
-		}
+        // maintain static indices
+        createStaticSet(image, noOfFrames + 1, tileWidth, tileHeight, noOfFrames >= (numberOfTiles - 1));
 	}
 
 	@Override

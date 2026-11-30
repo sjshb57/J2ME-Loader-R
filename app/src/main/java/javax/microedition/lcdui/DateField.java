@@ -36,13 +36,13 @@ public class DateField extends Item {
 	public static final int TIME = 2;
 
 	private int mode;
-	private Calendar calendar = Calendar.getInstance();
+	private final Calendar calendar = Calendar.getInstance();
 
 	private LinearLayout layout;
 	private DatePicker datePicker;
 	private TimePicker timePicker;
 
-	private SimpleEvent msgUpdateDate = new SimpleEvent() {
+	private final SimpleEvent msgUpdateDate = new SimpleEvent() {
 		@Override
 		public void process() {
 			datePicker.updateDate(calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH),
@@ -52,7 +52,7 @@ public class DateField extends Item {
 		}
 	};
 
-	private SimpleEvent msgSetVisibility = new SimpleEvent() {
+	private final SimpleEvent msgSetVisibility = new SimpleEvent() {
 		@Override
 		public void process() {
 			if (mode == DATE) {
@@ -85,8 +85,8 @@ public class DateField extends Item {
 		}
 	}
 
-	private DateChangedListener dateChangedListener = new DateChangedListener();
-	private TimeChangedListener timeChangedListener = new TimeChangedListener();
+	private final DateChangedListener dateChangedListener = new DateChangedListener();
+	private final TimeChangedListener timeChangedListener = new TimeChangedListener();
 
 	public DateField(String label, int mode) {
 		this(label, mode, TimeZone.getDefault());

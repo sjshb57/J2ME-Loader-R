@@ -24,7 +24,7 @@ public class TiledLayer extends Layer {
 	private int cellWidth;
 	private int rows;
 	private int columns;
-	private int[][] cellMatrix;
+	private final int[][] cellMatrix;
 
 	Image sourceImage;
 	private int numberOfTiles;
@@ -190,13 +190,8 @@ public class TiledLayer extends Layer {
 		// the zero th index is left empty for transparent tile
 		// so it is passed in  createStaticSet as noOfFrames + 1
 
-		if (noOfFrames >= (numberOfTiles - 1)) {
-			// maintain static indices
-			createStaticSet(image, noOfFrames + 1, tileWidth, tileHeight, true);
-		} else {
-			createStaticSet(image, noOfFrames + 1, tileWidth,
-					tileHeight, false);
-		}
+        // maintain static indices
+        createStaticSet(image, noOfFrames + 1, tileWidth, tileHeight, noOfFrames >= (numberOfTiles - 1));
 	}
 
 	@Override

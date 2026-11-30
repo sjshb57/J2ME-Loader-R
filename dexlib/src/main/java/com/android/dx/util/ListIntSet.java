@@ -53,8 +53,7 @@ public class ListIntSet implements IntSet {
     /** {@inheritDoc} */
     @Override
 	public void merge(IntSet other) {
-        if (other instanceof ListIntSet) {
-            ListIntSet o = (ListIntSet) other;
+        if (other instanceof ListIntSet o) {
             int szThis = ints.size();
             int szOther = o.ints.size();
 
@@ -78,8 +77,7 @@ public class ListIntSet implements IntSet {
             }
 
             ints.sort();
-        } else if (other instanceof BitIntSet) {
-            BitIntSet o = (BitIntSet) other;
+        } else if (other instanceof BitIntSet o) {
 
             for (int i = 0; i >= 0; i = Bits.findFirst(o.bits, i + 1)) {
                 ints.add(i);

@@ -64,11 +64,9 @@ public final class Annotation extends MutabilityControl
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (! (other instanceof Annotation)) {
+        if (! (other instanceof Annotation otherAnnotation)) {
             return false;
         }
-
-        Annotation otherAnnotation = (Annotation) other;
 
         if (! (type.equals(otherAnnotation.type)
                         && (visibility == otherAnnotation.visibility))) {
@@ -146,9 +144,9 @@ public final class Annotation extends MutabilityControl
             } else {
                 sb.append(", ");
             }
-            sb.append(pair.getName().toHuman());
+            sb.append(pair.name().toHuman());
             sb.append(": ");
-            sb.append(pair.getValue().toHuman());
+            sb.append(pair.value().toHuman());
         }
 
         sb.append("}");
@@ -187,7 +185,7 @@ public final class Annotation extends MutabilityControl
             throw new NullPointerException("pair == null");
         }
 
-        elements.put(pair.getName(), pair);
+        elements.put(pair.name(), pair);
     }
 
     /**
@@ -204,7 +202,7 @@ public final class Annotation extends MutabilityControl
             throw new NullPointerException("pair == null");
         }
 
-        CstString name = pair.getName();
+        CstString name = pair.name();
 
         if (elements.get(name) != null) {
             throw new IllegalArgumentException("name already added: " + name);

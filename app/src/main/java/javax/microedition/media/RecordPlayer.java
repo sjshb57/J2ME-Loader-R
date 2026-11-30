@@ -36,7 +36,7 @@ public class RecordPlayer extends BasePlayer implements RecordControl {
 	private static final int RECORD_STARTED = 2;
 	private static final int RECORD_STOPPED = 3;
 
-	private MediaRecorder recorder;
+	private final MediaRecorder recorder;
 	private OutputStream stream;
 	private File outputFile;
 	private int state;

@@ -17,9 +17,9 @@
 package javax.microedition.amms.control.audio3d;
 
 public interface LocationControl extends javax.microedition.media.Control {
-	public void setCartesian(int x, int y, int z);
+	void setCartesian(int x, int y, int z);
 
-	public void setSpherical(int azimuth, int elevation, int radius);
+	void setSpherical(int azimuth, int elevation, int radius);
 
-	public int[] getCartesian();
+	int[] getCartesian();
 }

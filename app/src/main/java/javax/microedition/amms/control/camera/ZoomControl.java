@@ -19,25 +19,25 @@ package javax.microedition.amms.control.camera;
 import javax.microedition.media.Control;
 
 public interface ZoomControl extends Control {
-	public final static int NEXT = -1001;
-	public final static int PREVIOUS = -1002;
-	public final static int UNKNOWN = -1004;
+	int NEXT = -1001;
+	int PREVIOUS = -1002;
+	int UNKNOWN = -1004;
 
-	public int setOpticalZoom(int level);
+	int setOpticalZoom(int level);
 
-	public int getOpticalZoom();
+	int getOpticalZoom();
 
-	public int getMaxOpticalZoom();
+	int getMaxOpticalZoom();
 
-	public int getOpticalZoomLevels();
+	int getOpticalZoomLevels();
 
-	public int getMinFocalLength();
+	int getMinFocalLength();
 
-	public int setDigitalZoom(int level);
+	int setDigitalZoom(int level);
 
-	public int getDigitalZoom();
+	int getDigitalZoom();
 
-	public int getMaxDigitalZoom();
+	int getMaxDigitalZoom();
 
-	public int getDigitalZoomLevels();
+	int getDigitalZoomLevels();
 }

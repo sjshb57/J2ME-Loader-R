@@ -23,12 +23,12 @@ import javax.microedition.lcdui.Graphics;
 import javax.microedition.lcdui.Image;
 
 public abstract class SpriteCanvas extends Canvas {
-	private static ArrayList<CharacterCommand> commands = new ArrayList<>();
+	private static final ArrayList<CharacterCommand> commands = new ArrayList<>();
 	private Image spriteImage;
 	private Graphics graphics;
-	private int[] palette;
-	private byte[] patternData;
-	private int[] pixels;
+	private final int[] palette;
+	private final byte[] patternData;
+	private final int[] pixels;
 
 	public SpriteCanvas(int numPalettes, int numPatterns) {
 		super();

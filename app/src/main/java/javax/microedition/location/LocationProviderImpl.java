@@ -32,14 +32,14 @@ import javax.microedition.util.ContextHolder;
 
 public class LocationProviderImpl extends LocationProvider implements android.location.LocationListener, GpsStatus.NmeaListener, Runnable {
     private final Thread thread;
-    private String provider;
+    private final String provider;
     private LocationListener listener;
     public static final Object permissionLock = new Object();
     public static boolean permissionResult;
-    private Object timeoutLocationLock = new Object();
-    private Object listenerLocationLock = new Object();
+    private final Object timeoutLocationLock = new Object();
+    private final Object listenerLocationLock = new Object();
     private Location location;
-    private String[] nmea = new String[7];
+    private final String[] nmea = new String[7];
     private String currentSatellite = "GP";
     private String nmeaSequence = "";
     private int timeout;
@@ -48,7 +48,7 @@ public class LocationProviderImpl extends LocationProvider implements android.lo
     public LocationProviderImpl() {
 
         this.provider = gpsProviderEnabled ? LocationManager.GPS_PROVIDER : LocationManager.NETWORK_PROVIDER;
-        ContextHolder.getActivity().runOnUiThread(() -> locationManager.addNmeaListener((GpsStatus.NmeaListener) this));
+        ContextHolder.getActivity().runOnUiThread(() -> locationManager.addNmeaListener(this));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             ContextHolder.getActivity().runOnUiThread(() -> locationManager.addNmeaListener(new OnNmeaMessageListener() {
                 @Override
@@ -92,7 +92,7 @@ public class LocationProviderImpl extends LocationProvider implements android.lo
         try {
             synchronized (timeoutLocationLock) {
                 if (timeout > 0) {
-                    timeoutLocationLock.wait(timeout * 1000);
+                    timeoutLocationLock.wait(timeout * 1000L);
                 } else {
                     timeoutLocationLock.wait();
                 }

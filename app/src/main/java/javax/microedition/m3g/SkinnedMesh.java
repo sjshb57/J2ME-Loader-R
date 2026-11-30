@@ -22,7 +22,7 @@ public class SkinnedMesh extends Mesh {
 	// Instance data
 	//------------------------------------------------------------------
 
-	private Group skeleton;
+	private final Group skeleton;
 
 	static private IndexBuffer[] tempTrianglesArray;
 	static private Appearance[] tempAppearanceArray;

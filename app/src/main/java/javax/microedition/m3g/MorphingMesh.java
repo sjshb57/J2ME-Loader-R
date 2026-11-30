@@ -22,7 +22,7 @@ public class MorphingMesh extends Mesh {
 	// Instance data
 	//------------------------------------------------------------------
 
-	private VertexBuffer[] targets;
+	private final VertexBuffer[] targets;
 
 	static private IndexBuffer[] tempTrianglesArray;
 	static private Appearance[] tempAppearanceArray;

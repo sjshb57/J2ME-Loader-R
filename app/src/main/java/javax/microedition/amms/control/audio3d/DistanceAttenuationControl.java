@@ -17,13 +17,13 @@
 package javax.microedition.amms.control.audio3d;
 
 public interface DistanceAttenuationControl extends javax.microedition.media.Control {
-	public void setParameters(int minDistance, int maxDistance, boolean muteAfterMax, int rolloffFactor);
+	void setParameters(int minDistance, int maxDistance, boolean muteAfterMax, int rolloffFactor);
 
-	public int getMinDistance();
+	int getMinDistance();
 
-	public int getMaxDistance();
+	int getMaxDistance();
 
-	public boolean getMuteAfterMax();
+	boolean getMuteAfterMax();
 
-	public int getRolloffFactor();
+	int getRolloffFactor();
 }

@@ -83,7 +83,7 @@ public class Connection implements MessageConnection, ConnectionImplementation {
 	}
 
 	@Override
-	public Message receive() throws IOException, InterruptedIOException {
+	public Message receive() throws IOException {
 		while (noMessages && !closed) {
 			try {
 				Thread.sleep(60000);
@@ -98,7 +98,7 @@ public class Connection implements MessageConnection, ConnectionImplementation {
 	}
 
 	@Override
-	public void send(Message message) throws IOException, InterruptedIOException {
+	public void send(Message message) throws IOException {
 		if (message == null) {
 			throw new NullPointerException();
 		}

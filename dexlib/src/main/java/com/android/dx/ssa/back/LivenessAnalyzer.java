@@ -68,11 +68,11 @@ public class LivenessAnalyzer {
     private NextFunction nextFunction;
 
     /** constants for {@link #nextFunction} */
-    private static enum NextFunction {
+    private enum NextFunction {
         LIVE_IN_AT_STATEMENT,
             LIVE_OUT_AT_STATEMENT,
             LIVE_OUT_AT_BLOCK,
-            DONE;
+            DONE
     }
 
     /**
@@ -155,9 +155,8 @@ public class LivenessAnalyzer {
         for (SsaInsn insn : useList) {
             nextFunction = NextFunction.DONE;
 
-            if (insn instanceof PhiInsn) {
+            if (insn instanceof PhiInsn phi) {
                 // If s is a phi-function with V as it's ith argument.
-                PhiInsn phi = (PhiInsn) insn;
 
                 for (SsaBasicBlock pred :
                          phi.predBlocksForReg(regV, ssaMeth)) {

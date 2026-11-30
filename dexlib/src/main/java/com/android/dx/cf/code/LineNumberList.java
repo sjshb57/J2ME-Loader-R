@@ -120,10 +120,10 @@ public final class LineNumberList extends FixedSizeList {
 
         for (int i = 0; i < sz; i++) {
             Item one = get(i);
-            int onePc = one.getStartPc();
+            int onePc = one.startPc();
             if ((onePc <= pc) && (onePc > bestPc)) {
                 bestPc = onePc;
-                bestLine = one.getLineNumber();
+                bestLine = one.lineNumber();
                 if (bestPc == pc) {
                     // We can't do better than this
                     break;
@@ -136,21 +136,18 @@ public final class LineNumberList extends FixedSizeList {
 
     /**
      * Item in a line number table.
+     *
+     * @param startPc    {@code >= 0;} start pc of this item
+     * @param lineNumber {@code >= 0;} corresponding line number
      */
-    public static class Item {
-        /** {@code >= 0;} start pc of this item */
-        private final int startPc;
-
-        /** {@code >= 0;} corresponding line number */
-        private final int lineNumber;
-
+        public record Item(int startPc, int lineNumber) {
         /**
          * Constructs an instance.
          *
-         * @param startPc {@code >= 0;} start pc of this item
+         * @param startPc    {@code >= 0;} start pc of this item
          * @param lineNumber {@code >= 0;} corresponding line number
          */
-        public Item(int startPc, int lineNumber) {
+        public Item {
             if (startPc < 0) {
                 throw new IllegalArgumentException("startPc < 0");
             }
@@ -159,26 +156,26 @@ public final class LineNumberList extends FixedSizeList {
                 throw new IllegalArgumentException("lineNumber < 0");
             }
 
-            this.startPc = startPc;
-            this.lineNumber = lineNumber;
         }
 
-        /**
-         * Gets the start pc of this item.
-         *
-         * @return the start pc
-         */
-        public int getStartPc() {
-            return startPc;
-        }
+            /**
+             * Gets the start pc of this item.
+             *
+             * @return the start pc
+             */
+            @Override
+            public int startPc() {
+                return startPc;
+            }
 
-        /**
-         * Gets the line number of this item.
-         *
-         * @return the line number
-         */
-        public int getLineNumber() {
-            return lineNumber;
+            /**
+             * Gets the line number of this item.
+             *
+             * @return the line number
+             */
+            @Override
+            public int lineNumber() {
+                return lineNumber;
+            }
         }
-    }
 }

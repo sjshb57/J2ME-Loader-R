@@ -74,7 +74,7 @@ public class Loader {
 	// Instance specific
 	long handle;
 
-	private Vector iLoadedObjects = new Vector();
+	private final Vector iLoadedObjects = new Vector();
 	private Vector iFileHistory = new Vector();
 	private String iResourceName = null;
 	private String iParentResourceName = null;
@@ -540,7 +540,7 @@ public class Loader {
 					int len = _getUserParameter(handle, i, j, null);
 					byte[] data = new byte[len];
 					int id = _getUserParameter(handle, i, j, data);
-					if (hash.put(new Integer(id), data) != null)
+					if (hash.put(Integer.valueOf(id), data) != null)
 						throw new IOException("Duplicate id in user data [" + iResourceName + "].");
 				}
 				Object3D object = Interface.getObjectInstance(obj[i]);
@@ -789,9 +789,8 @@ public class Loader {
 	private InputStream getHttpInputStream(String name) throws IOException {
 		InputConnection ic = (InputConnection) Connector.open(name);
 		// Content-Type is available for http and https connections
-		if (ic instanceof HttpConnection) {
-			HttpConnection hc = (HttpConnection) ic;
-			// Check MIME type
+		if (ic instanceof HttpConnection hc) {
+            // Check MIME type
 			String type = hc.getHeaderField("Content-Type");
 			if (type != null &&
 					!type.equals("application/m3g") &&
@@ -837,7 +836,7 @@ public class Loader {
 
 	class PeekInputStream extends InputStream {
 		private int[] iPeekBuffer;
-		private InputStream iStream;
+		private final InputStream iStream;
 		private int iBuffered;
 		private int iCounter;
 
@@ -895,7 +894,7 @@ public class Loader {
 	}
 
 	class CountedInputStream extends InputStream {
-		private InputStream iStream;
+		private final InputStream iStream;
 		private int iCounter;
 
 		public CountedInputStream(InputStream aStream) {

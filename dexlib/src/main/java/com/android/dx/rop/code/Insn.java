@@ -21,6 +21,8 @@ import com.android.dx.rop.type.Type;
 import com.android.dx.rop.type.TypeList;
 import com.android.dx.util.ToHuman;
 
+import java.util.Objects;
+
 /**
  * A register-based instruction. An instruction is the combination of
  * an opcode (which specifies operation and source/result types), a
@@ -256,7 +258,7 @@ public abstract class Insn implements ToHuman {
      * @return true if they're equal or both null.
      */
     private static boolean equalsHandleNulls (Object a, Object b) {
-        return (a == b) || ((a != null) && a.equals(b));
+        return Objects.equals(a, b);
     }
 
     /**
@@ -366,55 +368,55 @@ public abstract class Insn implements ToHuman {
     /**
      * Visitor interface for this (outer) class.
      */
-    public static interface Visitor {
+    public interface Visitor {
         /**
          * Visits a {@link PlainInsn}.
          *
          * @param insn {@code non-null;} the instruction to visit
          */
-        public void visitPlainInsn(PlainInsn insn);
+        void visitPlainInsn(PlainInsn insn);
 
         /**
          * Visits a {@link PlainCstInsn}.
          *
          * @param insn {@code non-null;} the instruction to visit
          */
-        public void visitPlainCstInsn(PlainCstInsn insn);
+        void visitPlainCstInsn(PlainCstInsn insn);
 
         /**
          * Visits a {@link SwitchInsn}.
          *
          * @param insn {@code non-null;} the instruction to visit
          */
-        public void visitSwitchInsn(SwitchInsn insn);
+        void visitSwitchInsn(SwitchInsn insn);
 
         /**
          * Visits a {@link ThrowingCstInsn}.
          *
          * @param insn {@code non-null;} the instruction to visit
          */
-        public void visitThrowingCstInsn(ThrowingCstInsn insn);
+        void visitThrowingCstInsn(ThrowingCstInsn insn);
 
         /**
          * Visits a {@link ThrowingInsn}.
          *
          * @param insn {@code non-null;} the instruction to visit
          */
-        public void visitThrowingInsn(ThrowingInsn insn);
+        void visitThrowingInsn(ThrowingInsn insn);
 
         /**
          * Visits a {@link FillArrayDataInsn}.
          *
          * @param insn {@code non-null;} the instruction to visit
          */
-        public void visitFillArrayDataInsn(FillArrayDataInsn insn);
+        void visitFillArrayDataInsn(FillArrayDataInsn insn);
 
         /**
          * Visits a {@link InvokePolymorphicInsn}.
          *
          * @param insn {@code non-null;} the instruction to visit
          */
-        public void visitInvokePolymorphicInsn(InvokePolymorphicInsn insn);
+        void visitInvokePolymorphicInsn(InvokePolymorphicInsn insn);
     }
 
     /**

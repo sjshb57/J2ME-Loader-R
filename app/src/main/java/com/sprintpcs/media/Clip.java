@@ -24,9 +24,9 @@ import javax.microedition.media.MediaException;
 import javax.microedition.media.Player;
 
 public class Clip {
-	private String contentType;
-	private int priority;
-	private int vibration;
+	private final String contentType;
+	private final int priority;
+	private final int vibration;
 	private byte[] data;
 	private String str;
 

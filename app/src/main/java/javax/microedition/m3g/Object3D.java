@@ -70,7 +70,7 @@ public abstract class Object3D {
 	public final Object3D duplicate() {
 		int numRef = 1;
 		if (this instanceof Node) {
-			numRef = ((Node) this)._getSubtreeSize(handle);
+			numRef = Node._getSubtreeSize(handle);
 		}
 		long[] handles = new long[numRef * 2];
 		Object3D obj = getInstance(_duplicate(handle, handles));

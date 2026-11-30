@@ -91,25 +91,21 @@ public final class CatchTable extends FixedSizeList
 
     /**
      * Entry in a catch list.
+     *
+     * @param start    {@code >= 0;} start address
+     * @param end      {@code > start;} end address (exclusive)
+     * @param handlers {@code non-null;} list of catch handlers
      */
-    public static class Entry implements Comparable<Entry> {
-        /** {@code >= 0;} start address */
-        private final int start;
-
-        /** {@code > start;} end address (exclusive) */
-        private final int end;
-
-        /** {@code non-null;} list of catch handlers */
-        private final CatchHandlerList handlers;
-
+        public record Entry(int start, int end,
+                            CatchHandlerList handlers) implements Comparable<Entry> {
         /**
          * Constructs an instance.
          *
-         * @param start {@code >= 0;} start address
-         * @param end {@code > start;} end address (exclusive)
+         * @param start    {@code >= 0;} start address
+         * @param end      {@code > start;} end address (exclusive)
          * @param handlers {@code non-null;} list of catch handlers
          */
-        public Entry(int start, int end, CatchHandlerList handlers) {
+        public Entry {
             if (start < 0) {
                 throw new IllegalArgumentException("start < 0");
             }
@@ -122,72 +118,68 @@ public final class CatchTable extends FixedSizeList
                 throw new IllegalArgumentException("handlers.isMutable()");
             }
 
-            this.start = start;
-            this.end = end;
-            this.handlers = handlers;
-        }
-
-        /** {@inheritDoc} */
-        @Override
-        public int hashCode() {
-            int hash = (start * 31) + end;
-            hash = (hash * 31) + handlers.hashCode();
-            return hash;
-        }
-
-        /** {@inheritDoc} */
-        @Override
-        public boolean equals(Object other) {
-            if (other instanceof Entry) {
-                return (compareTo((Entry) other) == 0);
-            }
-
-            return false;
-        }
-
-        /** {@inheritDoc} */
-        @Override
-		public int compareTo(Entry other) {
-            if (start < other.start) {
-                return -1;
-            } else if (start > other.start) {
-                return 1;
-            }
-
-            if (end < other.end) {
-                return -1;
-            } else if (end > other.end) {
-                return 1;
-            }
-
-            return handlers.compareTo(other.handlers);
         }
 
         /**
-         * Gets the start address.
-         *
-         * @return {@code >= 0;} the start address
+         * {@inheritDoc}
          */
-        public int getStart() {
-            return start;
-        }
+            @Override
+            public boolean equals(Object other) {
+                if (other instanceof Entry) {
+                    return (compareTo((Entry) other) == 0);
+                }
 
-        /**
-         * Gets the end address (exclusive).
-         *
-         * @return {@code > start;} the end address (exclusive)
-         */
-        public int getEnd() {
-            return end;
-        }
+                return false;
+            }
 
-        /**
-         * Gets the handlers.
-         *
-         * @return {@code non-null;} the handlers
-         */
-        public CatchHandlerList getHandlers() {
-            return handlers;
+            /**
+             * {@inheritDoc}
+             */
+            @Override
+            public int compareTo(Entry other) {
+                if (start < other.start) {
+                    return -1;
+                } else if (start > other.start) {
+                    return 1;
+                }
+
+                if (end < other.end) {
+                    return -1;
+                } else if (end > other.end) {
+                    return 1;
+                }
+
+                return handlers.compareTo(other.handlers);
+            }
+
+            /**
+             * Gets the start address.
+             *
+             * @return {@code >= 0;} the start address
+             */
+            @Override
+            public int start() {
+                return start;
+            }
+
+            /**
+             * Gets the end address (exclusive).
+             *
+             * @return {@code > start;} the end address (exclusive)
+             */
+            @Override
+            public int end() {
+                return end;
+            }
+
+            /**
+             * Gets the handlers.
+             *
+             * @return {@code non-null;} the handlers
+             */
+            @Override
+            public CatchHandlerList handlers() {
+                return handlers;
+            }
         }
-    }
 }

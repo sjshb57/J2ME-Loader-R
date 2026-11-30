@@ -5,7 +5,7 @@ package com.nokia.mid.payment;
  * This class contains valid data if the status returned in the productDataReceived() callback has value OK.
  * This provides get methods to retrieve each of the product related information.
  */
-public class IAPClientProductData extends Object {
+public class IAPClientProductData {
 
 	/**
 	 * The DRM protection type is other than Nokia DRM, or it is not available.

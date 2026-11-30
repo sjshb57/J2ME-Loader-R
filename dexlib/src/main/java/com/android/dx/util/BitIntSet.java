@@ -65,12 +65,10 @@ public class BitIntSet implements IntSet {
     /** {@inheritDoc} */
     @Override
 	public void merge(IntSet other) {
-        if (other instanceof BitIntSet) {
-            BitIntSet o = (BitIntSet) other;
+        if (other instanceof BitIntSet o) {
             ensureCapacity(Bits.getMax(o.bits) + 1);
             Bits.or(bits, o.bits);
-        } else if (other instanceof ListIntSet) {
-            ListIntSet o = (ListIntSet) other;
+        } else if (other instanceof ListIntSet o) {
             int sz = o.ints.size();
 
             if (sz > 0) {

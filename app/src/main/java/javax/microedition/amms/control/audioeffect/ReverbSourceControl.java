@@ -20,9 +20,9 @@ import javax.microedition.media.Control;
 import javax.microedition.media.MediaException;
 
 public interface ReverbSourceControl extends Control {
-	public final int DISCONNECT = Integer.MAX_VALUE;
+	int DISCONNECT = Integer.MAX_VALUE;
 
-	public void setRoomLevel(int level) throws MediaException;
+	void setRoomLevel(int level) throws MediaException;
 
-	public int getRoomLevel();
+	int getRoomLevel();
 }

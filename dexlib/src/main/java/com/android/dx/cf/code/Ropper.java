@@ -185,10 +185,10 @@ public final class Ropper {
     private static class ExceptionHandlerSetup {
         /**
          * {@code non-null;} The caught type. */
-        private Type caughtType;
+        private final Type caughtType;
         /**
          * {@code >= 0;} The label of the exception setup block. */
-        private int label;
+        private final int label;
 
         /**
          * Constructs instance.
@@ -222,11 +222,11 @@ public final class Ropper {
      */
     private class Subroutine {
         /** list of all blocks that jsr to this subroutine */
-        private BitSet callerBlocks;
+        private final BitSet callerBlocks;
         /** List of all blocks that return from this subroutine */
-        private BitSet retBlocks;
+        private final BitSet retBlocks;
         /** first block in this subroutine */
-        private int startBlock;
+        private final int startBlock;
 
         /**
          * Constructs instance.
@@ -300,7 +300,7 @@ public final class Ropper {
             for (int label = callerBlocks.nextSetBit(0); label >= 0;
                  label = callerBlocks.nextSetBit(label+1)) {
                 BasicBlock subCaller = labelToBlock(label);
-                successors.add(subCaller.getSuccessors().get(0));
+                successors.add(subCaller.successors().get(0));
             }
 
             successors.setImmutable();
@@ -320,7 +320,7 @@ public final class Ropper {
             for (int label = callerBlocks.nextSetBit(0); label >= 0;
                  label = callerBlocks.nextSetBit(label+1)) {
                 BasicBlock subCaller = labelToBlock(label);
-                int succLabel = subCaller.getSuccessors().get(0);
+                int succLabel = subCaller.successors().get(0);
 
                 Frame subFrame = frame.subFrameForLabel(startBlock, label);
 
@@ -482,7 +482,7 @@ public final class Ropper {
         int candidate = getMinimumUnreservedLabel();
 
         for (BasicBlock bb : result) {
-            int label = bb.getLabel();
+            int label = bb.label();
             if (label >= candidate) {
                 candidate = label + 1;
             }
@@ -552,7 +552,7 @@ public final class Ropper {
         int sz = result.size();
         for (int i = 0; i < sz; i++) {
             BasicBlock one = result.get(i);
-            if (one.getLabel() == label) {
+            if (one.label() == label) {
                 return i;
             }
         }
@@ -611,7 +611,7 @@ public final class Ropper {
             throw new NullPointerException("block == null");
         }
 
-        int idx = labelToResultIndex(block.getLabel());
+        int idx = labelToResultIndex(block.label());
         boolean ret;
 
         if (idx < 0) {
@@ -650,7 +650,7 @@ public final class Ropper {
             throw new NullPointerException("block == null");
         }
 
-        int idx = labelToResultIndex(block.getLabel());
+        int idx = labelToResultIndex(block.label());
         boolean ret;
 
         if (idx < 0) {
@@ -678,7 +678,7 @@ public final class Ropper {
     private void removeBlockAndSpecialSuccessors(int idx) {
         int minLabel = getMinimumUnreservedLabel();
         BasicBlock block = result.get(idx);
-        IntList successors = block.getSuccessors();
+        IntList successors = block.successors();
         int sz = successors.size();
 
         result.remove(idx);
@@ -779,7 +779,7 @@ public final class Ropper {
      */
     private void processBlock(ByteBlock block, Frame frame, int[] workSet) {
         // Prepare the list of caught exceptions for this block.
-        ByteCatchList catches = block.getCatches();
+        ByteCatchList catches = block.catches();
         machine.startBlock(catches.toRopCatchList());
 
         /*
@@ -800,7 +800,7 @@ public final class Ropper {
          */
 
         int catchSz = catches.size();
-        IntList successors = block.getSuccessors();
+        IntList successors = block.successors();
 
         int startSuccessorIndex;
 
@@ -819,7 +819,7 @@ public final class Ropper {
                     new Subroutine (subroutineLabel);
             }
 
-            subroutines[subroutineLabel].addCallerBlock(block.getLabel());
+            subroutines[subroutineLabel].addCallerBlock(block.label());
 
             calledSubroutine = subroutines[subroutineLabel];
         } else if (machine.hasRet()) {
@@ -830,13 +830,13 @@ public final class Ropper {
              */
 
             ReturnAddress ra = machine.getReturnAddress();
-            int subroutineLabel = ra.getSubroutineAddress();
+            int subroutineLabel = ra.subroutineAddress();
 
             if (subroutines[subroutineLabel] == null) {
                 subroutines[subroutineLabel]
-                        = new Subroutine (subroutineLabel, block.getLabel());
+                        = new Subroutine (subroutineLabel, block.label());
             } else {
-                subroutines[subroutineLabel].addRetBlock(block.getLabel());
+                subroutines[subroutineLabel].addRetBlock(block.label());
             }
 
             successors = subroutines[subroutineLabel].getSuccessors();
@@ -860,7 +860,7 @@ public final class Ropper {
              i++) {
             int succ = successors.get(i);
             try {
-                mergeAndWorkAsNecessary(succ, block.getLabel(),
+                mergeAndWorkAsNecessary(succ, block.label(),
                         calledSubroutine, frame, workSet);
             } catch (SimException ex) {
                 ex.addContext("...while merging to block " + Hex.u2(succ));
@@ -911,15 +911,15 @@ public final class Ropper {
             IntList newSucc = new IntList(succSz);
             for (int i = 0; i < catchSz; i++) {
                 ByteCatchList.Item one = catches.get(i);
-                CstType exceptionClass = one.getExceptionClass();
-                int targ = one.getHandlerPc();
+                CstType exceptionClass = one.exceptionClass();
+                int targ = one.handlerPc();
 
                 catchesAny |= (exceptionClass == CstType.OBJECT);
 
                 Frame f = frame.makeExceptionHandlerStartFrame(exceptionClass);
 
                 try {
-                    mergeAndWorkAsNecessary(targ, block.getLabel(),
+                    mergeAndWorkAsNecessary(targ, block.label(),
                             null, f, workSet);
                 } catch (SimException ex) {
                     ex.addContext("...while merging exception to block " +
@@ -1049,7 +1049,7 @@ public final class Ropper {
         il.setImmutable();
 
         BasicBlock bb =
-            new BasicBlock(block.getLabel(), il, successors, primarySucc);
+            new BasicBlock(block.label(), il, successors, primarySucc);
         addOrReplaceBlock(bb, frame.getSubroutines());
     }
 
@@ -1331,7 +1331,7 @@ public final class Ropper {
      * @return true if this block calls a subroutine
      */
     private boolean isSubroutineCaller(BasicBlock bb) {
-        IntList successors = bb.getSuccessors();
+        IntList successors = bb.successors();
         if (successors.size() < 2) return false;
 
         int subLabel = successors.get(1);
@@ -1357,7 +1357,7 @@ public final class Ropper {
             @Override
 			public void visitBlock(BasicBlock b) {
                 if (isSubroutineCaller(b)) {
-                    reachableSubroutineCallerLabels.add(b.getLabel());
+                    reachableSubroutineCallerLabels.add(b.label());
                 }
             }
         });
@@ -1379,7 +1379,7 @@ public final class Ropper {
                 continue;
             }
             IntList subroutineList = resultSubroutines.get(i);
-            labelToSubroutines.set(b.getLabel(), subroutineList);
+            labelToSubroutines.set(b.label(), subroutineList);
         }
 
         /*
@@ -1414,14 +1414,14 @@ public final class Ropper {
 
             @Override
 			public void visitBlock(BasicBlock b) {
-                reachableLabels.add(b.getLabel());
+                reachableLabels.add(b.label());
             }
         });
 
         reachableLabels.sort();
 
         for (int i = result.size() - 1 ; i >= 0 ; i--) {
-            if (reachableLabels.indexOf(result.get(i).getLabel()) < 0) {
+            if (reachableLabels.indexOf(result.get(i).label()) < 0) {
                 result.remove(i);
                 // unnecessary here really, since subroutine inlining is done
                 //resultSubroutines.remove(i);
@@ -1522,8 +1522,8 @@ public final class Ropper {
              * the subroutine should return to. The 1st successor is
              * the start block of the subroutine.
              */
-            subroutineSuccessor = b.getSuccessors().get(0);
-            subroutineStart = b.getSuccessors().get(1);
+            subroutineSuccessor = b.successors().get(0);
+            subroutineStart = b.successors().get(1);
 
             /*
              * This allocates an initial label and adds the first
@@ -1550,10 +1550,10 @@ public final class Ropper {
              */
 
             addOrReplaceBlockNoDelete(
-                new BasicBlock(b.getLabel(), b.getInsns(),
+                new BasicBlock(b.label(), b.insns(),
                     IntList.makeImmutable (newSubStartLabel),
                             newSubStartLabel),
-                labelToSubroutines.get(b.getLabel()));
+                labelToSubroutines.get(b.label()));
         }
 
         /**
@@ -1566,7 +1566,7 @@ public final class Ropper {
 
             BasicBlock origBlock = labelToBlock(origLabel);
 
-            final IntList origSuccessors = origBlock.getSuccessors();
+            final IntList origSuccessors = origBlock.successors();
             IntList successors;
             int primarySuccessor = -1;
             Subroutine subroutine;
@@ -1605,7 +1605,7 @@ public final class Ropper {
             } else {
                 // Map all the successor labels
 
-                int origPrimary = origBlock.getPrimarySuccessor();
+                int origPrimary = origBlock.primarySuccessor();
                 int sz = origSuccessors.size();
 
                 successors = new IntList(sz);
@@ -1626,7 +1626,7 @@ public final class Ropper {
 
             addBlock (
                 new BasicBlock(newLabel,
-                    filterMoveReturnAddressInsns(origBlock.getInsns()),
+                    filterMoveReturnAddressInsns(origBlock.insns()),
                     successors, primarySuccessor),
                     labelToSubroutines.get(newLabel));
         }
@@ -1772,9 +1772,9 @@ public final class Ropper {
     private void forEachNonSubBlockDepthFirst0(
             BasicBlock next, BasicBlock.Visitor v, BitSet visited) {
         v.visitBlock(next);
-        visited.set(next.getLabel());
+        visited.set(next.label());
 
-        IntList successors = next.getSuccessors();
+        IntList successors = next.successors();
         int sz = successors.size();
 
         for (int i = 0; i < sz; i++) {

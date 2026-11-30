@@ -19,9 +19,9 @@ package javax.microedition.amms.control;
 import javax.microedition.media.Control;
 
 public interface EffectOrderControl extends Control {
-	public int setEffectOrder(EffectControl effect, int order);
+	int setEffectOrder(EffectControl effect, int order);
 
-	public int getEffectOrder(EffectControl effect);
+	int getEffectOrder(EffectControl effect);
 
-	public EffectControl[] getEffectOrders();
+	EffectControl[] getEffectOrders();
 }

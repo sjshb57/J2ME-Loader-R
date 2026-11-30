@@ -19,6 +19,8 @@ package com.android.dx.rop.code;
 import com.android.dx.rop.cst.CstString;
 import com.android.dx.util.Hex;
 
+import java.util.Objects;
+
 /**
  * Information about a source position for code, which includes both a
  * line number and original bytecode address.
@@ -95,15 +97,13 @@ public final class SourcePosition {
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof SourcePosition)) {
+        if (!(other instanceof SourcePosition pos)) {
             return false;
         }
 
         if (this == other) {
             return true;
         }
-
-        SourcePosition pos = (SourcePosition) other;
 
         return (address == pos.address) && sameLineAndFile(pos);
     }
@@ -134,8 +134,7 @@ public final class SourcePosition {
      */
     public boolean sameLineAndFile(SourcePosition other) {
         return (line == other.line) &&
-            ((sourceFile == other.sourceFile) ||
-             ((sourceFile != null) && sourceFile.equals(other.sourceFile)));
+            (Objects.equals(sourceFile, other.sourceFile));
     }
 
 	/**

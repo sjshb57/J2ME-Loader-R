@@ -144,12 +144,12 @@ class Interface {
 	 * set at this point!
 	 */
 	static final void register(Object3D obj) {
-		getInstance().liveObjects.put(new Long(obj.handle),
+		getInstance().liveObjects.put(Long.valueOf(obj.handle),
 				new WeakReference(obj));
 	}
 
 	static final void register(Loader obj) {
-		getInstance().liveObjects.put(new Long(obj.handle),
+		getInstance().liveObjects.put(Long.valueOf(obj.handle),
 				new WeakReference(obj));
 	}
 
@@ -160,7 +160,7 @@ class Interface {
 	 */
 	static final Object3D findObject(long handle) {
 		Interface self = getInstance();
-		Long iHandle = new Long(handle);
+		Long iHandle = Long.valueOf(handle);
 		Object ref = self.liveObjects.get(iHandle);
 
 		if (ref != null) {
@@ -253,7 +253,7 @@ class Interface {
 	 * Forces removal of an object from the handle-to-object map.
 	 */
 	static final void deregister(Object3D obj, Interface self) {
-		self.liveObjects.remove(new Long(obj.handle));
+		self.liveObjects.remove(Long.valueOf(obj.handle));
 		if (self.liveObjects.isEmpty() && self.iShutdown) {
 			self.registeredFinalize();
 		}
@@ -263,7 +263,7 @@ class Interface {
 	 * Forces removal of an object from the handle-to-object map.
 	 */
 	static final void deregister(Loader obj, Interface self) {
-		self.liveObjects.remove(new Long(obj.handle));
+		self.liveObjects.remove(Long.valueOf(obj.handle));
 		if (self.liveObjects.isEmpty() && self.iShutdown) {
 			self.registeredFinalize();
 		}

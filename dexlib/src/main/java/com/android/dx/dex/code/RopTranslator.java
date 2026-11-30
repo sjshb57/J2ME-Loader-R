@@ -82,7 +82,7 @@ public final class RopTranslator {
      * true if the parameters to this method happen to be in proper order
      * at the end of the frame (as the optimizer emits them)
      */
-    private boolean paramsAreInOrder;
+    private final boolean paramsAreInOrder;
 
     /**
      * Translates a {@link RopMethod}. This may modify the given
@@ -257,14 +257,14 @@ public final class RopTranslator {
          * instruction.
          */
         translationVisitor.setBlock(block, addresses.getLast(block));
-        block.getInsns().forEach(translationVisitor);
+        block.insns().forEach(translationVisitor);
 
         // Insert the block end code address.
         output.add(addresses.getEnd(block));
 
         // Set up for end-of-block activities.
 
-        int succ = block.getPrimarySuccessor();
+        int succ = block.primarySuccessor();
         Insn lastInsn = block.getLastInsn();
 
         /*
@@ -314,7 +314,7 @@ public final class RopTranslator {
 
         for (int i = 0; i < sz; i++) {
             BasicBlock one = blocks.get(i);
-            Bits.set(workSet, one.getLabel());
+            Bits.set(workSet, one.label());
         }
 
         int[] order = new int[sz];
@@ -366,7 +366,7 @@ public final class RopTranslator {
                     }
 
                     BasicBlock pred = blocks.labelToBlock(predLabel);
-                    if (pred.getPrimarySuccessor() == label) {
+                    if (pred.primarySuccessor() == label) {
                         // Found one!
                         label = predLabel;
                         Bits.set(tracebackSet, label);
@@ -396,8 +396,8 @@ public final class RopTranslator {
                     break;
                 }
 
-                int preferred = preferredBlock.getLabel();
-                int primary = one.getPrimarySuccessor();
+                int preferred = preferredBlock.label();
+                int primary = one.primarySuccessor();
 
                 if (Bits.get(workSet, preferred)) {
                     /*
@@ -416,7 +416,7 @@ public final class RopTranslator {
                      * There's no obvious candidate, so pick the first
                      * one that's available, if any.
                      */
-                    IntList successors = one.getSuccessors();
+                    IntList successors = one.successors();
                     int ssz = successors.size();
                     label = -1;
                     for (int i = 0; i < ssz; i++) {
@@ -559,7 +559,7 @@ public final class RopTranslator {
                     return;
                 }
                 case Rop.BRANCH_IF: {
-                    int target = block.getSuccessors().get(1);
+                    int target = block.successors().get(1);
                     di = new TargetInsn(opcode, pos, getRegs(insn),
                                         addresses.getStart(target));
                     break;
@@ -615,10 +615,10 @@ public final class RopTranslator {
         public void visitSwitchInsn(SwitchInsn insn) {
             SourcePosition pos = insn.getPosition();
             IntList cases = insn.getCases();
-            IntList successors = block.getSuccessors();
+            IntList successors = block.successors();
             int casesSz = cases.size();
             int succSz = successors.size();
-            int primarySuccessor = block.getPrimarySuccessor();
+            int primarySuccessor = block.primarySuccessor();
 
             /*
              * Check the assumptions that the number of cases is one
@@ -669,14 +669,14 @@ public final class RopTranslator {
          */
         private RegisterSpec getNextMoveResultPseudo()
         {
-            int label = block.getPrimarySuccessor();
+            int label = block.primarySuccessor();
 
             if (label < 0) {
                 return null;
             }
 
             Insn insn
-                    = method.getBlocks().labelToBlock(label).getInsns().get(0);
+                    = method.getBlocks().labelToBlock(label).insns().get(0);
 
             if (insn.getOpcode().getOpcode() != RegOps.MOVE_RESULT_PSEUDO) {
                 return null;
@@ -738,14 +738,14 @@ public final class RopTranslator {
                 boolean hasResult = opcode.hasResult()
                         || (rop.getOpcode() == RegOps.CHECK_CAST);
 
-                if (hasResult != (realResult != null)) {
+                if (hasResult == (realResult == null)) {
                     throw new RuntimeException(
                             "Insn with result/move-result-pseudo mismatch " +
                             insn);
                 }
 
                 if ((rop.getOpcode() == RegOps.NEW_ARRAY) &&
-                    (opcode.getOpcode() != Opcodes.NEW_ARRAY)) {
+                    (opcode.opcode() != Opcodes.NEW_ARRAY)) {
                     /*
                      * It's a type-specific new-array-<primitive>, and
                      * so it should be turned into a SimpleInsn (no
@@ -778,7 +778,7 @@ public final class RopTranslator {
 
             realResult = getNextMoveResultPseudo();
 
-            if (opcode.hasResult() != (realResult != null)) {
+            if (opcode.hasResult() == (realResult == null)) {
                 throw new RuntimeException(
                         "Insn with result/move-result-pseudo mismatch" + insn);
             }
@@ -844,7 +844,7 @@ public final class RopTranslator {
     private class LocalVariableAwareTranslationVisitor
             extends TranslationVisitor {
         /** {@code non-null;} local variable info */
-        private LocalVariableInfo locals;
+        private final LocalVariableInfo locals;
 
         /**
          * Constructs an instance.

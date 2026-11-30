@@ -49,11 +49,10 @@ public final class StringIdItem
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof StringIdItem)) {
+        if (!(other instanceof StringIdItem otherString)) {
             return false;
         }
 
-        StringIdItem otherString = (StringIdItem) other;
         return value.equals(otherString.value);
     }
 

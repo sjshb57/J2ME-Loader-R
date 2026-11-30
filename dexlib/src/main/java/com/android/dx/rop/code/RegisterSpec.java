@@ -23,6 +23,7 @@ import com.android.dx.rop.type.Type;
 import com.android.dx.rop.type.TypeBearer;
 import com.android.dx.util.ToHuman;
 import java.util.HashMap;
+import java.util.Objects;
 
 /**
  * Combination of a register number and a type, used as the sources and
@@ -165,15 +166,13 @@ public final class RegisterSpec
     /** {@inheritDoc} */
     @Override
     public boolean equals(Object other) {
-        if (!(other instanceof RegisterSpec)) {
-            if (other instanceof ForComparison) {
-                ForComparison fc = (ForComparison) other;
+        if (!(other instanceof RegisterSpec spec)) {
+            if (other instanceof ForComparison fc) {
                 return equals(fc.reg, fc.type, fc.local);
             }
             return false;
         }
 
-        RegisterSpec spec = (RegisterSpec) other;
         return equals(spec.reg, spec.type, spec.local);
     }
 
@@ -210,8 +209,7 @@ public final class RegisterSpec
         }
 
         return type.getType().equals(other.type.getType())
-            && ((local == other.local)
-                    || ((local != null) && local.equals(other.local)));
+            && (Objects.equals(local, other.local));
     }
 
     /**
@@ -227,8 +225,7 @@ public final class RegisterSpec
     private boolean equals(int reg, TypeBearer type, LocalItem local) {
         return (this.reg == reg)
             && this.type.equals(type)
-            && ((this.local == local)
-                    || ((this.local != null) && this.local.equals(local)));
+            && (Objects.equals(this.local, local));
     }
 
     /**
@@ -309,19 +306,19 @@ public final class RegisterSpec
 
     /** {@inheritDoc} */
     @Override
-    public final int getBasicType() {
+    public int getBasicType() {
         return type.getBasicType();
     }
 
     /** {@inheritDoc} */
     @Override
-    public final int getBasicFrameType() {
+    public int getBasicFrameType() {
         return type.getBasicFrameType();
     }
 
     /** {@inheritDoc} */
     @Override
-    public final boolean isConstant() {
+    public boolean isConstant() {
         return false;
     }
 
@@ -545,8 +542,7 @@ public final class RegisterSpec
      * @return an appropriate instance
      */
     public RegisterSpec withLocalItem(LocalItem local) {
-        if ((this.local== local)
-                    || ((this.local != null) && this.local.equals(local))) {
+        if (Objects.equals(this.local, local)) {
 
             return this;
         }
@@ -574,7 +570,7 @@ public final class RegisterSpec
         sb.append(":");
 
         if (local != null) {
-            sb.append(local.toString());
+            sb.append(local);
         }
 
         Type justType = type.getType();
@@ -645,11 +641,10 @@ public final class RegisterSpec
         /** {@inheritDoc} */
         @Override
         public boolean equals(Object other) {
-            if (!(other instanceof RegisterSpec)) {
+            if (!(other instanceof RegisterSpec spec)) {
                 return false;
             }
 
-            RegisterSpec spec = (RegisterSpec) other;
             return spec.equals(reg, type, local);
         }
 

@@ -110,9 +110,8 @@ public class MidletThread extends HandlerThread implements Handler.Callback {
 		MicroActivity activity = ContextHolder.getActivity();
 		if (activity != null) {
 			Displayable current = activity.getCurrent();
-			if (current instanceof Canvas) {
-				Canvas canvas = (Canvas) current;
-				canvas.postKeyPressed(Canvas.KEY_END);
+			if (current instanceof Canvas canvas) {
+                canvas.postKeyPressed(Canvas.KEY_END);
 				canvas.postKeyReleased(Canvas.KEY_END);
 			}
 		}

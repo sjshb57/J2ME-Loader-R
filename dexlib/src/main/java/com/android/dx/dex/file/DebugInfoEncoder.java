@@ -240,7 +240,7 @@ public final class DebugInfoEncoder {
             }
 
             if (curPositionIdx < positionsSz) {
-                nextAddrP = sortedPositions.get(curPositionIdx).getAddress();
+                nextAddrP = sortedPositions.get(curPositionIdx).address();
             }
 
             int next = Math.min(nextAddrP, nextAddrL);
@@ -358,7 +358,7 @@ public final class DebugInfoEncoder {
             throws IOException {
         int positionsSz = sortedPositions.size();
         while ((curPositionIdx < positionsSz)
-                && (sortedPositions.get(curPositionIdx).getAddress()
+                && (sortedPositions.get(curPositionIdx).address()
                         == address)) {
             emitPosition(sortedPositions.get(curPositionIdx++));
         }
@@ -382,7 +382,7 @@ public final class DebugInfoEncoder {
         // Start by initializing the line number register.
         if (sortedPositions.size() > 0) {
             PositionList.Entry entry = sortedPositions.get(0);
-            line = entry.getPosition().getLine();
+            line = entry.position().getLine();
         }
         output.writeUleb128(line);
 
@@ -503,7 +503,7 @@ public final class DebugInfoEncoder {
         Collections.sort (result, new Comparator<PositionList.Entry>() {
             @Override
 			public int compare (PositionList.Entry a, PositionList.Entry b) {
-                return a.getAddress() - b.getAddress();
+                return a.address() - b.address();
             }
 
             public boolean equals (Object obj) {
@@ -782,9 +782,9 @@ public final class DebugInfoEncoder {
     private void emitPosition(PositionList.Entry entry)
             throws IOException {
 
-        SourcePosition pos = entry.getPosition();
+        SourcePosition pos = entry.position();
         int newLine = pos.getLine();
-        int newAddress = entry.getAddress();
+        int newAddress = entry.address();
 
         int opcode;
 

@@ -20,49 +20,49 @@ import javax.microedition.media.Control;
 import javax.microedition.media.MediaException;
 
 public interface TunerControl extends Control {
-	public static final int MONO = 1;
-	public static final int STEREO = 2;
-	public static final int AUTO = 3;
-	public static final String MODULATION_FM = "fm";
-	public static final String MODULATION_AM = "am";
+	int MONO = 1;
+	int STEREO = 2;
+	int AUTO = 3;
+	String MODULATION_FM = "fm";
+	String MODULATION_AM = "am";
 
-	public int getMinFreq(String modulation);
+	int getMinFreq(String modulation);
 
-	public int getMaxFreq(String modulation);
+	int getMaxFreq(String modulation);
 
-	public int setFrequency(int freq, String modulation);
+	int setFrequency(int freq, String modulation);
 
-	public int getFrequency();
+	int getFrequency();
 
-	public int seek(int startFreq, String modulation, boolean upwards) throws MediaException;
+	int seek(int startFreq, String modulation, boolean upwards) throws MediaException;
 
-	public boolean getSquelch();
+	boolean getSquelch();
 
-	public void setSquelch(boolean squelch) throws MediaException;
+	void setSquelch(boolean squelch) throws MediaException;
 
-	public String getModulation();
+	String getModulation();
 
-	public int getSignalStrength() throws MediaException;
+	int getSignalStrength() throws MediaException;
 
-	public int getStereoMode();
+	int getStereoMode();
 
-	public void setStereoMode(int mode);
+	void setStereoMode(int mode);
 
-	public int getNumberOfPresets();
+	int getNumberOfPresets();
 
-	public void usePreset(int preset);
+	void usePreset(int preset);
 
-	public void setPreset(int preset);
+	void setPreset(int preset);
 
-	public void setPreset(int preset, int freq, String mod, int stereoMode);
+	void setPreset(int preset, int freq, String mod, int stereoMode);
 
-	public int getPresetFrequency(int preset);
+	int getPresetFrequency(int preset);
 
-	public String getPresetModulation(int preset);
+	String getPresetModulation(int preset);
 
-	public int getPresetStereoMode(int preset) throws MediaException;
+	int getPresetStereoMode(int preset) throws MediaException;
 
-	public String getPresetName(int preset);
+	String getPresetName(int preset);
 
-	public void setPresetName(int preset, String name);
+	void setPresetName(int preset, String name);
 }

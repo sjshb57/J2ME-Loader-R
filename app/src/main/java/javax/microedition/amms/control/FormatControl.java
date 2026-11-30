@@ -20,47 +20,47 @@ import javax.microedition.media.Control;
 import javax.microedition.media.MediaException;
 
 public interface FormatControl extends Control {
-	public final static int METADATA_NOT_SUPPORTED = 0;
-	public final static int METADATA_SUPPORTED_FIXED_KEYS = 1;
-	public final static int METADATA_SUPPORTED_FREE_KEYS = 2;
-	public final static String PARAM_BITRATE = "bitrate";
-	public final static String PARAM_BITRATE_TYPE = "bitrate type";
-	public final static String PARAM_SAMPLERATE = "sample rate";
-	public final static String PARAM_FRAMERATE = "frame rate";
-	public final static String PARAM_QUALITY = "quality";
-	public final static String PARAM_VERSION_TYPE = "version type";
+	int METADATA_NOT_SUPPORTED = 0;
+	int METADATA_SUPPORTED_FIXED_KEYS = 1;
+	int METADATA_SUPPORTED_FREE_KEYS = 2;
+	String PARAM_BITRATE = "bitrate";
+	String PARAM_BITRATE_TYPE = "bitrate type";
+	String PARAM_SAMPLERATE = "sample rate";
+	String PARAM_FRAMERATE = "frame rate";
+	String PARAM_QUALITY = "quality";
+	String PARAM_VERSION_TYPE = "version type";
 
-	public String[] getSupportedFormats();
+	String[] getSupportedFormats();
 
-	public String[] getSupportedStrParameters();
+	String[] getSupportedStrParameters();
 
-	public String[] getSupportedIntParameters();
+	String[] getSupportedIntParameters();
 
-	public String[] getSupportedStrParameterValues(String parameter);
+	String[] getSupportedStrParameterValues(String parameter);
 
-	public int[] getSupportedIntParameterRange(String parameter);
+	int[] getSupportedIntParameterRange(String parameter);
 
-	public void setFormat(String format);
+	void setFormat(String format);
 
-	public String getFormat();
+	String getFormat();
 
-	public int setParameter(String parameter, int value);
+	int setParameter(String parameter, int value);
 
-	public void setParameter(String parameter, String value);
+	void setParameter(String parameter, String value);
 
-	public String getStrParameterValue(String parameter);
+	String getStrParameterValue(String parameter);
 
-	public int getIntParameterValue(String parameter);
+	int getIntParameterValue(String parameter);
 
-	public int getEstimatedBitRate() throws MediaException;
+	int getEstimatedBitRate() throws MediaException;
 
-	public void setMetadata(String key, String value) throws MediaException;
+	void setMetadata(String key, String value) throws MediaException;
 
-	public String[] getSupportedMetadataKeys();
+	String[] getSupportedMetadataKeys();
 
-	public int getMetadataSupportMode();
+	int getMetadataSupportMode();
 
-	public void setMetadataOverride(boolean override);
+	void setMetadataOverride(boolean override);
 
-	public boolean getMetadataOverride();
+	boolean getMetadataOverride();
 }

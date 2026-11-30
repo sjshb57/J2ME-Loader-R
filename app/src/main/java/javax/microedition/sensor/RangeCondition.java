@@ -17,19 +17,19 @@
 package javax.microedition.sensor;
 
 public final class RangeCondition implements Condition {
-	public final double getLowerLimit() {
+	public double getLowerLimit() {
 		return 0;
 	}
 
-	public final String getLowerOp() {
+	public String getLowerOp() {
 		return null;
 	}
 
-	public final double getUpperLimit() {
+	public double getUpperLimit() {
 		return 0;
 	}
 
-	public final String getUpperOp() {
+	public String getUpperOp() {
 		return null;
 	}
 

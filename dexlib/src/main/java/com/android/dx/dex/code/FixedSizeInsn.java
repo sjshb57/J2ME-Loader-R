@@ -50,13 +50,13 @@ public abstract class FixedSizeInsn extends DalvInsn {
     /** {@inheritDoc} */
     @Override
     public final int codeSize() {
-        return getOpcode().getFormat().codeSize();
+        return getOpcode().format().codeSize();
     }
 
     /** {@inheritDoc} */
     @Override
     public final void writeTo(AnnotatedOutput out) {
-        getOpcode().getFormat().writeTo(out, this);
+        getOpcode().format().writeTo(out, this);
     }
 
     /** {@inheritDoc} */
@@ -68,6 +68,6 @@ public abstract class FixedSizeInsn extends DalvInsn {
     /** {@inheritDoc} */
     @Override
     protected final String listingString0(boolean noteIndices) {
-        return getOpcode().getFormat().listingString(this, noteIndices);
+        return getOpcode().format().listingString(this, noteIndices);
     }
 }

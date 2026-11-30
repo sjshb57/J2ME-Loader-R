@@ -62,76 +62,69 @@ public final class InnerClassList extends FixedSizeList {
 
     /**
      * Item in an inner classes list.
+     *
+     * @param innerClass  {@code non-null;} class this item refers to
+     * @param outerClass  {@code null-ok;} outer class that this class is a member of, if any
+     * @param innerName   {@code null-ok;} original simple name of this class, if not anonymous
+     * @param accessFlags original declared access flags
      */
-    public static class Item {
-        /** {@code non-null;} class this item refers to */
-        private final CstType innerClass;
-
-        /** {@code null-ok;} outer class that this class is a member of, if any */
-        private final CstType outerClass;
-
-        /** {@code null-ok;} original simple name of this class, if not anonymous */
-        private final CstString innerName;
-
-        /** original declared access flags */
-        private final int accessFlags;
-
+        public record Item(CstType innerClass, CstType outerClass, CstString innerName,
+                           int accessFlags) {
         /**
          * Constructs an instance.
          *
-         * @param innerClass {@code non-null;} class this item refers to
-         * @param outerClass {@code null-ok;} outer class that this class is a
-         * member of, if any
-         * @param innerName {@code null-ok;} original simple name of this
-         * class, if not anonymous
+         * @param innerClass  {@code non-null;} class this item refers to
+         * @param outerClass  {@code null-ok;} outer class that this class is a
+         *                    member of, if any
+         * @param innerName   {@code null-ok;} original simple name of this
+         *                    class, if not anonymous
          * @param accessFlags original declared access flags
          */
-        public Item(CstType innerClass, CstType outerClass,
-                    CstString innerName, int accessFlags) {
+        public Item {
             if (innerClass == null) {
                 throw new NullPointerException("innerClass == null");
             }
 
-            this.innerClass = innerClass;
-            this.outerClass = outerClass;
-            this.innerName = innerName;
-            this.accessFlags = accessFlags;
         }
 
-        /**
-         * Gets the class this item refers to.
-         *
-         * @return {@code non-null;} the class
-         */
-        public CstType getInnerClass() {
-            return innerClass;
-        }
+            /**
+             * Gets the class this item refers to.
+             *
+             * @return {@code non-null;} the class
+             */
+            @Override
+            public CstType innerClass() {
+                return innerClass;
+            }
 
-        /**
-         * Gets the outer class that this item's class is a member of, if any.
-         *
-         * @return {@code null-ok;} the class
-         */
-        public CstType getOuterClass() {
-            return outerClass;
-        }
+            /**
+             * Gets the outer class that this item's class is a member of, if any.
+             *
+             * @return {@code null-ok;} the class
+             */
+            @Override
+            public CstType outerClass() {
+                return outerClass;
+            }
 
-        /**
-         * Gets the original name of this item's class, if not anonymous.
-         *
-         * @return {@code null-ok;} the name
-         */
-        public CstString getInnerName() {
-            return innerName;
-        }
+            /**
+             * Gets the original name of this item's class, if not anonymous.
+             *
+             * @return {@code null-ok;} the name
+             */
+            @Override
+            public CstString innerName() {
+                return innerName;
+            }
 
-        /**
-         * Gets the original declared access flags.
-         *
-         * @return the access flags
-         */
-        public int getAccessFlags() {
-            return accessFlags;
+            /**
+             * Gets the original declared access flags.
+             *
+             * @return the access flags
+             */
+            @Override
+            public int accessFlags() {
+                return accessFlags;
+            }
         }
-    }
 }

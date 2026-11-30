@@ -65,18 +65,14 @@ public class QualifiedCoordinates extends Coordinates {
 		if (!super.equals(other)) {
 			return false;
 		}
-		if (!(other instanceof QualifiedCoordinates)) {
+		if (!(other instanceof QualifiedCoordinates o)) {
 			return false;
 		}
-		QualifiedCoordinates o = (QualifiedCoordinates) other;
-		if (Float.floatToIntBits(getHorizontalAccuracy()) != Float.floatToIntBits(o.getHorizontalAccuracy())) {
+        if (Float.floatToIntBits(getHorizontalAccuracy()) != Float.floatToIntBits(o.getHorizontalAccuracy())) {
 			return false;
 		}
-		if (Float.floatToIntBits(getVerticalAccuracy()) != Float.floatToIntBits(o.getVerticalAccuracy())) {
-			return false;
-		}
-		return true;
-	}
+        return Float.floatToIntBits(getVerticalAccuracy()) == Float.floatToIntBits(o.getVerticalAccuracy());
+    }
 
 	public int hashCode() {
 		int result = 17;

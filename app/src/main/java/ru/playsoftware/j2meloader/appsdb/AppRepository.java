@@ -166,24 +166,20 @@ public class AppRepository implements SharedPreferences.OnSharedPreferenceChange
 		}
 	}
 
-	private static class ErrorObserver implements CompletableObserver {
-		private final MutableLiveData<Throwable> callback;
-
-		public ErrorObserver(MutableLiveData<Throwable> callback) {
-			this.callback = callback;
-		}
+	private record ErrorObserver(
+			MutableLiveData<Throwable> callback) implements CompletableObserver {
 
 		@Override
-		public void onSubscribe(@NotNull Disposable d) {
-		}
+			public void onSubscribe(@NotNull Disposable d) {
+			}
 
-		@Override
-		public void onComplete() {
-		}
+			@Override
+			public void onComplete() {
+			}
 
-		@Override
-		public void onError(@NotNull Throwable e) {
-			callback.postValue(e);
+			@Override
+			public void onError(@NotNull Throwable e) {
+				callback.postValue(e);
+			}
 		}
-	}
 }

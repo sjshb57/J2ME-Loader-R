@@ -26,9 +26,9 @@ public class Location {
 	public static final int MTY_NETWORKBASED = 131072;
 	public static final int MTA_ASSISTED = 262144;
 	public static final int MTA_UNASSISTED = 524288;
-	private android.location.Location androidLocation;
-	private int locationMethod;
-	private String nmea;
+	private final android.location.Location androidLocation;
+	private final int locationMethod;
+	private final String nmea;
 
 	protected Location(android.location.Location androidLocation, int method, String nmea) {
 		this.androidLocation = androidLocation;

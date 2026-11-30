@@ -68,14 +68,13 @@ public abstract class StdMember implements Member {
     /** {@inheritDoc} */
     @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer(100);
 
-        sb.append(getClass().getName());
-        sb.append('{');
-        sb.append(nat.toHuman());
-        sb.append('}');
+        String sb = getClass().getName() +
+                '{' +
+                nat.toHuman() +
+                '}';
 
-        return sb.toString();
+        return sb;
     }
 
     /** {@inheritDoc} */

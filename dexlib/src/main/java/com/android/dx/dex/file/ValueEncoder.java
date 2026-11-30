@@ -154,28 +154,28 @@ public final class ValueEncoder {
             }
             case VALUE_STRING: {
                 int index = file.getStringIds().indexOf((CstString) cst);
-                EncodedValueCodec.writeUnsignedIntegralValue(out, type, (long) index);
+                EncodedValueCodec.writeUnsignedIntegralValue(out, type, index);
                 break;
             }
             case VALUE_TYPE: {
                 int index = file.getTypeIds().indexOf((CstType) cst);
-                EncodedValueCodec.writeUnsignedIntegralValue(out, type, (long) index);
+                EncodedValueCodec.writeUnsignedIntegralValue(out, type, index);
                 break;
             }
             case VALUE_FIELD: {
                 int index = file.getFieldIds().indexOf((CstFieldRef) cst);
-                EncodedValueCodec.writeUnsignedIntegralValue(out, type, (long) index);
+                EncodedValueCodec.writeUnsignedIntegralValue(out, type, index);
                 break;
             }
             case VALUE_METHOD: {
                 int index = file.getMethodIds().indexOf((CstMethodRef) cst);
-                EncodedValueCodec.writeUnsignedIntegralValue(out, type, (long) index);
+                EncodedValueCodec.writeUnsignedIntegralValue(out, type, index);
                 break;
             }
             case VALUE_ENUM: {
                 CstFieldRef fieldRef = ((CstEnumRef) cst).getFieldRef();
                 int index = file.getFieldIds().indexOf(fieldRef);
-                EncodedValueCodec.writeUnsignedIntegralValue(out, type, (long) index);
+                EncodedValueCodec.writeUnsignedIntegralValue(out, type, index);
                 break;
             }
             case VALUE_ARRAY: {
@@ -268,7 +268,7 @@ public final class ValueEncoder {
      */
     public void writeArray(CstArray array, boolean topLevel) {
         boolean annotates = topLevel && out.annotates();
-        CstArray.List list = ((CstArray) array).getList();
+        CstArray.List list = array.getList();
         int size = list.size();
 
         if (annotates) {
@@ -330,9 +330,9 @@ public final class ValueEncoder {
 
         int at = 0;
         for (NameValuePair pair : pairs) {
-            CstString name = pair.getName();
+            CstString name = pair.name();
             int nameIdx = stringIds.indexOf(name);
-            Constant value = pair.getValue();
+            Constant value = pair.value();
 
             if (annotates) {
                 out.annotate(0, "  elements[" + at + "]:");
@@ -369,13 +369,11 @@ public final class ValueEncoder {
             return "null";
         }
 
-        StringBuilder sb = new StringBuilder();
+        String sb = cst.typeName() +
+                ' ' +
+                cst.toHuman();
 
-        sb.append(cst.typeName());
-        sb.append(' ');
-        sb.append(cst.toHuman());
-
-        return sb.toString();
+        return sb;
     }
 
     /**
@@ -393,8 +391,8 @@ public final class ValueEncoder {
         typeIds.intern(annotation.getType());
 
         for (NameValuePair pair : annotation.getNameValuePairs()) {
-            stringIds.intern(pair.getName());
-            addContents(file, pair.getValue());
+            stringIds.intern(pair.name());
+            addContents(file, pair.value());
         }
     }
 

@@ -67,11 +67,10 @@ public final class Form4rcc extends InsnFormat {
     /** {@inheritDoc} */
     @Override
     public boolean isCompatible(DalvInsn insn) {
-        if (!(insn instanceof MultiCstInsn)) {
+        if (!(insn instanceof MultiCstInsn mci)) {
             return false;
         }
 
-        MultiCstInsn mci = (MultiCstInsn) insn;
         int methodIdx = mci.getIndex(0);
         int protoIdx = mci.getIndex(1);
         if (!unsignedFitsInShort(methodIdx) || !unsignedFitsInShort(protoIdx)) {

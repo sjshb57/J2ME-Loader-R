@@ -58,12 +58,11 @@ public final class ProtoIdsSection extends UniformItemSection {
             throw new NullPointerException("cst == null");
         }
 
-        if (!(cst instanceof CstProtoRef)) {
+        if (!(cst instanceof CstProtoRef protoRef)) {
             throw new IllegalArgumentException("cst not instance of CstProtoRef");
         }
 
         throwIfNotPrepared();
-        CstProtoRef protoRef = (CstProtoRef) cst;
         IndexedItem result = protoIds.get(protoRef.getPrototype());
         if (result == null) {
             throw new IllegalArgumentException("not found");

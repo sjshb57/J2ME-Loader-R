@@ -17,23 +17,23 @@
 package com.vodafone.v10.sound;
 
 public interface SoundEventType {
-	public static final int EV_END = -1;
-	public static final int EV_LOOP = -2;
-	public static final int EV_PAUSE = -3;
-	public static final int EV_USER_0 = 0;
-	public static final int EV_USER_1 = 1;
-	public static final int EV_USER_2 = 2;
-	public static final int EV_USER_3 = 3;
-	public static final int EV_USER_4 = 4;
-	public static final int EV_USER_5 = 5;
-	public static final int EV_USER_6 = 6;
-	public static final int EV_USER_7 = 7;
-	public static final int EV_USER_8 = 8;
-	public static final int EV_USER_9 = 9;
-	public static final int EV_USER_10 = 10;
-	public static final int EV_USER_11 = 11;
-	public static final int EV_USER_12 = 12;
-	public static final int EV_USER_13 = 13;
-	public static final int EV_USER_14 = 14;
-	public static final int EV_USER_15 = 15;
+	int EV_END = -1;
+	int EV_LOOP = -2;
+	int EV_PAUSE = -3;
+	int EV_USER_0 = 0;
+	int EV_USER_1 = 1;
+	int EV_USER_2 = 2;
+	int EV_USER_3 = 3;
+	int EV_USER_4 = 4;
+	int EV_USER_5 = 5;
+	int EV_USER_6 = 6;
+	int EV_USER_7 = 7;
+	int EV_USER_8 = 8;
+	int EV_USER_9 = 9;
+	int EV_USER_10 = 10;
+	int EV_USER_11 = 11;
+	int EV_USER_12 = 12;
+	int EV_USER_13 = 13;
+	int EV_USER_14 = 14;
+	int EV_USER_15 = 15;
 }

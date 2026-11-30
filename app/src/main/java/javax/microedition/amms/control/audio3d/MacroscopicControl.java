@@ -17,7 +17,7 @@
 package javax.microedition.amms.control.audio3d;
 
 public interface MacroscopicControl extends OrientationControl {
-	public void setSize(int x, int y, int z);
+	void setSize(int x, int y, int z);
 
-	public int[] getSize();
+	int[] getSize();
 }

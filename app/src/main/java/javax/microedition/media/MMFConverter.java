@@ -54,7 +54,7 @@ public class MMFConverter {
 
 		@Override
 		void output(DataOutputStream dos, int currentTime) throws IOException {
-			System.out.println(String.format("timestamp: %d, NOP", timestamp));
+			System.out.printf("timestamp: %d, NOP%n", timestamp);
 		}
 	}
 
@@ -67,7 +67,7 @@ public class MMFConverter {
 		void output(DataOutputStream dos, int currentTime) throws IOException {
 			writeVariableLengthValue(timestamp - currentTime, dos);
 			dos.write(new byte[]{(byte) 0xFF, 0x2F, 0x00});
-			System.out.println(String.format("timestamp: %d, EOS", timestamp));
+			System.out.printf("timestamp: %d, EOS%n", timestamp);
 		}
 	}
 

@@ -37,7 +37,7 @@ public final class Invocation {
 	private String[] args;
 	private byte[] data;
 	private boolean responseRequired = true;
-	private int status = INIT;
+	private final int status = INIT;
 
 	public Invocation() {
 	}
@@ -138,7 +138,7 @@ public final class Invocation {
 		return null;
 	}
 
-	public String findType() throws IOException, ContentHandlerException, SecurityException {
+	public String findType() throws IOException, SecurityException {
 		return type;
 	}
 
