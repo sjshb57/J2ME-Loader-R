@@ -87,6 +87,12 @@ android {
         buildConfig = true
         resValues = true
     }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
 }
 
 androidComponents {
@@ -137,12 +143,13 @@ dependencies {
 
     // Audio, video and graphics
     implementation(libs.pngj)
-    implementation(libs.ffmpeg.kit)
     implementation(libs.oboe)
     implementation(libs.camera.core)
     implementation(libs.camera.camera2)
     implementation(libs.camera.lifecycle)
     implementation(libs.camera.view)
+    implementation(libs.smart.exception)
+    implementation(files("libs/ffmpeg-kit-lts-ndk-r25-16k.aar"))
 
     // Android UI
     implementation(libs.filepicker)

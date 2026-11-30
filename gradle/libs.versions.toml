@@ -19,7 +19,6 @@ guava = "33.8.0-android"
 rxandroid = "2.1.1"
 zip4j = "2.11.6"
 pngj = "2.2.3"
-ffmpeg-kit = "6.0.LTS"
 oboe = "1.11.2"
 filepicker = "4.3.0"
 ambilwarna = "2.0.1"
@@ -27,6 +26,7 @@ acra = "5.14.2"
 auto-service = "1.1.1"
 kotlin-metadata = "2.4.21"
 asm = "9.11.1"
+smart-exception = "0.2.1"
 
 # Tests
 android-test-runner = "1.7.0"
@@ -60,7 +60,6 @@ guava = { module = "com.google.guava:guava", version.ref = "guava" }
 rxandroid = { module = "io.reactivex.rxjava2:rxandroid", version.ref = "rxandroid" }
 zip4j = { module = "net.lingala.zip4j:zip4j", version.ref = "zip4j" }
 pngj = { module = "com.github.nikita36078:pngj", version.ref = "pngj" }
-ffmpeg-kit = { module = "io.github.nikita36078:ffmpeg-kit", version.ref = "ffmpeg-kit" }
 oboe = { module = "com.google.oboe:oboe", version.ref = "oboe" }
 filepicker = { module = "com.github.nikita36078:filepicker", version.ref = "filepicker" }
 ambilwarna = { module = "com.github.yukuku:ambilwarna", version.ref = "ambilwarna" }
@@ -69,6 +68,7 @@ auto-service-annotations = { module = "com.google.auto.service:auto-service-anno
 auto-service = { module = "com.google.auto.service:auto-service", version.ref = "auto-service" }
 kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin-metadata" }
 asm = { module = "org.ow2.asm:asm", version.ref = "asm" }
+smart-exception = { module = "com.arthenica:smart-exception-java", version.ref = "smart-exception" }
 
 # Tests
 android-test-runner = { module = "androidx.test:runner", version.ref = "android-test-runner" }
