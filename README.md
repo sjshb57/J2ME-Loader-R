@@ -1,40 +1,24 @@
-# J2ME-Loader 
+# J2ME-Loader-R
 
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/j2me-loader/localized.svg)](https://crowdin.com/project/j2me-loader)
-[![GitHub release](https://img.shields.io/github/release/nikita36078/J2ME-Loader.svg)](https://github.com/nikita36078/J2ME-Loader/releases)
+这是 [J2ME-Loader](https://github.com/nikita36078/J2ME-Loader) 的个人 Fork，主要进行项目现代化、构建优化及资源精简。
 
-J2ME-Loader is a J2ME emulator for Android. It supports most 2D and 3D games (including Mascot Capsule 3D ones). Emulator has a virtual keyboard, individual settings for each application, scaling support.
-This project is a fork of [J2meLoader](https://github.com/NaikSoftware/J2meLoader).  
-Special thanks to [woesss](https://github.com/woesss), the author of [JL-Mod](https://github.com/woesss/JL-Mod), for creating open-source Mascot Capsule implementation, soundbank support and many other improvements.
+## 更新内容
 
-System requirements: Android 5.0+  
-[4PDA discussion](https://4pda.to/forum/index.php?showtopic=824201)  
-[XDA-Developers](https://forum.xda-developers.com/android/apps-games/app-j2me-loader-t3777889)  
-[EmuGen wiki](https://emulation.gametechwiki.com/index.php/J2ME_Loader)  
-[Discord](https://discord.gg/Ag4rcpz)  
-[Automated builds](https://github.com/nikita36078/J2ME-Loader/releases/tag/continuous)
+- **构建系统调整**
+  - 将 Gradle 构建脚本迁移至 Kotlin DSL，并使用 Version Catalog 统一管理依赖。
+  - 更新 Android Gradle Plugin、Gradle、NDK 及相关依赖。
+  - 将 `compileSdk` 升级至 37.2，`targetSdk` 升级至 37，`minSdk` 提升至 23。
 
-<a href="https://play.google.com/store/apps/details?id=ru.playsoftware.j2meloader">
-<img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" height="75"></a>
-<a href="https://f-droid.org/app/ru.playsoftware.j2meloader">
-<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="75"></a>
+- **原生库优化**
+  - 使用 [FFmpeg-Kit-R](https://github.com/sjshb57/FFmpeg-Kit-R) 替换原有 FFmpegKit 依赖，将 FFmpeg 各组件整合至单个 `libffmpegkit.so`，支持 16 KB 内存页大小。
+  - 仅保留 `arm64-v8a` 和 `armeabi-v7a` 架构。
 
-## Compatibility
-[List of the tested Java Games (Touchscreen)](https://github.com/nikita36078/J2ME-Loader/wiki/List-of-Tested-Java-Games-(Touchscreen))  
-[List of the tested Java Games (Non Touchscreen)](https://github.com/nikita36078/J2ME-Loader/wiki/List-of-Tested-Java-Games-(Non-Touchscreen))  
-[List of the Java Games with Bugs](https://github.com/nikita36078/J2ME-Loader/wiki/List-of-Java-Games-with-Bugs)
+- **代码与资源精简**
+  - 移除多余的产品风味及 MIDlet 独立打包配置，统一构建完整模拟器。
+  - 移除 `FULL_EMULATOR` 构建字段及相关判断。
+  - 使用 Java Record 等现代语法优化部分代码结构。
+  - 精简语言资源，保留默认语言、简体中文及繁体中文。
 
-## Tips
- - Enabling filtering in some cases can greatly reduce performance. Disable this option if game is too slow.
- - Image flickering issues can be fixed by enabling the "Immediate processing mode" option.
+## 上游项目
 
-## Screenshots
-
-<img src="/screenshots/screen.jpg" width="288" height="512"> <img src="/screenshots/screen2.jpg" width="288" height="512">
-<img src="/screenshots/screen3.jpg" width="288" height="512"> <img src="/screenshots/screen4.jpg" width="288" height="512">
-* For more screenshots check out the [wiki](https://emulation.gametechwiki.com/index.php/J2ME_Loader#Screenshots)
-
-## License
-> Copyright 2017-2026 Nikita Shakarun.
-> Licensed under the [Apache License, Version 2.0.](http://www.apache.org/licenses/LICENSE-2.0)  
-> (See the [LICENSE](https://github.com/nikita36078/J2ME-Loader/blob/master/LICENSE) file for the whole license text.)
+- 原项目：[nikita36078/J2ME-Loader](https://github.com/nikita36078/J2ME-Loader)
