@@ -3,6 +3,7 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.room)
 }
 
 android {
@@ -43,7 +44,7 @@ android {
 
                 keyAlias = keystoreProps.getProperty("keyAlias")
                 keyPassword = keystoreProps.getProperty("keyPassword")
-                storeFile = project.file(keystoreProps.getProperty("storeFile"))
+                storeFile = keystoreProps.getProperty("storeFile")?.let { file(it) }
                 storePassword = keystoreProps.getProperty("storePassword")
             }
         }
@@ -116,6 +117,10 @@ androidComponents {
             )
         }
     }
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {

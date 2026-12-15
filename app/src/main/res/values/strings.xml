@@ -35,6 +35,10 @@
     <string name="action_settings">Settings</string>
     <string name="action_context_delete">Delete</string>
     <string name="action_context_rename">Rename</string>
+    <string name="action_context_move">Move</string>
+    <string name="action_select">Select</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_new_folder">New folder</string>
     <string name="retry">retry</string>
     <string name="err_missing_app">Application not found.\nPlease check storage device %savailability or re-create shortcut.</string>
     <string name="error_disk_io">Storage error: check disk space</string>
@@ -44,6 +48,13 @@
     <string name="warning">Warning</string>
     <string name="scoped_storage_warning">Your user data is stored in a location which <b>will be deleted</b> when you uninstall the app:\n</string>
     <string name="error_no_picker">Please install a file picker app</string>
+
+    <string name="applist_folder_root">Root</string>
+    <string name="applist_folder_label">Folder</string>
+    <string name="applist_message_delete_folder">Delete folder \"%1$s\"? Apps in it will be moved to the root.</string>
+    <string name="applist_error_no_folders">Create a folder first</string>
+
+    <string name="applist_message_delete_selected">Do you really want to delete selected apps (%d)?</string>
 
     <string name="midlet_name"><b>Name: </b></string>
     <string name="midlet_size"><b>Size: </b></string>
@@ -247,9 +258,13 @@
     <string name="backup_import_confirm">Existing files with the same names will be overwritten.\n\nContinue?</string>
     <string name="backup_export_failed">Failed to export data</string>
     <string name="backup_import_failed">Failed to import data</string>
+    <string name="backup_import_unsupported">This backup version is not supported</string>
+    <string name="backup_import_db_corrupt">The app data in the backup is damaged and can\'t be restored</string>
     <string name="pref_category_experimental">Experimental/temporary options</string>
     <string name="pref_mascot_summary">Show message when using</string>
     <string name="pref_mascot_title">Detect Mascot Capsule 3D</string>
+    <string name="pref_keyphone_title">Keypad phone mode</string>
+    <string name="pref_keyphone_summary">Menu and Back act as soft keys</string>
 
     <string name="_RESOLUTION_SEPARATOR" translatable="false">x</string>
     <string name="_FONT_SEPARATOR" translatable="false">-</string>

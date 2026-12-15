@@ -28,43 +28,68 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 import ru.playsoftware.j2meloader.R;
 import ru.playsoftware.j2meloader.config.Config;
 import ru.playsoftware.j2meloader.databinding.ListRowGridJarBinding;
 import ru.playsoftware.j2meloader.databinding.ListRowJarBinding;
 
-class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder> implements Filterable {
+class AppsListAdapter extends ListAdapter<AppListEntry, AppsListAdapter.AppViewHolder> implements Filterable {
 	static final int LAYOUT_TYPE_LIST = 0;
 	static final int LAYOUT_TYPE_GRID = 1;
 
 	private final View.OnCreateContextMenuListener contextMenuListener;
-	private List<AppItem> list = new ArrayList<>();
+	private final OnFolderClickListener folderClickListener;
 	private final AppFilter appFilter = new AppFilter();
+	private final Set<Integer> selectedIds = new HashSet<>();
+	private List<AppItem> apps = Collections.emptyList();
+	private List<AppFolder> folders = Collections.emptyList();
+	private int folderId;
 	private CharSequence filterConstraint;
-	private View emptyView;
+	private TextView emptyView;
 	private int layout = LAYOUT_TYPE_LIST;
+	private boolean selectionMode;
+	private OnSelectionChangedListener selectionListener;
 
-	AppsListAdapter(View.OnCreateContextMenuListener contextMenuListener) {
-		super(new DiffUtil.ItemCallback<AppItem>() {
+	AppsListAdapter(View.OnCreateContextMenuListener contextMenuListener,
+					OnFolderClickListener folderClickListener) {
+		super(new DiffUtil.ItemCallback<>() {
 			@Override
-			public boolean areItemsTheSame(@NonNull AppItem oldItem, @NonNull AppItem newItem) {
-				return oldItem.getId() == newItem.getId();
+			public boolean areItemsTheSame(@NonNull AppListEntry oldItem, @NonNull AppListEntry newItem) {
+				if (oldItem.getEntryType() != newItem.getEntryType()) {
+					return false;
+				}
+				if (oldItem instanceof AppFolder) {
+					return ((AppFolder) oldItem).getId() == ((AppFolder) newItem).getId();
+				}
+				return ((AppItem) oldItem).getId() == ((AppItem) newItem).getId();
 			}
 
 			@Override
-			public boolean areContentsTheSame(@NonNull AppItem oldItem, @NonNull AppItem newItem) {
-				return oldItem.getTitle().equals(newItem.getTitle()) &&
-						oldItem.getVersion().equals(newItem.getVersion());
+			public boolean areContentsTheSame(@NonNull AppListEntry oldItem, @NonNull AppListEntry newItem) {
+				if (oldItem instanceof AppFolder) {
+					return ((AppFolder) oldItem).getName().equals(((AppFolder) newItem).getName());
+				}
+				AppItem oldApp = (AppItem) oldItem;
+				AppItem newApp = (AppItem) newItem;
+				return oldApp.getTitle().equals(newApp.getTitle()) &&
+						oldApp.getVersion().equals(newApp.getVersion());
 			}
 		});
 		this.contextMenuListener = contextMenuListener;
+		this.folderClickListener = folderClickListener;
 	}
 
 	@Override
@@ -76,7 +101,7 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 	@Override
 	public AppViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
 		LayoutInflater inflater = LayoutInflater.from(parent.getContext());
-		if (viewType == 1) {
+		if (viewType == LAYOUT_TYPE_GRID) {
 			ListRowGridJarBinding binding = ListRowGridJarBinding.inflate(inflater, parent, false);
 			return new AppViewHolder(binding, contextMenuListener);
 		} else {
@@ -87,12 +112,42 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 
 	@Override
 	public void onBindViewHolder(@NonNull AppViewHolder holder, int position) {
-		holder.onBind(getItem(position));
+		AppListEntry entry = getItem(position);
+		if (entry instanceof AppFolder) {
+			holder.onBind((AppFolder) entry);
+		} else {
+			AppItem item = (AppItem) entry;
+			holder.onBind(item, selectionMode && selectedIds.contains(item.getId()));
+		}
 	}
 
-	void setItems(List<AppItem> items) {
-		list = items;
+	void setApps(List<AppItem> apps) {
+		this.apps = apps;
+		if (selectionMode) {
+			Set<Integer> existingIds = new HashSet<>();
+			for (AppItem item : apps) {
+				existingIds.add(item.getId());
+			}
+			boolean changed = selectedIds.retainAll(existingIds);
+			if (selectedIds.isEmpty()) {
+				stopSelection();
+			} else if (changed) {
+				notifySelectionChanged();
+			}
+		}
 		appFilter.filter(filterConstraint);
+	}
+
+	void setFolders(List<AppFolder> folders) {
+		this.folders = folders;
+		appFilter.filter(filterConstraint);
+	}
+
+	void setFolderId(int folderId) {
+		if (this.folderId != folderId) {
+			this.folderId = folderId;
+			appFilter.filter(filterConstraint);
+		}
 	}
 
 	@Override
@@ -100,7 +155,7 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 		return appFilter;
 	}
 
-	void setEmptyView(View emptyView) {
+	void setEmptyView(TextView emptyView) {
 		this.emptyView = emptyView;
 	}
 
@@ -108,12 +163,119 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 		this.layout = layout;
 	}
 
+	void setSelectionListener(OnSelectionChangedListener listener) {
+		this.selectionListener = listener;
+	}
+
+	boolean isSelectionMode() {
+		return selectionMode;
+	}
+
+	boolean hasApps() {
+		for (AppListEntry entry : getCurrentList()) {
+			if (entry instanceof AppItem) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	int getSelectedCount() {
+		return selectedIds.size();
+	}
+
+	List<AppItem> getSelectedApps() {
+		if (selectedIds.isEmpty()) {
+			return Collections.emptyList();
+		}
+		List<AppItem> result = new ArrayList<>(selectedIds.size());
+		for (AppItem item : apps) {
+			if (selectedIds.contains(item.getId())) {
+				result.add(item);
+			}
+		}
+		return result;
+	}
+
+	boolean areAllSelected() {
+		boolean hasApps = false;
+		for (AppListEntry entry : getCurrentList()) {
+			if (entry instanceof AppItem) {
+				hasApps = true;
+				if (!selectedIds.contains(((AppItem) entry).getId())) {
+					return false;
+				}
+			}
+		}
+		return hasApps;
+	}
+
+	void startSelection(@Nullable AppItem item) {
+		selectionMode = true;
+		if (item != null) {
+			selectedIds.add(item.getId());
+		}
+		notifySelectionChanged();
+	}
+
+	void toggleSelection(AppItem item) {
+		if (!selectedIds.remove(item.getId())) {
+			selectedIds.add(item.getId());
+		}
+		if (selectedIds.isEmpty()) {
+			stopSelection();
+		} else {
+			notifySelectionChanged();
+		}
+	}
+
+	void selectAll() {
+		for (AppListEntry entry : getCurrentList()) {
+			if (entry instanceof AppItem) {
+				selectedIds.add(((AppItem) entry).getId());
+			}
+		}
+		notifySelectionChanged();
+	}
+
+	void stopSelection() {
+		if (!selectionMode) {
+			return;
+		}
+		selectionMode = false;
+		selectedIds.clear();
+		notifySelectionChanged();
+	}
+
+	private void notifySelectionChanged() {
+		for (int i = 0, count = getItemCount(); i < count; i++) {
+			if (getItem(i) instanceof AppItem) {
+				notifyItemChanged(i);
+			}
+		}
+		if (selectionListener != null) {
+			selectionListener.onSelectionChanged();
+		}
+	}
+
+	interface OnFolderClickListener {
+		void onFolderClick(AppFolder folder);
+	}
+
+	interface OnSelectionChangedListener {
+		void onSelectionChanged();
+	}
+
 	static class AppViewHolder extends RecyclerView.ViewHolder {
 		private final ImageView icon;
 		private final TextView name;
+		private final Drawable normalBackground;
+		private final Drawable selectedBackground;
 
-		AppViewHolder(ListRowGridJarBinding binding, View.OnCreateContextMenuListener contextMenuListener) {
-			this(binding.getRoot(), binding.listTitle, binding.listImage, contextMenuListener);
+		AppViewHolder(ListRowGridJarBinding binding,
+					  View.OnCreateContextMenuListener contextMenuListener) {
+			this(binding.getRoot(), binding.listTitle, binding.listImage,
+					contextMenuListener);
 		}
 
 		AppViewHolder(View itemView,
@@ -123,18 +285,35 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 			super(itemView);
 			icon = listImage;
 			name = listTitle;
+			normalBackground = itemView.getBackground();
+			selectedBackground = AppCompatResources.getDrawable(itemView.getContext(),
+					R.drawable.bg_app_item_selected);
 
 			itemView.setOnClickListener(v -> {
 				AppsListAdapter adapter = (AppsListAdapter) getBindingAdapter();
-				if (adapter != null) {
-					AppItem item = adapter.getItem(getLayoutPosition());
+				if (adapter == null) {
+					return;
+				}
+				int position = getLayoutPosition();
+				if (position == RecyclerView.NO_POSITION) {
+					return;
+				}
+				AppListEntry entry = adapter.getItem(position);
+				if (entry instanceof AppFolder) {
+					if (!adapter.selectionMode) {
+						adapter.folderClickListener.onFolderClick((AppFolder) entry);
+					}
+				} else if (adapter.selectionMode) {
+					adapter.toggleSelection((AppItem) entry);
+				} else {
+					AppItem item = (AppItem) entry;
 					Config.startApp(v.getContext(), item.getTitle(), item.getPathExt(), false);
 				}
 			});
 			itemView.setOnCreateContextMenuListener(contextMenuListener);
 		}
 
-		void onBind(AppItem item) {
+		void onBind(AppItem item, boolean highlighted) {
 			Drawable icon = Drawable.createFromPath(item.getImagePathExt());
 			if (icon != null) {
 				icon.setFilterBitmap(false);
@@ -144,6 +323,19 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 			}
 			name.setText(item.getTitle());
 			itemView.setTag(item);
+			bindBackground(highlighted);
+		}
+
+		void onBind(AppFolder folder) {
+			icon.setImageResource(R.drawable.ic_folder);
+			name.setText(folder.getName());
+			itemView.setTag(folder);
+			bindBackground(false);
+		}
+
+		private void bindBackground(boolean highlighted) {
+			itemView.setActivated(highlighted);
+			itemView.setBackground(highlighted ? selectedBackground : normalBackground);
 		}
 	}
 
@@ -151,17 +343,26 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 		private final TextView author;
 		private final TextView version;
 
-		AppListViewHolder(ListRowJarBinding binding, View.OnCreateContextMenuListener contextMenuListener) {
-			super(binding.getRoot(), binding.listTitle, binding.listImage, contextMenuListener);
+		AppListViewHolder(ListRowJarBinding binding,
+						  View.OnCreateContextMenuListener contextMenuListener) {
+			super(binding.getRoot(), binding.listTitle, binding.listImage,
+					contextMenuListener);
 			author = binding.listAuthor;
 			version = binding.listVersion;
 		}
 
 		@Override
-		void onBind(AppItem item) {
-			super.onBind(item);
+		void onBind(AppItem item, boolean highlighted) {
+			super.onBind(item, highlighted);
 			author.setText(item.getAuthor());
 			version.setText(item.getVersion());
+		}
+
+		@Override
+		void onBind(AppFolder folder) {
+			super.onBind(folder);
+			author.setText(R.string.applist_folder_label);
+			version.setText(null);
 		}
 	}
 
@@ -170,40 +371,56 @@ class AppsListAdapter extends ListAdapter<AppItem, AppsListAdapter.AppViewHolder
 		@Override
 		protected FilterResults performFiltering(CharSequence constraint) {
 			FilterResults results = new FilterResults();
+			List<AppListEntry> resultList = new ArrayList<>();
 			if (isEmpty(constraint)) {
-				results.count = list.size();
-				results.values = list;
-			} else {
-				ArrayList<AppItem> resultList = new ArrayList<>();
-				for (AppItem item : list) {
-					if (item.getTitle().toLowerCase().contains(constraint) ||
-							item.getAuthor().toLowerCase().contains(constraint)) {
+				if (folderId == 0) {
+					resultList.addAll(folders);
+				}
+				for (AppItem item : apps) {
+					if (item.getFolderId() == folderId) {
 						resultList.add(item);
 					}
 				}
-				results.count = resultList.size();
-				results.values = resultList;
+			} else {
+				String query = constraint.toString().toLowerCase(Locale.getDefault());
+				for (AppFolder folder : folders) {
+					if (folder.getId() != folderId &&
+							folder.getName().toLowerCase(Locale.getDefault()).contains(query)) {
+						resultList.add(folder);
+					}
+				}
+				for (AppItem item : apps) {
+					if (item.getTitle().toLowerCase(Locale.getDefault()).contains(query) ||
+							item.getAuthor().toLowerCase(Locale.getDefault()).contains(query)) {
+						resultList.add(item);
+					}
+				}
 			}
+			results.count = resultList.size();
+			results.values = resultList;
 			return results;
 		}
 
 		boolean isEmpty(CharSequence constraint) {
-			return constraint == null || constraint.toString().trim().length() == 0;
+			return constraint == null || constraint.toString().trim().isEmpty();
 		}
 
 		@Override
 		protected void publishResults(CharSequence constraint, FilterResults results) {
 			filterConstraint = constraint;
 			//noinspection unchecked
-			submitList((List<AppItem>) results.values);
+			submitList((List<AppListEntry>) results.values);
+			if (emptyView == null) {
+				return;
+			}
 			if (results.count > 0) {
 				emptyView.setVisibility(View.GONE);
 			} else {
-				if (list.isEmpty()) {
-					((TextView) emptyView).setText(R.string.no_data_for_display);
+				if (isEmpty(constraint)) {
+					emptyView.setText(R.string.no_data_for_display);
 				} else {
 					String msg = emptyView.getResources().getString(R.string.msg_no_matches, constraint);
-					((TextView) emptyView).setText(msg);
+					emptyView.setText(msg);
 				}
 				emptyView.setVisibility(View.VISIBLE);
 			}
